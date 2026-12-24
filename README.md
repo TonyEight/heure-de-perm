@@ -58,7 +58,7 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 | Document | Pour savoir |
 |---|---|
 | [Identité et design](docs/design.md) | l'univers, le ton, les personnages, les couleurs, les polices |
-| [Les créoles du jeu](docs/creole.md) | chaque phrase, sa traduction et sa source |
+| [Les créoles du jeu](docs/creole.md) | les trois langues, leurs sources, ce qui reste à relire |
 | [Documentation fonctionnelle](docs/fonctionnel.md) | ce que fait le jeu : écrans, règles, notes, réglages |
 | [Documentation technique](docs/technique.md) | comment il est construit, et comment le modifier |
 | [Réalisme](docs/realisme.md) | règles vérifiées, habitudes des adversaires et difficulté mesurées |

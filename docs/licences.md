@@ -42,7 +42,7 @@ Les règles d'un jeu appartiennent à tout le monde. Leur rédaction dans le jeu
 
 ## Les créoles et les proverbes
 
-[Les créoles du jeu](creole.md) donne la source de chaque phrase, langue par langue. Les traductions courtes sont adaptées au jeu.
+Chaque phrase porte la lettre de sa source dans `build/code/langues.js`. [Les créoles du jeu](creole.md) explique ces lettres, langue par langue. Les traductions courtes sont adaptées au jeu.
 
 ## Les personnages et les lieux
 

@@ -5,6 +5,7 @@
 - [Les fichiers](#les-fichiers)
 - [Construire le jeu](#construire-le-jeu)
 - [Les moteurs de jeu](#les-moteurs-de-jeu)
+- [Le hasard et le paquet](#le-hasard-et-le-paquet)
 - [Les adversaires](#les-adversaires)
 - [La table](#la-table)
 - [Les créoles](#les-créoles)
@@ -20,14 +21,14 @@
 
 | Sujet | Choix |
 |---|---|
-| Livrable | un fichier `index.html` d'environ 370 Ko, polices comprises |
+| Livrable | un fichier `index.html` d'environ 450 Ko, polices comprises |
 | Langage | HTML, CSS et JavaScript sans bibliothèque ni étape de compilation |
 | Dessins | SVG écrits par le code : cartes, dominos, visages, décors, pictogrammes |
 | Sons | créés par le navigateur (Web Audio), sans fichier |
 | Construction | un script Python 3, bibliothèque standard seule |
 | Mémoire | `localStorage`, clé `heure-de-perm` |
 | Réseau | aucune requête pendant le jeu, sauf la mise en cache de la page en ligne |
-| Navigateurs | versions récentes. Testé avec Chromium |
+| Navigateurs | versions récentes. Testé avec Chromium, et avec Firefox et WebKit sur ordinateur |
 
 ## Architecture
 
@@ -154,7 +155,7 @@ Il ne lit jamais les mains réelles. Le [test des moteurs](tests.md) mesure la d
 - `sortPalo()` tire une phrase sans répétition et écarte celles qui ne vont pas, par exemple "nous" quand on joue chacun pour soi.
 - `creoleHTML()` marque la langue avec le code de la langue, `gcr` pour le guyanais, `gcf-GP` et `gcf-MQ` pour les deux îles, pour que les lecteurs d'écran la distinguent.
 
-La liste complète et la façon d'ajouter une phrase se trouvent dans [Les créoles du jeu](creole.md).
+Les sources et la façon d'ajouter une phrase se trouvent dans [Les créoles du jeu](creole.md).
 
 ## La mémoire locale
 

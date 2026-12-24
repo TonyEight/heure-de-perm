@@ -17,7 +17,12 @@ npx playwright install chromium
 npm test
 ```
 
-La suite complète prend plusieurs minutes. Chaque fichier peut aussi se lancer seul.
+| Commande | Quand | Durée |
+|---|---|---|
+| `npm test` | après chaque changement | environ 3 minutes |
+| `npm run complet` | avant une nouvelle version, ou après un changement des règles ou des adversaires | environ 25 minutes |
+
+Chaque fichier peut aussi se lancer seul, par exemple `node creole.js` après une phrase corrigée.
 
 ## Ce qui est vérifié
 
@@ -33,7 +38,7 @@ La suite complète prend plusieurs minutes. Chaque fichier peut aussi se lancer 
 | `confort.js` | ancienne sauvegarde, quatre vitesses, accélération au toucher, pause, points affichés, reprise d'un coup, choix guidé des combinaisons |
 | `fluidite.js` | rien ne dépasse ni ne se cache sur six tailles d'écran, la main et les visages bougent sans être reconstruits, "Compléter", masak, la table répond après "Rejouer" |
 | `session.js` | une session entière par les seuls boutons visibles : inscription, trois niveaux, parties libres quittées, reprises et rejouées, partie du jour, tournoi |
-| `creole.js` | chaque phrase tient dans sa bulle sur quatre formats d'écran, mêmes rubriques dans les trois langues sans mot de la voisine, fréquence selon le réglage, traduction, chiffres chantés, collections séparées, reprise des anciennes sauvegardes, liste à jour dans la documentation |
+| `creole.js` | chaque phrase tient dans sa bulle sur quatre formats d'écran, mêmes rubriques dans les trois langues sans mot de la voisine, fréquence selon le réglage, traduction, chiffres chantés, collections séparées, reprise des anciennes sauvegardes, source expliquée pour chaque phrase |
 | `horsligne.js` | le jeu redémarre serveur coupé, progression comprise |
 | `documentation.js` | liens, images et titres existants, contenu du jeu cité, typographie, absence de données privées |
 
