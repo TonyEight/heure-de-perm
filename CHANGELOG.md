@@ -15,6 +15,8 @@ Première version complète.
 
 ### Dernières améliorations
 
+- **Sons** : tous les bruits sont refaits d'après leur matière, papier, os, bois ou métal. Ils viennent du côté de celui qui joue. Les cartes claquées ne font plus un bruit de domino.
+- **Bruits et musique** : deux interrupteurs séparés, sur l'accueil et pendant la partie.
 - **Rythme** : moins d'attente entre deux tours. Une passe se dit vite, un pli sans points se ramasse vite, les derniers plis s'enchaînent.
 - **Claques** : les camarades claquent leurs beaux coups, à la belote et au poker chinois aussi. Avant, seul le domino faisait trembler la table.
 - **Domino** : la fin d'une manche se crie, et celui qui va gagner chambre celui qui n'a rien.

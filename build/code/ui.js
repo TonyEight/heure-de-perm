@@ -73,10 +73,15 @@ function brancheChamps(o, f) { // met à jour l'objet o quand un réglage change
   document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const v = b.dataset.v, k = b.dataset.k; o[k] = v === 'true' ? true : v === 'false' ? false : v !== '' && !isNaN(v) && b.dataset.t !== 's' ? +v : v; SON.joue('clic'); garde(); f(k); });
   document.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { o[b.dataset.i] = !o[b.dataset.i]; SON.joue('clic'); garde(); f(b.dataset.i); });
 }
+const silence = () => S.r.muet || !S.r.effets && !S.r.musique;
 const reglesRythme = () => { // un rythme d'ensemble, puis chaque vitesse à part
   const r = S.r, K = (k, l) => seg(l, r[k], `data-ry="${k}"`), a = rythmeActuel();
   return champ('Rythme', a < 0 ? 'Sur mesure' : 'Tu peux aussi toucher la table pour accélérer', seg(RYTHMES.map((x, i) => [i, x[0]]), a, 'data-ry="tout"')) + champ('Temps pour lire les bulles', 'Ce que disent tes camarades', K('lire', [[0, 'Court'], [1, 'Normal'], [2, 'Long']])) + `<details class="fin" ${a < 0 || vue.fin ? 'open' : ''}><summary>Régler chaque vitesse</summary>` + champ('Distribution', '', K('donne', [[0, 'Lente'], [1, 'Normale'], [2, 'Rapide'], [3, 'Immédiate']])) + champ('Réflexion des adversaires', '', K('vitesse', [[0, 'Longue'], [1, 'Normale'], [2, 'Courte'], [3, 'Éclair']])) + champ('Mouvement des cartes et des dominos', '', K('geste', [[0, 'Lent'], [1, 'Normal'], [2, 'Rapide'], [3, 'Éclair']])) + champ('Pli laissé sur la table', 'À la belote', K('pli', [[0, 'Longtemps'], [1, 'Normal'], [2, 'Bref'], [3, 'J\'appuie']])) + '</details>';
 };
+const reglesSon = () => inter('Bruits de table', 'Cartes, dominos, sonnerie', 'effets', !S.r.muet && S.r.effets) + inter('Musique', 'Un zouk lent, en fond', 'musique', !S.r.muet && S.r.musique);
+function brancheSon(f) { // deux interrupteurs indépendants : jouer sans musique garde les bruits, et inversement
+  [['effets', 80, 'musique'], ['musique', 35, 'effets']].forEach(([k, v, autre]) => { $(`[data-i=${k}]`).onclick = () => { const r = S.r; if (r.muet) { r.muet = false; r[autre] = 0; r[k] = r[k] || v; } else r[k] = r[k] ? 0 : v; SON.regle(); SON.joue('carte'); garde(); f(); }; });
+}
 function brancheRythme(f) { document.querySelectorAll('[data-ry]').forEach(b => b.onclick = () => { const k = b.dataset.ry, v = +b.dataset.v; if (k === 'tout') rythme(v); else S.r[k] = v; vue.fin = !!$('.fin')?.open; SON.joue('clic'); garde(); f(); }); }
 const garder = f => { const s = $('.ecran'), y = s?.scrollTop || 0, a = document.activeElement?.outerHTML.slice(0, 60); f(); const n = $('.ecran'); if (n) n.scrollTop = y; if (a) [...document.querySelectorAll('button')].find(b => b.outerHTML.slice(0, 60) === a)?.focus({ preventScroll: true }); };
 
@@ -84,11 +89,11 @@ const VUES = {
   table() {},
   accueil() {
     const n = courant(), c = cielHeure(), fini = noteBac() !== null, neuf = !S.inscrit;
-    $('#app').innerHTML = `<main class="ecran accueil"><div class="scene">${affiche(S.av, c)}<header>${kr() ? `<p class="bjr">${bonjour()}${S.nom ? ' ' + ech(S.nom) : ''} !</p>` : ''}<h1>Heure<br>de perm</h1><p>Belote, domino et poker chinois à la table du fond.</p></header><div class="haut"><button class="rond" id="muet" aria-label="Couper ou remettre le son">${pic(S.r.muet ? 'muet' : 'son')}</button><button class="rond" id="vr" aria-label="Réglages">${pic('reglages')}</button></div></div>
+    $('#app').innerHTML = `<main class="ecran accueil"><div class="scene">${affiche(S.av, c)}<header>${kr() ? `<p class="bjr">${bonjour()}${S.nom ? ' ' + ech(S.nom) : ''} !</p>` : ''}<h1>Heure<br>de perm</h1><p>Belote, domino et poker chinois à la table du fond.</p></header><div class="haut"><button class="rond" id="muet" aria-label="Bruits et musique">${pic(silence() ? 'muet' : 'son')}</button><button class="rond" id="vr" aria-label="Réglages">${pic('reglages')}</button></div></div>
 <div class="comptoir">${S.partie ? `<button class="btn suite" id="rep"><span><small>Partie en cours</small><b>${S.partie.titre || NOMJ[S.partie.jeu]}</b></span><span>Reprendre</span></button>` : ''}<button class="btn suite ${S.partie ? 'mer' : ''}" id="an"><span><small>${neuf ? 'Trois années, soixante parties' : fini ? 'Bac en poche' : `${ANNEES[n.an].nom}, niveau ${n.id % 20 + 1} sur 20`}</small><b>${neuf ? 'Faire ma rentrée' : fini ? 'Revoir mes années' : n.titre}</b></span><span style="rotate:180deg">${pic('retour')}</span></button>
 <div class="jeux">${['belote', 'domino', 'chinois'].map(j => `<button data-j="${j}">${pic(j)}${NOMJ[j]}</button>`).join('')}</div>
 <div class="liens"><button data-e="tournoi">${pic('coupe')}Tournoi</button><button data-e="jour">${pic('jour')}Partie du jour</button><button data-e="carnet">${pic('carnet')}Mon carnet</button><button data-e="regles">${pic('regles')}Règles</button></div></div></main>`;
-    $('#muet').onclick = () => { S.r.muet = !S.r.muet; SON.regle(); garde(); $('#muet').innerHTML = pic(S.r.muet ? 'muet' : 'son'); }; $('#vr').onclick = () => vers('reglages'); if ($('#rep')) $('#rep').onclick = reprendPartie;
+    $('#muet').onclick = () => { const f = () => { feuille(`<h2>Son</h2>${reglesSon()}<div class="actions"><button class="btn" data-ferme>Fermer</button></div>`); brancheSon(f); $('#muet').innerHTML = pic(silence() ? 'muet' : 'son'); }; f(); }; $('#vr').onclick = () => vers('reglages'); if ($('#rep')) $('#rep').onclick = reprendPartie;
     $('#an').onclick = () => { SON.joue('cloche'); neuf ? vers('inscription') : fini ? vers('agenda') : vers('niveau', n.id); };
     document.querySelectorAll('[data-j]').forEach(b => b.onclick = () => { S.libre.jeu = b.dataset.j; SON.joue('pose', .5); vers('libre'); }); document.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { SON.joue('clic'); vers(b.dataset.e); });
   },

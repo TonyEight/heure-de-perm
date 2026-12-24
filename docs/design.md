@@ -126,7 +126,19 @@ Toucher la table accélère ce qui est en cours. Le réglage "Animations" et cel
 
 ## Le son
 
-Le navigateur fabrique tous les sons, sans fichier : claque du domino, sonnerie, clés du surgé, pluie sur les tôles, grognement du cochon. La musique est un zouk lent écrit pour le jeu, avec un rythme de tibwa. La musique est coupée au départ et s'allume d'un toucher, avec le bouton en haut à droite de la table.
+Le navigateur fabrique tous les sons, sans fichier. Chacun imite une matière :
+
+| Bruit | Ce qu'on doit entendre |
+|---|---|
+| Carte donnée, posée, claquée | le glissement du papier, le plat sur la nappe, la main qui frappe |
+| Cartes battues | un petit tas qui retombe, ou deux moitiés qui s'effeuillent |
+| Domino posé | l'os contre le bois. Claqué fort, les autres dominos sautent |
+| Dominos brassés | des dizaines de pièces qui s'entrechoquent |
+| Boudé | deux coups de phalanges sur la table |
+| Surgé, sonnerie, cochon, pluie | un trousseau, une cloche à marteau, un groin rauque, des gouttes sur la tôle |
+| Manche gagnée ou perdue | quelques notes de steel pan |
+
+La musique est un zouk lent écrit pour le jeu, avec un rythme de tibwa et un air de steel pan. Elle est coupée au départ. Bruits et musique ont chacun leur interrupteur, sur l'accueil et avec le bouton en haut à droite de la table.
 
 ## Lisibilité et confort
 

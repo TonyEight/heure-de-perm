@@ -144,7 +144,7 @@ La partie du jour utilise le hasard pur : les donnes sont les mêmes pour tout l
 |---|---|
 | Tableau du haut | le total de chacun, le jeu en cours et l'objectif. Le toucher ouvre le détail donne par donne |
 | Bouton en haut à gauche | pause, règles, dernier coup à rejouer, retour |
-| Bouton en haut à droite | les vitesses, le temps de lecture, le son et la musique |
+| Bouton en haut à droite | les vitesses, le temps de lecture, puis deux interrupteurs séparés : bruits de table et musique |
 | Au milieu | la chaîne, le pli ou la combinaison à battre, avec sa valeur en clair |
 | En bas | la main. Ce qui ne se joue pas est grisé |
 | Bouton d'aide | un conseil, avec sa raison |

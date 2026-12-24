@@ -21,7 +21,7 @@
 
 | Sujet | Choix |
 |---|---|
-| Livrable | un fichier `index.html` d'environ 460 Ko, polices comprises, 194 Ko une fois compressé |
+| Livrable | un fichier `index.html` d'environ 470 Ko, polices comprises, 197 Ko une fois compressé |
 | Langage | HTML, CSS et JavaScript sans bibliothèque ni étape de compilation |
 | Dessins | SVG écrits par le code : cartes, dominos, visages, décors, pictogrammes |
 | Sons | créés par le navigateur (Web Audio), sans fichier |
@@ -180,7 +180,7 @@ Tout tient dans un objet `S`, enregistré sous la clé `heure-de-perm`.
 
 ## Le son
 
-`son.js` fabrique chaque bruit avec des oscillateurs et du bruit filtré. La musique se programme par petits morceaux d'avance, ce qui évite les trous. Le son démarre au premier toucher, comme les navigateurs le demandent. Il se met en veille quand la page est cachée, quand tout est coupé, ou après 15 secondes sans bruit ni musique.
+`son.js` calcule chaque bruit comme un vrai choc : `mode()` ajoute une résonance qui s'éteint (bois, os, acier), `frotte()` un frottement (papier, main). `RECETTE` les assemble, avec trois versions par bruit pour que deux cartes ne tombent jamais pareil. Un court écho de préau et la place du joueur, à gauche ou à droite, complètent l'ensemble. `node tests/confort.js` vérifie que chaque bruit reste audible. La musique se programme par petits morceaux d'avance, ce qui évite les trous. Le son démarre au premier toucher, comme les navigateurs le demandent. Il se met en veille quand la page est cachée, quand tout est coupé, ou après 15 secondes sans bruit ni musique.
 
 ## Le hors réseau
 
@@ -212,6 +212,7 @@ Pour une autre adresse, changer celle des balises `og:` dans `build/gabarit.html
 | Ajouter une réplique en français | `DIT`, dans `donnees.js` |
 | Ajouter une phrase en créole | suivre [Ajouter ou corriger une phrase](creole.md#ajouter-ou-corriger-une-phrase) |
 | Changer la force d'un niveau | le cinquième argument de `N(...)`, de 0 à 4 |
+| Ajouter un bruit | une ligne dans `RECETTE` et son volume dans `FORT`, puis `SON.joue('nom')` |
 | Ajouter une gravure | une ligne dans `GRAVURES`, un tracé dans `COUTEAU`, un appel à `grave()` |
 | Refaire les images | `node tests/images.js`, puis réduire les icônes à 128 couleurs. Le test de documentation refuse un ensemble trop lourd |
 
