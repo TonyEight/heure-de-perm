@@ -79,7 +79,7 @@ Deux équipes identiques jouent les mêmes donnes, puis échangent leurs places.
 ## Ce qui reste un choix du jeu
 
 - **Caractères** : la mémoire et l'audace de chaque personnage sont inventées.
-- **Domino** : à quatre, la partie n'est pas chirée. Les guides de stratégie consultés parlent du domino en général.
+- **Domino** : à quatre, la partie n'est pas chirée. La table du lycée ne jouait pas à quatre, ce format est donc un ajout du jeu. Les guides de stratégie consultés parlent du domino en général.
 - **Poker chinois** : le barème des cartes restantes, double à partir de dix, suit les règles écrites du Big Two.
 
 ### Une règle diffère à ta table ?
@@ -93,4 +93,4 @@ Deux équipes identiques jouent les mêmes donnes, puis échangent leurs places.
 | Poker chinois : passes, brelans, petites suites, cartes qui comptent double, qui commence | Partie libre | non |
 | Belote : annonces, contrée, obligation de couper | Partie libre | non |
 
-- **Ressemblance avec de vraies personnes** : aucune partie humaine enregistrée n'a servi de comparaison. Les cibles viennent de guides, d'une simulation publiée et de duels entre réglages.
+- **Ressemblance avec de vraies personnes** : le jeu des adversaires a été jugé convaincant par un ancien de la table du lycée. Aucune partie humaine enregistrée n'a servi de comparaison. Les cibles viennent de guides, d'une simulation publiée et de duels entre réglages.
