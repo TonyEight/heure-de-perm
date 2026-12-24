@@ -33,7 +33,7 @@ La suite complète prend plusieurs minutes. Chaque fichier peut aussi se lancer 
 | `confort.js` | ancienne sauvegarde, quatre vitesses, accélération au toucher, pause, points affichés, reprise d'un coup, choix guidé des combinaisons |
 | `fluidite.js` | rien ne dépasse ni ne se cache sur six tailles d'écran, la main et les visages bougent sans être reconstruits, "Compléter", masak, la table répond après "Rejouer" |
 | `session.js` | une session entière par les seuls boutons visibles : inscription, trois niveaux, parties libres quittées, reprises et rejouées, partie du jour, tournoi |
-| `creole.js` | chaque phrase tient dans sa bulle sur quatre formats d'écran, fréquence selon le réglage, traduction, dolos, reprise des anciens réglages, liste à jour dans la documentation |
+| `creole.js` | chaque phrase tient dans sa bulle sur quatre formats d'écran, mêmes rubriques dans les trois langues sans mot de la voisine, fréquence selon le réglage, traduction, chiffres chantés, collections séparées, reprise des anciennes sauvegardes, liste à jour dans la documentation |
 | `horsligne.js` | le jeu redémarre serveur coupé, progression comprise |
 | `documentation.js` | liens, images et titres existants, contenu du jeu cité, typographie, absence de données privées |
 
@@ -49,4 +49,4 @@ La suite complète prend plusieurs minutes. Chaque fichier peut aussi se lancer 
 
 - Écouter les bruits et la musique.
 - Jouer sur un vrai téléphone. Firefox 162 et WebKitGTK 2.52, sur ordinateur, terminent les cinq formules sans erreur. Safari lui-même reste à essayer sur un appareil Apple.
-- Faire relire le créole par quelqu'un qui le parle, comme expliqué dans [À relire](creole.md#à-relire).
+- Faire relire chaque créole par quelqu'un qui le parle, comme expliqué dans [À relire](creole.md#à-relire).

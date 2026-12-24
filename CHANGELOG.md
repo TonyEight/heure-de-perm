@@ -4,6 +4,14 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-24
 
+### Trois créoles, trois collections
+
+- **Créole de la table** : la Guyane par défaut, la Guadeloupe et la Martinique au choix, dans les réglages ou dans le carnet. Tout suit : répliques, boutons, conte, devinettes, textes des niveaux.
+- **Proverbes** : 34 par département. En réunir 102 demande de jouer dans les trois langues. Sept gravures de plus, dont "Les trois tables".
+- **Dominos chantés** : claquer un domino fait crier la formule de son chiffre, "Zasyèt kasé, bòl ranvèsé !" pour l'as aux Antilles.
+- **Guyanais** : deux masak composés laissent la place à deux masak attestés, et la gravure "Potomitan" devient "Gangan", l'ancien.
+- **Sauvegardes** : les dolos, masak et phrases déjà obtenus restent dans la collection guyanaise.
+
 ### La table répond mieux
 
 - **"Rejouer" en fin de partie** : la nouvelle table ne répondait plus aux appuis. Corrigé, avec un test qui joue une session entière par les seuls boutons.

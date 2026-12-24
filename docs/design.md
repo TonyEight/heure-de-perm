@@ -32,7 +32,7 @@ Quatre principes :
 | Le calendrier | trois années, de la rentrée de septembre au bac de juin, avec les galettes, le carnaval, Vaval et les lancements de Kourou |
 | Le ciel | huit ambiances : matin, midi, averse, fin d'après-midi, nuit, carnaval, soir de lancement, ou automatique |
 | Les objets | fiche de rentrée, agenda, carnet, bulletin, table gravée au compas |
-| Les langues | le français du lycée et le créole guyanais, décrit dans [Le créole du jeu](creole.md) |
+| Les langues | le français du lycée et le créole guyanais, ou celui de Guadeloupe ou de Martinique au choix, décrits dans [Les créoles du jeu](creole.md) |
 
 ## Les personnages
 
@@ -139,6 +139,6 @@ Le navigateur fabrique tous les sons, sans fichier : claque du domino, sonnerie,
 ## Ce qu'on évite
 
 - **Le cliché** : la forêt, l'orpaillage et le bagne ne servent pas de décor.
-- **Le créole d'à côté** : une formule guadeloupéenne ou martiniquaise n'est pas mise dans la bouche d'un personnage guyanais.
+- **Le créole d'à côté** : une phrase guadeloupéenne ou martiniquaise n'apparaît pas quand la table parle guyanais, et inversement.
 - **Les marques et les personnes réelles** : aucun lycée, produit ou visage existant.
 - **Le jeu d'argent** : le poker chinois se joue aux points.

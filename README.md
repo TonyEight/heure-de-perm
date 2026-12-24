@@ -4,7 +4,7 @@
 
 **Heure de perm** ramène à la table du fond, dans la cour d'un lycée de Guyane au début des années 2000. Le prof est absent, le manguier fait de l'ombre, quelqu'un sort un jeu de cartes. On y joue à la belote, au domino et au poker chinois contre toute une classe, jusqu'au bac.
 
-Le jeu est en français et en créole guyanais. Il se joue seul, sans réseau, sans compte et sans publicité.
+Le jeu est en français et en créole guyanais. Un réglage le fait passer en créole guadeloupéen ou martiniquais. Il se joue seul, sans réseau, sans compte et sans publicité.
 
 <p align="center">
   <img src="docs/images/ecrans.png" width="100%" alt="Quatre écrans du jeu : une partie de domino à trois, un pli de belote, une donne de poker chinois et l'agenda des niveaux notés sur 20.">
@@ -17,7 +17,7 @@ Le jeu est en français et en créole guyanais. Il se joue seul, sans réseau, s
 - **Vider sa main au poker chinois** : la course, où le 2 est la carte la plus forte.
 - **Passer trois années de lycée** : 60 niveaux notés sur 20, de la rentrée en seconde aux épreuves du bac.
 - **Cacher le jeu** : quand les clés du surgé tintent, il reste trois secondes pour tout glisser sous les cahiers.
-- **Tendre l'oreille** : les camarades parlent créole, avec la traduction en petit, et chaque partie apporte un proverbe guyanais.
+- **Tendre l'oreille** : les camarades parlent créole, avec la traduction en petit. Ils chantent les chiffres en claquant leurs dominos, et chaque partie apporte un proverbe de la langue jouée.
 
 ## La classe
 
@@ -38,8 +38,8 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 | Autres modes | partie libre réglable, tournoi du foyer, partie du jour |
 | Adversaires | 14 personnages avec leur caractère, 5 forces. Ils ne voient jamais les cartes cachées |
 | Mélange | cartes ramassées, battues et coupées comme à une vraie table, ou hasard pur |
-| Créole guyanais | 140 phrases et proverbes, avec leurs sources |
-| À collectionner | 31 gravures sur la table, 14 dédicaces, 34 dolos, 8 masak |
+| Créoles de Guyane, de Guadeloupe et de Martinique | 422 phrases et proverbes, avec leurs sources |
+| À collectionner | 38 gravures sur la table, 14 dédicaces, 102 proverbes et 24 devinettes, à réunir dans les trois langues |
 | À personnaliser | visage, dos des cartes, bois des dominos, nappe, décor, sons, quatre vitesses, taille du texte |
 
 ## Jouer
@@ -58,7 +58,7 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 | Document | Pour savoir |
 |---|---|
 | [Identité et design](docs/design.md) | l'univers, le ton, les personnages, les couleurs, les polices |
-| [Le créole du jeu](docs/creole.md) | chaque phrase, sa traduction et sa source |
+| [Les créoles du jeu](docs/creole.md) | chaque phrase, sa traduction et sa source |
 | [Documentation fonctionnelle](docs/fonctionnel.md) | ce que fait le jeu : écrans, règles, notes, réglages |
 | [Documentation technique](docs/technique.md) | comment il est construit, et comment le modifier |
 | [Réalisme](docs/realisme.md) | règles vérifiées, habitudes des adversaires et difficulté mesurées |
@@ -89,6 +89,6 @@ Une règle qui ne correspond pas à ta table, une phrase de créole qui sonne fa
 
 - **Code, dessins, textes et sons du jeu** : © 2026 TonyEight, [licence GNU GPL 3](LICENSE). On peut les utiliser, les modifier et les partager, à condition de garder la même licence, de signaler ses changements et de fournir le code source. Le jeu est fourni sans garantie.
 - **Polices** : Shrikhand, Figtree et Playwrite FR Moderne, licence OFL 1.1.
-- **Proverbes et expressions** : patrimoine oral guyanais, cité avec ses sources dans [Le créole du jeu](docs/creole.md).
+- **Proverbes et expressions** : patrimoine oral de Guyane, de Guadeloupe et de Martinique, cité avec ses sources dans [Les créoles du jeu](docs/creole.md).
 
 Projet personnel et gratuit. Le lycée, les élèves et le personnel sont inventés.

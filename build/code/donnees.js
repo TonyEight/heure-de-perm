@@ -53,7 +53,7 @@ const ANNEES = [
       N('Un touloulou à table', 'Place des fêtes', '22 h', 'chinois', 1, ['meilin', 'touloulou', 'wesley'], PC(4), { ciel: 'nuit', but: 'large' }, 'Robe rouge, gants, masque. Un salut de la tête, pas un mot. Ses cartes parlent assez.')]],
     ['Juin, passage en première', [
       N('Petit été', 'Sous le manguier', '12 h', 'domino', 1, ['stacy', 'wesley'], D3, { ciel: 'midi', but: 'bloque' }, 'Les mangues tombent toutes seules. Une par manche environ, attention à la tête.'),
-      N('Grève des profs', 'Cour', '8 h', 'belote', 1, ['stacy', 'naomie', 'sergino'], BA(701), { but: 'large' }, '"Gnanpwen lékòl jòdla !" Pas d\'école aujourd\'hui, pas de bus, pas de problème. Une longue belote commence.'),
+      N('Grève des profs', 'Cour', '8 h', 'belote', 1, ['stacy', 'naomie', 'sergino'], BA(701), { but: 'large' }, '"Gnanpwen lékòl jodla !" Pas d\'école aujourd\'hui, pas de bus, pas de problème. Une longue belote commence.'),
       N('Fête du lycée', 'Cour', '17 h', 'chinois', 2, ['meilin', 'stacy', 'sergino'], PC(4), { ciel: 'soir', but: 'cinq' }, 'La sono crache un zouk, Mei-Lin mélange en rythme. Cette fois elle joue pour de vrai.'),
       N('La boîte en bois', 'Loge du gardien', '17 h', 'domino', 2, ['wesley', 'edmond'], D3, { ciel: 'soir', coef: 3, but: 'cochon' }, 'M. Edmond ferme la grille, tire une chaise, ouvre une boîte patinée. "Divan tanbou, galman pa la. Au pied du mur, plus d\'excuse."')]]
   ] },
@@ -128,7 +128,9 @@ const APPRE = [
 ];
 
 const GRAVURES = [ // id, nom, condition écrite
-  ['oreille', 'Dòkò', 'Entendre trente phrases de créole à table'], ['dolo', 'Potomitan', 'Réunir tous les dolos dans ton carnet'], ['masak', 'Kanm !', 'Trouver les huit masak de la table'],
+  ['oreille', 'Dòkò', 'Entendre trente phrases de créole guyanais'], ['dolo', 'Gangan', 'Réunir les 34 dolos de Guyane'], ['masak', 'Kanm !', 'Trouver les huit masak de Guyane'],
+  ['oreille_gp', 'Woulo-bravo', 'Entendre trente phrases de créole guadeloupéen'], ['dolo_gp', 'Gwoka', 'Réunir les 34 pwovèb de Guadeloupe'], ['masak_gp', 'Bwa sèk', 'Trouver les huit tim tim de Guadeloupe'],
+  ['oreille_mq', 'Majò', 'Entendre trente phrases de créole martiniquais'], ['dolo_mq', 'Bèlè', 'Réunir les 34 pwoveb de Martinique'], ['masak_mq', 'Titim', 'Trouver les huit titim de Martinique'], ['trwa', 'Les trois tables', 'Réunir les 102 proverbes, en jouant dans les trois créoles'],
   ['premier', 'Ma première', 'Gagner une partie'], ['cochon1', 'Groin', 'Mettre ton premier cochon'], ['cochon10', 'La porcherie', 'Mettre dix cochons'], ['doublecochon', 'Deux d\'un coup', 'Mettre deux cochons dans la même partie'],
   ['cochonmoi', 'Beau joueur', 'Finir cochon toi-même'], ['bloque5', 'Serrurier', 'Gagner cinq manches bloquées'], ['chire', 'Chiré', 'Vivre une partie chirée'], ['claque', 'Table fendue', 'Claquer cinquante dominos'],
   ['capot', 'Capot', 'Prendre les huit plis à la belote'], ['belote5', 'Couple royal', 'Annoncer cinq fois belote et rebelote'], ['carre', 'Carré', 'Annoncer un carré'], ['dedans10', 'Dedans', 'Mettre dix fois l\'équipe d\'en face dedans'],

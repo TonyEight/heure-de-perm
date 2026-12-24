@@ -3,7 +3,7 @@
 - [Ce que l'on peut réutiliser](#ce-que-lon-peut-réutiliser)
 - [Partager une version modifiée](#partager-une-version-modifiée)
 - [Les règles des jeux](#les-règles-des-jeux)
-- [Le créole et les proverbes](#le-créole-et-les-proverbes)
+- [Les créoles et les proverbes](#les-créoles-et-les-proverbes)
 - [Les personnages et les lieux](#les-personnages-et-les-lieux)
 
 ## Ce que l'on peut réutiliser
@@ -40,9 +40,9 @@ Les règles d'un jeu appartiennent à tout le monde. Leur rédaction dans le jeu
 | Poker chinois, la course | [Big two](https://en.wikipedia.org/wiki/Big_two), Wikipédia, et des souvenirs de lycée |
 | Le treize | [Poker chinois](https://fr.wikipedia.org/wiki/Poker_chinois), Wikipédia |
 
-## Le créole et les proverbes
+## Les créoles et les proverbes
 
-[Le créole du jeu](creole.md#les-sources) donne la source de chaque phrase. Les traductions courtes sont adaptées au jeu.
+[Les créoles du jeu](creole.md) donne la source de chaque phrase, langue par langue. Les traductions courtes sont adaptées au jeu.
 
 ## Les personnages et les lieux
 

@@ -7,7 +7,7 @@
 - [Les moteurs de jeu](#les-moteurs-de-jeu)
 - [Les adversaires](#les-adversaires)
 - [La table](#la-table)
-- [Le créole](#le-créole)
+- [Les créoles](#les-créoles)
 - [La mémoire locale](#la-mémoire-locale)
 - [Le son](#le-son)
 - [Le hors réseau](#le-hors-réseau)
@@ -69,7 +69,8 @@ flowchart LR
 | `build/code/belote.js` | règles et adversaires de la belote et de la contrée |
 | `build/code/domino.js` | règles et adversaires du domino |
 | `build/code/chinois.js` | règles et adversaires de la course et du treize |
-| `build/code/creole.js` | répliques, dolos et masak, avec traduction et source, et leur affichage |
+| `build/code/langues.js` | les trois créoles : répliques, chiffres chantés, proverbes, devinettes, boutons et grammaire, avec traduction et source |
+| `build/code/creole.js` | choix de la langue, tirage, affichage et collections |
 | `build/code/donnees.js` | personnages, niveaux, petits plus, gravures, répliques en français |
 | `build/code/art.js` | cartes, dominos, décors, gravures, pictogrammes |
 | `build/code/visages.js` | têtes, coiffures, hauts, accessoires |
@@ -88,7 +89,7 @@ python3 -I build/construire.py              # date du jour
 python3 -I build/construire.py 2026-12-24   # date choisie
 ```
 
-Le script réunit les fichiers de `build/code/` dans un ordre fixe, au sein d'une seule balise `script` : les moteurs d'abord, puis le créole, les données, les dessins, le son, la table et les écrans. Il inclut le style et les polices, inscrit la date de version, et refuse un code qui contiendrait une balise fermante.
+Le script réunit les fichiers de `build/code/` dans un ordre fixe, au sein d'une seule balise `script` : les moteurs d'abord, puis les langues et le créole, les données, les dessins, le son, la table et les écrans. Il inclut le style et les polices, inscrit la date de version, et refuse un code qui contiendrait une balise fermante.
 
 ## Les moteurs de jeu
 
@@ -143,14 +144,17 @@ Il ne lit jamais les mains réelles. Le [test des moteurs](tests.md) mesure la d
 - `parle()` choisit une réplique, `dit()` l'affiche dans une bulle.
 - `noteDe()` calcule la note sur 20 et son détail.
 
-## Le créole
+## Les créoles
 
-- `PALO` range les répliques par moment de jeu, `DOLOS` contient les proverbes.
+- `KREYOL` contient trois jeux complets, `gf`, `gp` et `mq`, avec les mêmes rubriques. `idiome()` rend celui du réglage, la Guyane par défaut.
+- `carnetDe()` rend la collection d'une langue. `reunis()` et `complet()` la comptent.
+- `chante()` crie la formule du chiffre quand un domino claque.
+- `loc()` passe les textes des niveaux du guyanais à la langue choisie, avec les phrases de `recit`.
 - `kr()` donne le niveau du réglage, de 0 à 3. `BAGOU` ajuste la fréquence selon le personnage.
 - `sortPalo()` tire une phrase sans répétition et écarte celles qui ne vont pas, par exemple "nous" quand on joue chacun pour soi.
-- `creoleHTML()` marque la langue avec `lang="gcr"`, le code du créole guyanais, pour que les lecteurs d'écran la distinguent.
+- `creoleHTML()` marque la langue avec le code de la langue, `gcr` pour le guyanais, `gcf-GP` et `gcf-MQ` pour les deux îles, pour que les lecteurs d'écran la distinguent.
 
-La liste complète et la façon d'ajouter une phrase se trouvent dans [Le créole du jeu](creole.md).
+La liste complète et la façon d'ajouter une phrase se trouvent dans [Les créoles du jeu](creole.md).
 
 ## La mémoire locale
 
@@ -166,7 +170,7 @@ Tout tient dans un objet `S`, enregistré sous la clé `heure-de-perm`.
 | `st` | compteurs du bulletin |
 | `gens` | parties jouées et gagnées avec chaque personnage |
 | `grav` | gravures obtenues, avec leur date |
-| `palo`, `dolos`, `masak` | phrases entendues, dolos reçus et masak trouvés |
+| `palo`, `dolos`, `masak` | phrases entendues, proverbes reçus et devinettes trouvées, rangés par langue |
 | `jours`, `tournoi` | partie du jour et tournoi |
 | `partie` | partie en cours |
 | `lu`, `inscrit` | règles déjà montrées, fiche remplie |

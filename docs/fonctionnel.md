@@ -194,9 +194,16 @@ Trente récompenses se gravent sur la table du fond.
 
 | Gravure | Condition |
 |---|---|
-| Dòkò | Entendre trente phrases de créole à table |
-| Potomitan | Réunir tous les dolos dans ton carnet |
-| Kanm ! | Trouver les huit masak de la table |
+| Dòkò | Entendre trente phrases de créole guyanais |
+| Gangan | Réunir les 34 dolos de Guyane |
+| Kanm ! | Trouver les huit masak de Guyane |
+| Woulo-bravo | Entendre trente phrases de créole guadeloupéen |
+| Gwoka | Réunir les 34 pwovèb de Guadeloupe |
+| Bwa sèk | Trouver les huit tim tim de Guadeloupe |
+| Majò | Entendre trente phrases de créole martiniquais |
+| Bèlè | Réunir les 34 pwoveb de Martinique |
+| Titim | Trouver les huit titim de Martinique |
+| Les trois tables | Réunir les 102 proverbes, en jouant dans les trois créoles |
 | Ma première | Gagner une partie |
 | Groin | Mettre ton premier cochon |
 | La porcherie | Mettre dix cochons |
@@ -255,6 +262,7 @@ Trente récompenses se gravent sur la table du fond.
 | Tout couper | oui ou non |
 | Vibrations | oui ou non |
 | Bavardages | bavards, discrets, silence |
+| Créole de la table | Guyane, Guadeloupe ou Martinique : phrases, devinettes, chiffres chantés et proverbes à réunir |
 | Créole à table | aucun, un peu, souvent, presque tout |
 | Traduire le créole | oui ou non |
 | Le surgé | fait ses rondes ou en réunion |

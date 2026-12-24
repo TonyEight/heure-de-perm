@@ -13,7 +13,7 @@ const VUES = [ // titre, jeu, règles, gens, heure, coups joués, réplique, don
   for (const [nom, jeu, o, gens, ciel, k, [j, cat, i], graine] of VUES) {
     const p = await page({ width: 390, height: 780 }, 1.5); await p.evaluate(([jeu, o, gens, ciel, graine]) => { S.r.repliques = 'aucune'; lancePartie({ type: 'libre', titre: '', jeu, o, gens, force: 1, ciel, surge: 0, graine }); }, [jeu, o, gens, ciel, graine]);
     for (let n = 0; n < k; n++) { await p.waitForFunction(() => aToi() || tiroir); if (await p.evaluate(() => !!tiroir)) break; await p.waitForTimeout(150); await p.evaluate(() => coup(J.coups(P.e).find(m => m.prend !== undefined) || J.ia(P.e, 2), .5)); }
-    await p.waitForFunction(() => aToi() || tiroir); await p.waitForTimeout(1500); await p.evaluate(([j, cat, i]) => { S.r.creole = 'souvent'; tonTour(); ditCreole(j, PALO[cat][i], 9e4); }, [j, cat, i]); await p.waitForTimeout(400); vues.push([nom, (await p.screenshot()).toString('base64')]); await p.close();
+    await p.waitForFunction(() => aToi() || tiroir); await p.waitForTimeout(1500); await p.evaluate(([j, cat, i]) => { S.r.creole = 'souvent'; tonTour(); ditCreole(j, idiome().palo[cat][i], 9e4); }, [j, cat, i]); await p.waitForTimeout(400); vues.push([nom, (await p.screenshot()).toString('base64')]); await p.close();
   }
   const a = await page({ width: 390, height: 780 }, 1.5); await a.evaluate(() => { S.notes = { 0: { n: 14, b: 1 }, 1: { n: 11 }, 2: { n: 17, b: 1 }, 3: { n: 9 } }; S.r.creole = 'souvent'; vers('agenda'); }); await a.waitForTimeout(400); await a.evaluate(() => { document.querySelector('.ecran').scrollTop = 0; }); vues.push(['Trois années', (await a.screenshot()).toString('base64')]); await a.close();
   let p = await page({ width: 1280, height: 900 }, 1.5);
