@@ -72,5 +72,17 @@ Deux équipes identiques jouent les mêmes donnes, puis échangent leurs places.
 
 - **Caractères** : la mémoire et l'audace de chaque personnage sont inventées.
 - **Domino de Guyane** : trois manches et cochon viennent de souvenirs de lycée. Les guides de stratégie consultés parlent du domino en général.
-- **Poker chinois** : le perdant bat et donne. D'autres tables font donner le gagnant.
+- **Poker chinois** : le perdant bat et donne. D'autres tables font donner le gagnant, et le réglage "Qui donne au poker chinois" permet les deux.
+
+### Une règle diffère à ta table ?
+
+| Règle qui change selon les tables | Où la changer | Valable aussi dans le parcours |
+|---|---|---|
+| Battre ou seulement couper | Réglages, partie Table | oui |
+| Qui donne au poker chinois | Réglages, partie Table | oui |
+| Sens du jeu | Réglages, partie Table | oui |
+| Domino : nombre de joueurs, manches, chiré, qui ouvre, égalité quand c'est bloqué | Partie libre | non |
+| Poker chinois : passes, brelans, petites suites, cartes qui comptent double, qui commence | Partie libre | non |
+| Belote : annonces, contrée, obligation de couper | Partie libre | non |
+
 - **Ressemblance avec de vraies personnes** : aucune partie humaine enregistrée n'a servi de comparaison. Les cibles viennent de guides, d'une simulation publiée et de duels entre réglages.

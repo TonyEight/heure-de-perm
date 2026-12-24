@@ -119,7 +119,7 @@ Entre deux donnes, le paquet garde la trace de ce qui vient d'être joué. C'est
 | Étape | Belote | Poker chinois | Domino |
 |---|---|---|---|
 | Ramasser | chaque équipe empile ses plis, puis les deux tas sont réunis | le tas du milieu dans l'ordre joué, les mains restantes dessus | la chaîne et les mains, retournées sur place |
-| Mélanger | le donneur bat à sa façon | celui qui a le plus perdu bat | celui qui a le plus gros reste brasse |
+| Mélanger | le donneur bat à sa façon | celui qui a le plus perdu bat, ou le gagnant selon les réglages | celui qui a le plus gros reste brasse |
 | Couper | le voisin, trois cartes au moins de chaque côté | le voisin | sans objet |
 | Donner | par 3 puis 2 à la belote classique, par 3, 2 et 3 à la contrée | une par une | chacun prend sept dominos près de lui |
 
@@ -244,6 +244,7 @@ Trente récompenses se gravent sur la table du fond.
 | Sens du jeu | vers la droite ou vers la gauche |
 | Force des claques | douce, normale, à fendre la table |
 | Mélange entre deux donnes | comme à table, juste coupé, bien battu, hasard pur |
+| Qui donne au poker chinois | le perdant, le gagnant, ou chacun son tour |
 | Battre et couper à mon tour | oui ou non |
 | Décor | automatique ou l'une des sept ambiances |
 | Musique | volume |

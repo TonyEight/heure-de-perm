@@ -43,7 +43,7 @@ const CHI = (() => {
     e.n = e.o.joueurs; e.scores = Array(e.n).fill(0); if (o.avance) e.scores = o.avance.slice(0, e.n); e.prec = -1; distribue(e); return e;
   }
   function gestes(e) { // à la course, celui qui a perdu bat et donne. Au treize, chacun son tour. Son voisin coupe
-    const s = e.resu?.s, d = !s ? entier(e, e.n) : e.o.variante === 'course' && e.o.melange !== 'parfait' ? s.indexOf(Math.max(...s)) : ((e.donneur ?? 0) + 1) % e.n; return { donneur: d, coupeur: (d + e.n - 1) % e.n };
+    const s = e.resu?.s, d = !s ? entier(e, e.n) : e.o.variante === 'course' && e.o.melange !== 'parfait' && e.o.quiDonne !== 'tour' ? s.indexOf(e.o.quiDonne === 'gagnant' ? Math.min(...s) : Math.max(...s)) : ((e.donneur ?? 0) + 1) % e.n; return { donneur: d, coupeur: (d + e.n - 1) % e.n };
   }
   function ramasseTout(e) { // le tas du milieu dans l'ordre où il a été joué, les mains restantes posées dessus
     const l = e.o.variante === 'treize' ? melange(suite(e.n), e).flatMap(j => (e.rangs[j] || [e.mains[j]]).flat()).concat(e.talon || []) : [...melange(suite(e.n), e).flatMap(j => e.mains[j]), ...e.vus.slice().reverse(), ...(e.talon || [])];

@@ -17,7 +17,7 @@ const qui = j => j === 0 ? moi() : GENS[P.gens[j]];
 function lancePartie(ctx) { // ctx : { type, jeu, o, gens, force, ciel, surge, chrono, but, titre, graine, sansConseil, coef, id }
   stoppe(); const f = ctx.force;
   P = { ...ctx, gens: [null, ...ctx.gens], f: { gagne: false, perdues: 0, cochons: 0, bloques: 0, dedans: 0, belotes: 0, gros: 0, triples: 0, conseils: 0, pris: 0, echappe: 0, claques: 0, capots: 0, ecart: 0 }, coups: 0, dernierSurge: 0, compte: 0, salue: 0, reste: 0, fini: 0, avant: null, debut: Date.now() };
-  J = JEUX[ctx.jeu]; P.e = J.nouvelle({ ...ctx.o, melange: ctx.graine === undefined ? S.r.melange : 'parfait', mains: P.gens.map(x => x ? TEMPER[x].bat : 'normal') }, ctx.graine); const n = P.e.n; // la partie du jour garde les mêmes donnes pour tout le monde
+  J = JEUX[ctx.jeu]; P.e = J.nouvelle({ ...ctx.o, melange: ctx.graine === undefined ? S.r.melange : 'parfait', mains: P.gens.map(x => x ? TEMPER[x].bat : 'normal'), quiDonne: S.r.quiDonne }, ctx.graine); const n = P.e.n; // la partie du jour garde les mêmes donnes pour tout le monde
   P.forces = suite(n).map(j => j === 2 && estEquipe(P.e) ? Math.max(1, Math.min(4, f)) : f); vue = {}; S.partie = null;
   ouvreTable(); if (!S.lu[ctx.jeu + (ctx.o?.variante || '')]) { S.lu[ctx.jeu + (ctx.o?.variante || '')] = 1; garde(); bref(ctx.jeu, ctx.o); } else debutDonne();
 }
