@@ -53,7 +53,7 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 ## Vie privée et sobriété
 
 - La progression reste sur l'appareil, le prénom est facultatif. Il n'y a ni compte, ni cookie, ni mesure d'audience, ni service tiers.
-- Une première visite pèse moins de 280 Ko, et le jeu ne demande plus rien au réseau ensuite. Les choix suivent le référentiel officiel, voir [Écoconception](docs/ecoconception.md).
+- Une première visite pèse moins de 310 Ko, et le jeu ne demande plus rien au réseau ensuite. Les choix suivent le référentiel officiel, voir [Écoconception](docs/ecoconception.md).
 
 ## Documentation
 

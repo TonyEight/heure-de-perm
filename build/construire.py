@@ -11,6 +11,7 @@ polices = "\n".join(
     f"{base64.b64encode((ICI / 'polices' / f'{fichier}.woff2').read_bytes()).decode()}) format('woff2')}}"
     for nom, fichier, graisse in POLICES)
 code = "\n".join(lire(f"code/{m}.js") for m in ["base", "belote", "domino", "chinois", "langues", "creole", "donnees", "art", "visages", "son", "table", "ui"])
+code = code.replace("__SONS__", base64.b64encode((ICI / "sons" / "table.mp3").read_bytes()).decode())
 code = code.replace("__DATE__", date.strftime("%d/%m/%Y"))
 if "</script" in code:
     sys.exit("Le code contient une balise script fermante.")

@@ -21,10 +21,10 @@
 
 | Sujet | Choix |
 |---|---|
-| Livrable | un fichier `index.html` d'environ 470 Ko, polices comprises, 197 Ko une fois compressé |
+| Livrable | un fichier `index.html` d'environ 520 Ko, polices et sons compris, 227 Ko une fois compressé |
 | Langage | HTML, CSS et JavaScript sans bibliothèque ni étape de compilation |
 | Dessins | SVG écrits par le code : cartes, dominos, visages, décors, pictogrammes |
-| Sons | créés par le navigateur (Web Audio), sans fichier |
+| Sons | Web Audio : cartes et musique calculées, autres bruits montés à partir de sept secondes d'enregistrements |
 | Construction | un script Python 3, bibliothèque standard seule |
 | Mémoire | `localStorage`, clé `heure-de-perm` |
 | Réseau | aucune requête pendant le jeu, sauf la mise en cache de la page en ligne |
@@ -38,6 +38,7 @@ flowchart LR
   S[build/style.css] --> C
   J[build/code] --> C
   P[build/polices] --> C
+  S[build/sons] --> C
   C --> I[index.html]
   I --> N[Navigateur]
   W[sw.js] --> N
@@ -66,6 +67,7 @@ flowchart LR
 | `build/gabarit.html` | squelette de la page |
 | `build/style.css` | tout l'habillage |
 | `build/polices/` | trois polices et leur licence |
+| `build/sons/` | les enregistrements, en un seul fichier |
 | `build/code/base.js` | hasard rejouable, gestes de mélange, forces des adversaires |
 | `build/code/belote.js` | règles et adversaires de la belote et de la contrée |
 | `build/code/domino.js` | règles et adversaires du domino |
@@ -180,9 +182,12 @@ Tout tient dans un objet `S`, enregistré sous la clé `heure-de-perm`.
 
 ## Le son
 
-`son.js` calcule chaque bruit comme un vrai choc : `mode()` ajoute une résonance qui s'éteint (bois, os, acier), `frotte()` un frottement (papier, main). `RECETTE` les assemble, avec trois versions par bruit pour que deux cartes ne tombent jamais pareil. Un court écho de préau et la place du joueur, à gauche ou à droite, complètent l'ensemble. `node tests/confort.js` vérifie que chaque bruit reste audible.
+`son.js` prépare chaque bruit à sa première utilisation, de deux façons :
 
-Les cartes, les dominos, le cochon et la pluie ont été réglés face à de vrais enregistrements de logiciels libres (KPatience, KShisen, KMahjongg, AisleRiot, Tux Paint, Blanket), en comparant leurs fréquences et leur durée. Aucun de ces enregistrements ne se trouve dans le jeu. La cloche, les clés et les coups de phalanges restent réglés sans référence.
+- **Cartes** : calculées comme un vrai frottement de papier, avec `mode()` pour ce qui résonne et `frotte()` pour ce qui glisse.
+- **Dominos, table, clés, cloche, cochon, pluie** : montés par `prise()` à partir de `build/sons/table.mp3`. `PRISES` donne la place de chaque extrait.
+
+`RECETTE` les assemble, avec trois versions par bruit pour que deux coups ne se ressemblent jamais tout à fait. Un court écho de préau et la place du joueur, à gauche ou à droite, complètent l'ensemble. `node tests/confort.js` vérifie que chaque bruit reste audible.
 
 La musique se programme par petits morceaux d'avance, ce qui évite les trous. Le son démarre au premier toucher, comme les navigateurs le demandent. Il se met en veille quand la page est cachée, quand tout est coupé, ou après 15 secondes sans bruit ni musique.
 

@@ -126,7 +126,7 @@ Toucher la table accélère ce qui est en cours. Le réglage "Animations" et cel
 
 ## Le son
 
-Le navigateur fabrique tous les sons, sans fichier. Chacun imite une matière :
+Les dominos, la table, les clés, la cloche, le cochon et la pluie viennent de [vrais enregistrements](licences.md#les-enregistrements). Le navigateur calcule les bruits de cartes et la musique :
 
 | Bruit | Ce qu'on doit entendre |
 |---|---|
