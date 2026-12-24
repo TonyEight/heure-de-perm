@@ -489,6 +489,7 @@ const BEL = (() => {
     if (hasard(e) < f.flou) return { c: naif(main, e.pli, e.atout, j, e.o, e) };
     const vus = f.oubli ? e.vus.filter((c, i) => i >= e.vus.length - e.pli.length - 4 || retient(e, j, c, f.oubli * (rg(c) === 7 || cc(c) === e.atout ? .5 : 1))) : e.vus; // les as et les atouts se retiennent mieux
     const rapide = { c: politique(main, e.pli, e.atout, j, e.o, vus, indices(e)) };
+    if (e.pli.length === 3 && rg(rapide.c) === 3 && cc(rapide.c) !== e.atout && e.pli[maitre(e.pli, e.atout)].j % 2 === j % 2) return rapide; // le pli est à son équipe : il donne son dix sans calculer
     return f.essais ? cherche(e, f.essais, rapide.c) || rapide : rapide;
   }
   function cherche(e, essais, habitude) {
@@ -863,7 +864,8 @@ const CHI = (() => {
     const fin = l.find(m => m.l?.length === main.length); if (fin) return fin; // finir, personne ne l'oublie
     if (hasard(e) < f.flou) return naif(e, l);
     const menace = Math.min(...e.mains.filter((_, i) => i !== j).map(x => x.length)), garde2 = e.table?.q.n === 1 && main.length > 5 && menace > 3 && l.some(m => m.l && rg(m.l[0]) < 12); // pas de 2 gâché quand une carte plus petite suffit
-    const h = l.filter(m => !(garde2 && m.l && rg(m.l[0]) === 12)).map(m => ({ m, v: evalue(e, m, main, f.audace) + (n < 2 ? hasard(e) * 9 : 0) })).sort((a, b) => b.v - a.v);
+    const tas = garde2 ? decoupe(main, e.o) : [], libre = tas.filter(x => x.length === 1 && x[0] > e.table.q.f && rg(x[0]) < 12).map(x => x[0]).sort((a, b) => a - b)[0], casse = m => libre !== undefined && m.l && m.l[0] > libre && tas.some(x => x.length > 1 && x.length < 4 && x.includes(m.l[0])); // une paire ne se casse pas quand une carte seule et plus petite passe
+    const h = l.filter(m => !(garde2 && m.l && rg(m.l[0]) === 12) && !casse(m)).map(m => ({ m, v: evalue(e, m, main, f.audace) + (n < 2 ? hasard(e) * 9 : 0) })).sort((a, b) => b.v - a.v);
     if (!f.essais || h[0].v > 9e3) return h[0].m;
     const c = h.slice(0, n > 3 ? 7 : 5); if (e.table && !c.some(x => x.m.passe)) c.push(h.find(x => x.m.passe));
     const tot = c.map(() => 0), N = Math.round(f.essais * .8), t0 = montre(); let k = 0;
@@ -1748,7 +1750,8 @@ function pense(e, j, n) { // une évidence se joue vite, un vrai choix prend du 
   return (base * (.7 + Math.random() * .65) + (seul ? 0 : n * 45) + (!seul && Math.random() < .07 ? 750 : 0)) * (caractere(j).pose || 1) * RY();
 }
 function tonTour() {
-  const e = P.e; if (vue.sel?.length && e.phase === 'jeu') { const c = vue.sel, ok = P.jeu === 'chinois' ? CHI.valide(e, c).ok || !e.table : J.coups(e).some(m => (m.t ?? m.c) === c[0]); if (!ok) vue.sel = []; } dessine(); vibre(12);
+  const e = P.e; if (vue.sel?.length && e.phase === 'jeu') { const c = vue.sel; if (P.jeu !== 'chinois') { if (!J.coups(e).some(m => (m.t ?? m.c) === c[0])) vue.sel = []; } else if (e.table && !CHI.valide(e, c).ok) { const l = J.coups(e).filter(m => m.l && c.every(x => m.l.includes(x))).sort((a, b) => CHI.lit(a.l, e.o).f - CHI.lit(b.l, e.o).f); vue.sel = !l.length ? [] : e.table.q.n < 5 ? l[0].l.slice() : c; } } // un coup préparé en avance se garde tant qu'il peut aboutir
+  dessine(); vibre(12);
   if (P.jeu === 'belote' && e.phase === 'jeu' && S.r.auto && e.mains[0].length === 1) return tour(() => jeJoue({ c: e.mains[0][0] }), 420 * RY()); // la dernière carte part toute seule
   if (P.jeu === 'domino') { const l = J.coups(e); if (l[0].passe) { if (S.r.auto) { agir('<span class="dit">Rien ne passe</span>'); return tour(() => jeJoue({ passe: 1 }), 700 * RY()); } agir('<button class="btn rouge" id="boude">Boudé</button>'); $('#boude').onclick = () => jeJoue({ passe: 1 }); } else if (l[0].pioche) { agir('<button class="btn" id="pioche">Piocher</button>'); $('#pioche').onclick = () => jeJoue({ pioche: 1 }); } else agir(aToiHTML(e.force >= 0 ? 'Tu ouvres avec ton plus fort domino' : !e.pose ? 'Tu ouvres, choisis un domino' : 'À toi')); if (e.force >= 0) { vue.vise = [e.force]; dessineMain(); } else if (vue.sel.length) cibles(vue.sel[0]); }
   if (P.jeu === 'belote' && e.phase === 'jeu') agir(aToiHTML(e.pli.length ? 'À toi' : 'À toi d\'entamer'));

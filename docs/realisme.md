@@ -45,6 +45,7 @@ Ce que les adversaires doivent faire pour ressembler à de vrais joueurs, d'où 
 |---|---|---|---|
 | Belote, contrats tenus | 70 à 88 % | 78 à 82 % | il faut en tenir [7 sur 10](https://jeux-multijoueurs.fr/belote/articles_blog/prendre-belote-tenir-sept-contrats-sur-dix) pour ne pas perdre de points |
 | Belote, valet et neuf pris au premier tour | 88 % et plus | 96 à 99 % | les guides conseillent de [prendre presque toujours](https://univ-belote.fr/strategies/quand-prendre) |
+| Belote, dix refusé au partenaire maître du pli, quand l'as court encore | 10 % au plus | 0 à 1 % | choix du jeu. Avant correction, les joueurs forts le refusaient une fois sur quatre |
 | Belote, donnes où personne ne prend | 3 à 16 % | 6 à 9 % | choix du jeu |
 | Contrée, contrats tenus | 65 à 85 % | 72 à 81 % | choix du jeu, autour du meilleur réglage trouvé |
 | Contrée, contrats coinchés | 4 à 22 % | 12 à 19 % | choix du jeu |
@@ -52,6 +53,7 @@ Ce que les adversaires doivent faire pour ressembler à de vrais joueurs, d'où 
 | Domino, tours passés | un bon joueur boude moins et fait bouder les autres | 15,6 puis 13,7 % pour lui, 15,7 puis 17,4 % pour les autres | [conseils de stratégie](https://rarepike.com/dominoes/strategy-for-beginners/) |
 | Domino, doubles gardés en fin de manche | moins qu'un débutant | 28 puis 20 % | [conseils de stratégie](https://rarepike.com/dominoes/strategy-for-beginners/) |
 | Poker chinois, 2 joué alors qu'une carte plus petite suffisait | moins qu'un débutant | 10 puis 4 % | guides du jeu : garder ses 2 pour la fin |
+| Poker chinois, paire cassée pour rien | 3 % au plus | moins de 1 % | choix du jeu. Une paire cassée pour garder une suite ou cinq cartes de même couleur ne compte pas |
 
 ## La difficulté du parcours
 
@@ -60,8 +62,8 @@ Ce que les adversaires doivent faire pour ressembler à de vrais joueurs, d'où 
 | Année | Cible, niveaux validés au premier essai | Mesuré |
 |---|---|---|
 | Seconde | 54 à 70 % | 62 % |
-| Première | 47 à 62 % | 52 % |
-| Terminale | 38 à 54 % | 46 % |
+| Première | 47 à 62 % | 53 % |
+| Terminale | 38 à 54 % | 47 % |
 
 Mesure faite sur 30 parties par niveau : le total d'une année est fiable, le chiffre d'un niveau seul varie beaucoup. Aucun niveau ne doit descendre sous 20 %. Ces cibles sont un choix : on perd de temps en temps, et un niveau passe en deux ou trois essais.
 
@@ -74,6 +76,7 @@ Deux équipes identiques jouent les mêmes donnes, puis échangent leurs places.
 | Seuil de prise à la belote | 62 et 58 | 52 | environ 7 points par donne |
 | Prudence des annonces à la contrée | 6 de moins | 6 de plus | environ 32 points par donne |
 | Coinche | jamais | au-delà de 72 % de chances de chute estimées | sans effet mesurable par rapport à 62 %, avec moins de coinches ratées |
+| Dix donné au partenaire maître, paires gardées entières | calculés à chaque coup | réflexe | aucun effet mesurable sur la force, gardés parce qu'une vraie table joue ainsi |
 | Appel de l'as, retenue des 2 | absents | présents | aucun, gardés parce qu'ils sonnent juste |
 
 ## Ce qui reste un choix du jeu

@@ -164,7 +164,8 @@ const CHI = (() => {
     const fin = l.find(m => m.l?.length === main.length); if (fin) return fin; // finir, personne ne l'oublie
     if (hasard(e) < f.flou) return naif(e, l);
     const menace = Math.min(...e.mains.filter((_, i) => i !== j).map(x => x.length)), garde2 = e.table?.q.n === 1 && main.length > 5 && menace > 3 && l.some(m => m.l && rg(m.l[0]) < 12); // pas de 2 gâché quand une carte plus petite suffit
-    const h = l.filter(m => !(garde2 && m.l && rg(m.l[0]) === 12)).map(m => ({ m, v: evalue(e, m, main, f.audace) + (n < 2 ? hasard(e) * 9 : 0) })).sort((a, b) => b.v - a.v);
+    const tas = garde2 ? decoupe(main, e.o) : [], libre = tas.filter(x => x.length === 1 && x[0] > e.table.q.f && rg(x[0]) < 12).map(x => x[0]).sort((a, b) => a - b)[0], casse = m => libre !== undefined && m.l && m.l[0] > libre && tas.some(x => x.length > 1 && x.length < 4 && x.includes(m.l[0])); // une paire ne se casse pas quand une carte seule et plus petite passe
+    const h = l.filter(m => !(garde2 && m.l && rg(m.l[0]) === 12) && !casse(m)).map(m => ({ m, v: evalue(e, m, main, f.audace) + (n < 2 ? hasard(e) * 9 : 0) })).sort((a, b) => b.v - a.v);
     if (!f.essais || h[0].v > 9e3) return h[0].m;
     const c = h.slice(0, n > 3 ? 7 : 5); if (e.table && !c.some(x => x.m.passe)) c.push(h.find(x => x.m.passe));
     const tot = c.map(() => 0), N = Math.round(f.essais * .8), t0 = montre(); let k = 0;

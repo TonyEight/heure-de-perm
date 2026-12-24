@@ -266,6 +266,7 @@ const BEL = (() => {
     if (hasard(e) < f.flou) return { c: naif(main, e.pli, e.atout, j, e.o, e) };
     const vus = f.oubli ? e.vus.filter((c, i) => i >= e.vus.length - e.pli.length - 4 || retient(e, j, c, f.oubli * (rg(c) === 7 || cc(c) === e.atout ? .5 : 1))) : e.vus; // les as et les atouts se retiennent mieux
     const rapide = { c: politique(main, e.pli, e.atout, j, e.o, vus, indices(e)) };
+    if (e.pli.length === 3 && rg(rapide.c) === 3 && cc(rapide.c) !== e.atout && e.pli[maitre(e.pli, e.atout)].j % 2 === j % 2) return rapide; // le pli est à son équipe : il donne son dix sans calculer
     return f.essais ? cherche(e, f.essais, rapide.c) || rapide : rapide;
   }
   function cherche(e, essais, habitude) {

@@ -114,7 +114,7 @@ L'autre jeu appelé poker chinois se trouve en partie libre. On range treize car
 
 ## Battre, couper, donner
 
-Entre deux donnes, le paquet garde la trace de ce qui vient d'être joué. C'est ce qui se passe à une vraie table : après plusieurs tours de carreau, les carreaux se suivent dans le tas. Battre et couper les sépare en partie, et certains retombent ensemble.
+Entre deux donnes, le paquet garde la trace de ce qui vient d'être joué. C'est ce qui se passe à une vraie table : après plusieurs tours de carreau, les carreaux se suivent dans le tas. Battre et couper les sépare en partie, et certains retombent ensemble. Après deux plis d'une même couleur, un joueur reçoit quatre cartes ou plus de cette couleur 42 % du temps à la donne suivante, contre 33 % avec un hasard pur.
 
 | Étape | Belote | Poker chinois | Domino |
 |---|---|---|---|

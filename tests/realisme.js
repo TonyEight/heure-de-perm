@@ -1,8 +1,8 @@
 // Mesure si les adversaires jouent comme à une vraie table, face à des cibles écrites dans docs/realisme.md.
 // node tests/realisme.js [donnes]            habitudes de jeu, moins de deux minutes
 // node tests/realisme.js parcours [parties]  difficulté des 60 niveaux, compter plusieurs dizaines de minutes
-const fs = require('fs'), path = require('path'), S = f => fs.readFileSync(path.join(__dirname, '../build/code', f + '.js'), 'utf8');
-const { JEUX, NIVEAUX, TEMPER } = new Function(['base', 'belote', 'domino', 'chinois', 'donnees'].map(S).join('\n') + ';return {JEUX,NIVEAUX,TEMPER}')();
+const fs = require('fs'), path = require('path'), S = f => fs.readFileSync(path.join(process.env.CODE || path.join(__dirname, '../build/code'), f + '.js'), 'utf8');
+const { JEUX, NIVEAUX, TEMPER, BEL } = new Function(['base', 'belote', 'domino', 'chinois', 'donnees'].map(S).join('\n') + ';return {JEUX,NIVEAUX,TEMPER,BEL}')();
 let rates = 0;
 const pc = (a, b) => b ? a / b * 100 : 0;
 const veut = (nom, v, min, max) => { const ok = v >= min && v <= max; if (!ok) rates++; console.log(`${ok ? 'ok     ' : 'ÉCHEC  '} ${nom} : ${v.toFixed(1)} (attendu entre ${min} et ${max})`); };
@@ -38,6 +38,30 @@ if (process.argv[2] === 'parcours') {
     const J = JEUX.belote, e = J.nouvelle({ contree: true, cible: 1e9, annonces: false, sansTout: false }, 5 + f), M = Math.ceil(N * .8); let d = 0, ok = 0, co = 0, cc = 0, h = 0;
     while (d < M) { if (e.phase === 'finDonne') { const o = e.resu.etat === 'fait'; d++; if (o) ok++; if (e.contrat.v >= 110) h++; if (e.mult > 1) { co++; if (!o) cc++; } J.continuer(e); continue; } J.joue(e, J.ia(e, f)); }
     veut(`Contrée, ${NOM[f]} : contrats tenus (%)`, pc(ok, d), 65, 85); veut(`Contrée, ${NOM[f]} : annonces à 110 et plus (%)`, pc(h, d), 15, 45); veut(`Contrée, ${NOM[f]} : contrats coinchés (%)`, pc(co, d), 4, 22); veut(`Contrée, ${NOM[f]} : coinches réussies (%)`, pc(cc, co), 58, 95);
+  }
+  for (const f of [2, 3]) { // le dix donné au partenaire maître, quand l'as de la couleur court encore
+    const J = JEUX.belote, B = BEL, e = J.nouvelle({ cible: 1e9, annonces: false }, 40 + f); let n = 0, refus = 0, d = 0;
+    while (d < N) {
+      if (e.phase === 'finDonne') { d++; J.continuer(e); continue; } const m = J.ia(e, f);
+      if (e.phase === 'jeu' && e.pli.length === 3 && e.pli[B.maitre(e.pli, e.atout)].j % 2 === e.tour % 2) {
+        const l = J.coups(e).map(x => x.c), main = e.mains[e.tour], vu = c => e.vus.includes(c) || main.includes(c) || e.pli.some(z => z.c === c);
+        if (l.some(c => c >> 3 !== e.atout && (c & 7) === 3 && !vu(c + 4)) && l.some(c => !B.pts(c, e.atout))) { n++; if (B.pts(m.c, e.atout) < 10) refus++; }
+      }
+      J.joue(e, m);
+    }
+    veut(`Belote, ${NOM[f]} : dix refusé au partenaire maître (%)`, pc(refus, n), 0, 10);
+  }
+  for (const f of [2, 3]) { // une paire cassée pour rien : une carte seule et plus petite passait, sans suite, couleur ni brelan à protéger
+    const J = JEUX.chinois, e = J.nouvelle({ limite: 1e9 }, 60 + f); let n = 0, casse = 0, d = 0;
+    while (d < N * .6) {
+      if (e.phase === 'finDonne') { d++; J.continuer(e); continue; } const m = J.ia(e, f), main = e.mains[e.tour];
+      if (e.table?.q.n === 1 && m.l && e.mains.every(h => h.length > 3)) {
+        const rang = r => main.filter(x => x >> 2 === r).length, suite = [0, 1, 2, 3, 4, 5, 6, 7].some(r => [0, 1, 2, 3, 4].every(k => rang(r + k))) || [0, 1, 2, 3].some(k => main.filter(x => (x & 3) === k).length > 4);
+        const seule = main.find(x => x > e.table.q.f && rang(x >> 2) === 1 && x >> 2 < 12); if (!suite && main.length > 5 && seule !== undefined) { n++; if (m.l[0] > seule && rang(m.l[0] >> 2) === 2 && m.l[0] >> 2 < 11) casse++; }
+      }
+      J.joue(e, m);
+    }
+    veut(`Poker chinois, ${NOM[f]} : paire cassée pour rien (%)`, pc(casse, n), 0, 3);
   }
   // Domino et poker chinois : le joueur mesuré affronte trois débutants, sur les mêmes donnes
   const T = []; for (let a = 0; a < 7; a++) for (let b = a; b < 7; b++) T.push([a, b]);

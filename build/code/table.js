@@ -256,7 +256,8 @@ function pense(e, j, n) { // une évidence se joue vite, un vrai choix prend du 
   return (base * (.7 + Math.random() * .65) + (seul ? 0 : n * 45) + (!seul && Math.random() < .07 ? 750 : 0)) * (caractere(j).pose || 1) * RY();
 }
 function tonTour() {
-  const e = P.e; if (vue.sel?.length && e.phase === 'jeu') { const c = vue.sel, ok = P.jeu === 'chinois' ? CHI.valide(e, c).ok || !e.table : J.coups(e).some(m => (m.t ?? m.c) === c[0]); if (!ok) vue.sel = []; } dessine(); vibre(12);
+  const e = P.e; if (vue.sel?.length && e.phase === 'jeu') { const c = vue.sel; if (P.jeu !== 'chinois') { if (!J.coups(e).some(m => (m.t ?? m.c) === c[0])) vue.sel = []; } else if (e.table && !CHI.valide(e, c).ok) { const l = J.coups(e).filter(m => m.l && c.every(x => m.l.includes(x))).sort((a, b) => CHI.lit(a.l, e.o).f - CHI.lit(b.l, e.o).f); vue.sel = !l.length ? [] : e.table.q.n < 5 ? l[0].l.slice() : c; } } // un coup préparé en avance se garde tant qu'il peut aboutir
+  dessine(); vibre(12);
   if (P.jeu === 'belote' && e.phase === 'jeu' && S.r.auto && e.mains[0].length === 1) return tour(() => jeJoue({ c: e.mains[0][0] }), 420 * RY()); // la dernière carte part toute seule
   if (P.jeu === 'domino') { const l = J.coups(e); if (l[0].passe) { if (S.r.auto) { agir('<span class="dit">Rien ne passe</span>'); return tour(() => jeJoue({ passe: 1 }), 700 * RY()); } agir('<button class="btn rouge" id="boude">Boudé</button>'); $('#boude').onclick = () => jeJoue({ passe: 1 }); } else if (l[0].pioche) { agir('<button class="btn" id="pioche">Piocher</button>'); $('#pioche').onclick = () => jeJoue({ pioche: 1 }); } else agir(aToiHTML(e.force >= 0 ? 'Tu ouvres avec ton plus fort domino' : !e.pose ? 'Tu ouvres, choisis un domino' : 'À toi')); if (e.force >= 0) { vue.vise = [e.force]; dessineMain(); } else if (vue.sel.length) cibles(vue.sel[0]); }
   if (P.jeu === 'belote' && e.phase === 'jeu') agir(aToiHTML(e.pli.length ? 'À toi' : 'À toi d\'entamer'));

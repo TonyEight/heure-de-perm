@@ -7,6 +7,9 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 ### La table répond mieux
 
 - **"Rejouer" en fin de partie** : la nouvelle table ne répondait plus aux appuis. Corrigé, avec un test qui joue une session entière par les seuls boutons.
+- **Coup préparé en avance** : au poker chinois, les cartes choisies pendant le tour des autres restent choisies tant qu'elles peuvent former une combinaison. Avant, elles se perdaient face à cinq cartes.
+- **Adversaires à la belote** : les joueurs forts donnent leur dix au partenaire maître du pli. Avant, ils le refusaient une fois sur quatre.
+- **Adversaires au poker chinois** : ils ne cassent plus une paire quand une carte seule et plus petite passe.
 - **La main** : les cartes et les dominos glissent à leur nouvelle place, au lieu de sauter. Les visages changent d'expression sans être redessinés en entier.
 - **"Compléter" au poker chinois** : deux cartes choisies suffisent, le bouton trouve la plus petite combinaison autour d'elles.
 - **Petits écrans** : plus de score coupé, de carte hors de la table ni de consigne cachée par la carte levée, de 320 à 1280 pixels de large.

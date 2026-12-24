@@ -24,6 +24,12 @@ for (const [jeu, o, nb] of CAS) for (const melange of ['coupe', 'table', 'battu'
   if (melange !== 'coupe') vrai(chi < 1.45, `${cle}, ${melange} : personne n'est favorisé`);
 }
 for (const k of ['belote', 'belote contrée']) { const r = res[k]; vrai(r.coupe.ens > r.table.ens && r.table.ens > r.parfait.ens * 1.04 && r.battu.ens < r.table.ens, `${k} : les plis laissent une trace, et bien battre l'efface`); }
+// une couleur ramassée ensemble revient en mains longues, sauf quand le paquet est mélangé à la perfection
+const longue = {}; for (const melange of ['table', 'parfait']) {
+  const J = JEUX.belote, e = J.nouvelle({ contree: true, cible: 1e9, melange }, 91); let n = 0, q = 0;
+  for (let d = 0; d < N * 3; d++) { joueDonne(J, e); const p = e.tas.flat(); J.continuer(e); if (p.length === 8) for (let s = 0; s < 4; s++) if (p.filter(l => l.filter(x => x >> 3 === s).length >= 3).length >= 2) { n++; if (e.mains.some(l => l.filter(x => x >> 3 === s).length >= 4)) q++; } }
+  longue[melange] = q / n;
+} vrai(longue.table > longue.parfait * 1.15, `belote : après deux plis d'une même couleur, un joueur en reçoit quatre ou plus ${pc(longue.table)} du temps, contre ${pc(longue.parfait)} avec un hasard pur`);
 // 3. qui donne au poker chinois, selon le réglage
 for (const [q, bon] of [['perdant', e => e.resu.s[JEUX.chinois.gestes(e).donneur] === Math.max(...e.resu.s)], ['gagnant', e => e.resu.s[JEUX.chinois.gestes(e).donneur] === Math.min(...e.resu.s)], ['tour', e => JEUX.chinois.gestes(e).donneur === (e.donneur + 1) % 4]]) {
   const J = JEUX.chinois, e = J.nouvelle({ limite: 1e9, quiDonne: q }, 8); let ok = 0; for (let i = 0; i < 40; i++) { joueDonne(J, e); const d = J.gestes(e).donneur; if (bon(e)) { J.continuer(e); if (e.donneur === d) ok++; } else J.continuer(e); } vrai(ok === 40, `poker chinois, ${q} : le bon joueur donne, ${ok} fois sur 40`);
