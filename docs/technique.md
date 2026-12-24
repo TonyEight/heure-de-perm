@@ -65,7 +65,7 @@ flowchart LR
 | `build/gabarit.html` | squelette de la page |
 | `build/style.css` | tout l'habillage |
 | `build/polices/` | trois polices et leur licence |
-| `build/code/base.js` | hasard rejouable, forces des adversaires |
+| `build/code/base.js` | hasard rejouable, gestes de mélange, forces des adversaires |
 | `build/code/belote.js` | règles et adversaires de la belote et de la contrée |
 | `build/code/domino.js` | règles et adversaires du domino |
 | `build/code/chinois.js` | règles et adversaires de la course et du treize |
@@ -99,18 +99,32 @@ Chaque jeu est un objet de `JEUX`, sans lien avec l'affichage. Il peut donc tour
 | `nouvelle(options, graine)` | crée l'état d'une partie |
 | `coups(état)` | liste les coups permis au joueur dont c'est le tour |
 | `joue(état, coup)` | applique le coup et renvoie les événements à montrer |
-| `ia(état, force)` | choisit un coup pour un adversaire |
+| `ia(état, force, caractère)` | choisit un coup pour un adversaire |
 | `conseil(état)` | propose un coup au joueur, avec une raison |
-| `continuer(état)` | lance la donne suivante |
+| `gestes(état)` | dit qui bat et qui coupe la prochaine fois |
+| `continuer(état, geste)` | lance la donne suivante. `geste` vaut `{ coupe: 0.4 }` ou `{ bat: 'peu' }` quand le joueur s'en charge |
 
-L'état est du JSON simple. Il contient sa propre graine de hasard : une partie peut être sauvegardée, reprise ou rejouée à l'identique.
+L'état est du JSON simple. Il contient son propre hasard : une partie peut être sauvegardée, reprise ou rejouée à l'identique.
+
+## Le hasard et le paquet
+
+- **Source** : quatre entiers de 32 bits tirés par `crypto.getRandomValues`, puis un générateur sfc32. Ces 128 bits dépassent le nombre de donnes possibles à 52 cartes et quatre joueurs, environ 2 puissance 96.
+- **Tirages** : `entier(e, n)` rejette les valeurs qui favoriseraient un résultat. `melange()` est un tirage de Fisher-Yates.
+- **Renouvellement** : `secoueHasard()` ajoute du hasard neuf avant chaque donne, sauf pour la partie du jour.
+- **Séparation** : les adversaires réfléchissent avec un hasard dérivé (`aPart()`). Leurs calculs ne changent rien aux donnes.
+- **Gestes** : `batMain()` fait glisser des petits tas, `batRiffle()` emboîte deux moitiés, `coupePaquet()` coupe, `donne()` distribue par paquets. `BATTAGES` décrit les façons de battre, `TEMPER` les attribue aux personnages.
+- **Mémoire du paquet** : `ramasseTout()` remet les cartes dans l'ordre où la table les a laissées. Au domino, `brassage()` fait tourner les pièces autour de points au hasard, puis chacun prend les plus proches.
+
+Le test `hasard.js` mesure l'équilibre entre joueurs et la trace laissée par les plis.
 
 ## Les adversaires
 
-`FORCES`, dans `base.js`, règle deux valeurs par niveau : `flou`, la part de hasard dans le jugement, et `essais`, le nombre de distributions imaginées.
+`FORCES`, dans `base.js`, règle trois valeurs par niveau : `flou`, la part de coups joués comme un débutant (`naif()`), `oubli`, la part des cartes tombées qu'il ne retient pas, et `essais`, le nombre de distributions imaginées. `esprit()` y ajoute la mémoire et l'audace du personnage, rangées dans `TEMPER`.
 
 1. Une note rapide classe les coups possibles.
 2. À partir de "Sérieux", l'adversaire tire au sort des mains compatibles avec les cartes déjà vues, joue la suite en accéléré, et garde le coup qui réussit le mieux.
+
+Les mains imaginées tiennent compte de ce qui a été dit et montré : prises, annonces, passes, boudes, appels. Le calcul s'arrête au bout de 0,22 seconde, même sur un appareil lent.
 
 Il ne lit jamais les mains réelles. Le [test des moteurs](tests.md) mesure la durée du coup le plus long.
 
@@ -118,7 +132,11 @@ Il ne lit jamais les mains réelles. Le [test des moteurs](tests.md) mesure la d
 
 `table.js` affiche l'état et enchaîne les tours.
 
+- `jeJoue()` reçoit tous les coups du joueur et écarte les appuis en double, en retard ou interdits.
 - `coup()` applique un coup, joue les sons et lance les répliques.
+- `pense()` donne le temps de réflexion, selon la difficulté du choix et le personnage.
+- `prise` suit la carte tenue sous le doigt, même si l'écran se redessine.
+- Deux garde-fous relancent la partie : l'un après une erreur, l'autre si plus aucun tour n'est prévu.
 - `tour()` programme le prochain tour. Un seul attend à la fois, même en jouant très vite.
 - `presse()` avance ce qui est en cours quand on touche la table.
 - `RD`, `RY`, `RG` et `RP` donnent les durées de distribution, de réflexion, de mouvement et de lecture du pli.

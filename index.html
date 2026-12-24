@@ -143,6 +143,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--bas)}input[type=text
 .bulle{min-width:84px}.bulle b{font-weight:800}.bulle small{display:block;font-size:.84em;font-weight:600;color:var(--gris);line-height:1.2;margin-top:1px}
 .agir .dit.kr small{display:block;font-size:.84em;font-weight:600;opacity:.85}
 .bjr{font-size:1.02em}.dolo{margin:12px 0;padding:10px 14px;border-left:6px solid var(--mangue);background:#fff3d6;border-radius:0 12px 12px 0;text-align:left}.dolo p{font-weight:800;font-size:1.1em;line-height:1.25;margin:2px 0 4px;color:var(--bleu)}.dolo span{display:block;line-height:1.35}.dolo small{color:var(--gris)}.dolo .adieu{display:block;margin-top:6px}
+.geste{margin:14px 0 4px}.geste p{margin-bottom:8px}#coupe{display:block;width:100%;padding:16px 26px 10px;border:0;background:rgba(23,144,142,.14);border-radius:12px;touch-action:none;cursor:pointer}#coupe span{position:relative;display:block;height:74px;margin-right:46px;pointer-events:none}#coupe i{position:absolute;top:0;width:46px;transition:transform .12s;filter:drop-shadow(-1px 1px 0 rgba(30,10,20,.35))}#coupe i svg{display:block;width:100%;height:auto}#coupe i.leve{transform:translateY(-9px)}#coupe:focus-visible{outline:3px solid var(--mangue)}
+.restes{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px}.restes svg{width:13px;height:auto}.restes.ct{gap:1px}.restes.ct svg{width:29px}
+.remplit{position:relative;overflow:hidden}.remplit:after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--encre);opacity:.55;transform-origin:left;animation:remplit 5s linear forwards}@keyframes remplit{from{transform:scaleX(0)}to{transform:none}}
+.actions.trois{gap:8px;flex-wrap:nowrap}.actions.trois .btn{flex:1 1 0;padding-left:6px;padding-right:6px}.bi{display:block;line-height:1.1}.bi b{display:block}.bi small{display:block;font-size:.72em;font-weight:600;opacity:.8}
+.chif{display:flex;flex-wrap:wrap;gap:10px 6px;margin:8px 0}.chif span{display:grid;justify-items:center;gap:4px;width:38px}.chif svg{width:26px;height:auto}
+.tab.mots td:last-child{white-space:normal}.tab.mots td:first-child{width:46%}
 
 </style>
 </head>
@@ -152,25 +158,64 @@ input[type=range]{width:100%;height:44px;accent-color:var(--bas)}input[type=text
 'use strict';
 /* ---------- Base : hasard rejouable, petits outils ---------- */
 // Le hasard vit dans l'état de la partie : une donne peut être reprise ou rejouée à l'identique.
-const hasard = e => { // e.g : graine courante (entier)
-  e.g = (e.g + 0x6D2B79F5) | 0;
-  let t = Math.imul(e.g ^ (e.g >>> 15), 1 | e.g);
-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+// e.g : quatre entiers de 32 bits (générateur sfc32). 128 bits couvrent toutes les donnes possibles, même à 52 cartes et quatre joueurs (environ 2 puissance 96).
+function semence(g) { // une vraie graine tirée par l'appareil, ou une graine dépliée depuis un entier (partie du jour, tests, anciennes sauvegardes)
+  if (Array.isArray(g)) return g.slice(); let s;
+  if (g === undefined || g === null) { try { s = Array.from(crypto.getRandomValues(new Int32Array(4))); } catch (x) { s = [0, 0, 0, 0].map(() => Math.random() * 4294967296 | 0); } }
+  else { let h = g | 0; s = [0, 0, 0, 0].map(() => { h = (h + 0x9E3779B9) | 0; let t = Math.imul(h ^ (h >>> 16), 0x21F0AAAD); t = Math.imul(t ^ (t >>> 15), 0x735A2D97); return t ^ (t >>> 15); }); }
+  const e = { g: s }; for (let i = 0; i < 15; i++) tire32(e); return s;
+}
+const tire32 = e => {
+  if (!Array.isArray(e.g)) e.g = semence(e.g ?? 0); const s = e.g, t = (s[0] + s[1] + s[3]) | 0;
+  s[3] = (s[3] + 1) | 0; s[0] = s[1] ^ (s[1] >>> 9); s[1] = (s[2] + (s[2] << 3)) | 0; s[2] = ((s[2] << 21 | s[2] >>> 11) + t) | 0; return t >>> 0;
 };
-const melange = (l, e) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(hasard(e) * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+const hasard = e => tire32(e) / 4294967296;
+const entier = (e, n) => { const max = 4294967296 - 4294967296 % n; let x; do x = tire32(e); while (x >= max); return x % n; }; // de 0 à n - 1, sans favoriser personne
+const derive = (g, k) => { const s = semence(g); s[3] ^= k; const e = { g: s }; for (let i = 0; i < 12; i++) tire32(e); return s; }; // un autre hasard, sans toucher à celui de la partie
+const secoueHasard = e => { const x = semence(); e.g = semence(e.g).map((v, i) => v ^ x[i]); };
+const cloche = e => hasard(e) + hasard(e) + hasard(e) - 1.5; // autour de zéro, rarement loin
+const melange = (l, e) => { for (let i = l.length - 1; i > 0; i--) { const j = entier(e, i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+
+/* ----- Les gestes de la vraie vie : battre, couper, donner. l[0] est le dessus du paquet. ----- */
+// Entre deux donnes le paquet garde la mémoire des plis : les cartes rangées ensemble restent souvent voisines.
+function batMain(l, e, gros = 5) { // battre à la main : on fait glisser des petits tas du dessus vers le dessous
+  const r = []; for (let i = 0; i < l.length;) { const n = Math.max(1, Math.min(l.length - i, Math.round(gros * (.35 + hasard(e) * 1.3)))); r.unshift(...l.slice(i, i + n)); i += n; } return r;
+}
+function batRiffle(l, e) { // à l'américaine : deux moitiés qui s'emboîtent, plus ou moins bien
+  const k = Math.max(1, Math.min(l.length - 1, Math.round(l.length / 2 + cloche(e) * l.length * .14))), a = l.slice(0, k), b = l.slice(k), r = [];
+  while (a.length || b.length) r.push(hasard(e) * (a.length + b.length) < a.length ? a.shift() : b.shift()); return r;
+}
+function coupePaquet(l, e, ou) { const n = l.length, x = ou === undefined ? .5 + cloche(e) * .28 : ou, k = Math.max(3, Math.min(n - 3, Math.round(n * x))); return l.slice(k).concat(l.slice(0, k)); }
+const BATTAGES = { // façon de battre de chacun : [à la main, taille des tas, à l'américaine], avec un minimum et un maximum de passages
+  normal: [[3, 5], 6, [0, 0]], presse: [[2, 3], 6, [0, 0]], soigneux: [[2, 3], 5, [2, 3]], lent: [[5, 7], 5, [0, 0]], frime: [[0, 1], 6, [1, 2]], brouillon: [[2, 3], 9, [0, 1]], peu: [[1, 2], 7, [0, 0]], bien: [[3, 4], 5, [1, 1]], longtemps: [[5, 6], 4, [5, 6]]
+};
+function rebat(l, e, mode, facon, ou) { // retourne { p : le paquet prêt, fois, riffle }
+  if (mode === 'parfait') return { p: melange(l.slice(), e), fois: 0, riffle: 0 }; let p = l.slice(), fois = 0, riffle = 0;
+  if (mode !== 'coupe') { const [m, t, r] = BATTAGES[mode === 'battu' ? 'longtemps' : facon] || BATTAGES.normal, nb = x => x[0] + entier(e, x[1] - x[0] + 1); riffle = nb(r); fois = nb(m); for (let i = 0; i < riffle; i++) p = batRiffle(p, e); for (let i = 0; i < fois; i++) p = batMain(p, e, t); }
+  return { p: coupePaquet(p, e, ou), fois, riffle };
+}
+function donne(p, n, premier, paquets) { // donne dans l'ordre de la table, par paquets. Retourne les mains et ce qui reste
+  const m = Array.from({ length: n }, () => []); let i = 0; for (const k of paquets) for (let q = 0; q < n; q++) { m[(premier + q) % n].push(...p.slice(i, i + k)); i += k; } return { mains: m, reste: p.slice(i) };
+}
 const suite = n => Array.from({ length: n }, (_, i) => i);
 const copie = o => JSON.parse(JSON.stringify(o));
 const somme = l => l.reduce((a, b) => a + b, 0);
 const graineTexte = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h | 0; };
-// Niveaux des adversaires. "flou" : part de coups joués au feeling. "essais" : donnes imaginées avant de jouer.
+// Niveaux des adversaires. "flou" : part de coups joués comme un débutant. "oubli" : part des cartes tombées qu'il ne retient pas. "essais" : donnes imaginées avant de jouer.
 const FORCES = [
-  { nom: 'Débutant', flou: .42, essais: 0 },
-  { nom: 'Tranquille', flou: .18, essais: 0 },
-  { nom: 'Sérieux', flou: .04, essais: 8 },
-  { nom: 'Redoutable', flou: 0, essais: 26 },
-  { nom: 'Légende', flou: 0, essais: 70 }
+  { nom: 'Débutant', flou: .45, oubli: .7, essais: 0 },
+  { nom: 'Tranquille', flou: .18, oubli: .4, essais: 0 },
+  { nom: 'Sérieux', flou: .05, oubli: .12, essais: 8 },
+  { nom: 'Redoutable', flou: 0, oubli: 0, essais: 26 },
+  { nom: 'Légende', flou: 0, oubli: 0, essais: 70 }
 ];
+// Les adversaires réfléchissent avec leur propre hasard : la donne suivante ne dépend pas de leurs calculs
+const aPart = ia => (e, n, t) => ia({ ...e, g: derive(e.g ?? 0, ((((e.vus?.length || 0) * 31 + e.tour) * 31 + (e.dits?.length || 0) + (e.passes || 0)) * 31 + (e.pli?.length || 0)) * 31 + e.donne * 7 + 1) }, n, t);
+const BUDGET = 220, montre = () => performance.now(); // au plus 0,22 s de calcul par coup, même sur un vieux téléphone
+// Un caractère : audace de -1 à 1, mémoire de -1 à 1. Il nuance le niveau sans le remplacer.
+const esprit = (n, t = {}) => { const f = FORCES[n], m = t.memoire || 0; return { flou: f.flou * (1 - m * .35), oubli: Math.min(.9, f.oubli * (1 - m * .4)), essais: Math.round(f.essais * (1 + m * .25)), audace: t.audace || 0 }; };
+// Ce qu'un joueur a retenu : l'oubli est le même toute la donne, comme une vraie mémoire
+const retient = (e, j, c, oubli) => { if (!oubli) return true; let h = Math.imul((e.brume || 1) ^ (c * 131 + j * 7919 + 1), 0x45D9F3B); h = Math.imul(h ^ (h >>> 15), 0x2C1B3C6D); return ((h ^ (h >>> 13)) >>> 0) / 4294967296 >= oubli; };
 
 /* ---------- Belote : classique et contrée ---------- */
 // Une carte = couleur * 8 + rang. Couleurs : 0 carreau, 1 trèfle, 2 cœur, 3 pique. Rangs : 7 8 9 10 V D R A.
@@ -221,23 +266,33 @@ const BEL = (() => {
     return r;
   }
 
-  const DEF = { contree: false, annonces: true, defausseLibre: true, pisser: false, cible: 501, donnes: 0, sansTout: true, litige: true };
+  const DEF = { contree: false, annonces: true, defausseLibre: true, pisser: false, cible: 501, donnes: 0, sansTout: true, litige: true, melange: 'table' };
   const suivant = j => (j + 1) % 4;
 
   function nouvelle(o, graine) {
-    const e = { jeu: 'belote', o: { ...DEF, ...o }, g: graine | 0, n: 4, scores: [0, 0], donne: 0, donneur: 3, reserve: 0, histo: [] };
+    const e = { jeu: 'belote', o: { ...DEF, ...o }, g: semence(graine), n: 4, scores: [0, 0], donne: 0, donneur: 3, reserve: 0, histo: [] };
     if (o.depart) e.scores = o.depart.slice();
-    e.donneur = Math.floor(hasard(e) * 4);
+    e.donneur = entier(e, 4);
     distribue(e); return e;
   }
-  function distribue(e) {
-    const p = melange(suite(32), e);
-    e.donne++; e.donneur = suivant(e.donneur);
+  const gestes = e => { const d = suivant(e.donneur); return { donneur: d, coupeur: (d + 3) % 4 }; }; // qui bat et donne la prochaine fois, et qui coupe juste avant
+  function ramasseTout(e) { // le paquet tel qu'il est rassemblé après la donne, du dessus vers le dessous
+    const t = e.tas; if (t && t[0].length + t[1].length === 8) { // chaque équipe a empilé ses plis, le dernier est dessus
+      const pile = q => t[q].slice().reverse().flatMap(l => { const x = hasard(e), k = 1 + entier(e, 3); return x < .7 ? l : x < .9 ? l.slice(k).concat(l.slice(0, k)) : l.slice().reverse(); }), q = entier(e, 2); return [...pile(q), ...pile(1 - q)];
+    }
+    if (e.mains && !e.vus.length) { const l = [...(e.retourne !== undefined && e.talon?.length ? [e.retourne] : []), ...[1, 2, 3, 4].flatMap(i => e.mains[(e.donneur + i) % 4].slice().sort((a, b) => a - b)), ...(e.talon || [])]; if (l.length === 32) return l; } // personne n'a pris : les mains sont rendues triées
+    return melange(suite(32), e);
+  }
+  function distribue(e, moi = {}) { // moi : { coupe: 0 à 1, bat: façon } quand le joueur fait le geste lui-même
+    const d = gestes(e), neuf = !e.donne, r = neuf ? rebat(suite(32), e, 'parfait') : rebat(e.o.melange === 'parfait' ? suite(32) : ramasseTout(e), e, e.o.melange, moi.bat || e.o.mains?.[d.donneur], moi.coupe), p = r.p;
+    e.geste = { ...d, fois: r.fois, riffle: r.riffle, neuf }; e.brume = tire32(e); e.tas = [[], []]; e.appel = [-1, -1, -1, -1];
+    e.donne++; e.donneur = d.donneur;
     e.pli = []; e.plis = [0, 0]; e.pts = [0, 0]; e.vus = []; e.vides = [0, 1, 2, 3].map(() => [0, 0, 0, 0]); e.plafond = [99, 99, 99, 99];
     e.ann = [[], [], [], []]; e.annE = [0, 0]; e.bel = -1; e.belDit = 0; e.dernier = null; e.nbPlis = 0;
     e.preneur = -1; e.atout = -1; e.contrat = null; e.passes = 0; e.tour = suivant(e.donneur); e.resu = null;
-    if (e.o.contree) { e.mains = [0, 1, 2, 3].map(i => p.slice(i * 8, i * 8 + 8)); e.phase = 'encheres'; e.dits = []; e.mult = 1; }
-    else { e.mains = [0, 1, 2, 3].map(i => p.slice(i * 5, i * 5 + 5)); e.retourne = p[20]; e.talon = p.slice(21); e.phase = 'prise1'; e.dits = []; }
+    const x = donne(p, 4, e.tour, e.o.contree ? [3, 2, 3] : [3, 2]); e.mains = x.mains;
+    if (e.o.contree) { e.phase = 'encheres'; e.dits = []; e.mult = 1; }
+    else { e.retourne = x.reste[0]; e.talon = x.reste.slice(1); e.phase = 'prise1'; e.dits = []; }
   }
   function lance(e) { // la donne commence vraiment
     e.phase = 'jeu'; e.tour = suivant(e.donneur);
@@ -289,6 +344,7 @@ const BEL = (() => {
     if (e.pli.length) {
       const fm = force(e.pli[maitre(e.pli, e.atout)].c, e.atout, d), pm = e.pli[maitre(e.pli, e.atout)].j;
       if (cc(c) !== d) { e.vides[j][d] = 1; if (e.atout < 4 && cc(c) !== e.atout && !(e.o.pisser || (pm % 2 === j % 2 && e.o.defausseLibre))) e.vides[j][e.atout] = 1; }
+      if (cc(c) !== d && cc(c) !== e.atout && rg(c) < 3 && pm % 2 === j % 2 && e.mains[j].length > 2 && e.appel && e.appel[j] < 0) e.appel[j] = cc(c); // un appel : petite carte défaussée quand le partenaire tient le pli
       if (estA(c, e.atout) && force(c, e.atout, d) < fm && e.atout < 4) e.plafond[j] = Math.min(e.plafond[j], fm - 100);
     }
     e.mains[j].splice(e.mains[j].indexOf(c), 1); e.pli.push({ j, c }); e.vus.push(c); ev.push({ t: 'carte', j, c });
@@ -297,7 +353,7 @@ const BEL = (() => {
     if (e.pli.length < 4) { e.tour = suivant(j); return ev; }
     const g = e.pli[maitre(e.pli, e.atout)].j; e.nbPlis++;
     const v = somme(e.pli.map(x => pts(x.c, e.atout))) + (e.nbPlis === 8 ? 10 : 0);
-    e.pts[g % 2] += v; e.plis[g % 2]++; e.dernier = e.pli; e.pli = []; e.tour = g; ev.push({ t: 'pli', j: g, v, l: e.dernier });
+    e.pts[g % 2] += v; e.plis[g % 2]++; e.dernier = e.pli; (e.tas ||= [[], []])[g % 2].push(e.pli.map(x => x.c)); e.pli = []; e.tour = g; ev.push({ t: 'pli', j: g, v, l: e.dernier });
     if (e.nbPlis === 8) { compte(e); ev.push({ t: 'fin' }); }
     return ev;
   }
@@ -320,10 +376,10 @@ const BEL = (() => {
     const fini = e.o.donnes ? e.donne >= e.o.donnes && e.scores[0] !== e.scores[1] : Math.max(...e.scores) >= e.o.cible && e.scores[0] !== e.scores[1];
     if (fini) { e.phase = 'fin'; e.gagnant = e.scores[0] > e.scores[1] ? 0 : 1; }
   }
-  const continuer = e => { if (e.phase === 'finDonne') distribue(e); };
+  const continuer = (e, moi) => { if (e.phase === 'finDonne') distribue(e, moi); };
 
   /* ----- Les adversaires ----- */
-  // Valeur d'une main pour un atout donné, calée par simulation (voir tests/calage.js)
+  // Valeur d'une main pour un atout donné, calée par simulation
   function vaut(main, a) {
     let v = 0;
     if (a === SA) { for (let c = 0; c < 4; c++) { const l = main.filter(x => cc(x) === c), as = l.some(x => rg(x) === 7), dix = l.some(x => rg(x) === 3); v += (as ? 24 : 0) + (dix ? (as ? 16 : l.length > 1 ? 7 : 1) : 0) + (as && dix && l.length > 3 ? 8 : 0); } return v; }
@@ -338,23 +394,31 @@ const BEL = (() => {
     }
     return v;
   }
-  function politique(main, pli, a, j, o, vus, prenEq) { // coup rapide et raisonnable
+  // Coup rapide et raisonnable. k : { eq : équipe qui a pris, vides, appel }
+  function politique(main, pli, a, j, o, vus, k) {
     const l = jouables(main, pli, a, j, o); if (l.length === 1) return l[0];
-    const p = c => pts(c, a);
-    const reste = c => { const f = estA(c, a) ? FA : FN, s = cc(c); for (let k = 0; k < 8; k++) { const x = s * 8 + k; if (f[k] > f[rg(c)] && !vus.includes(x) && !main.includes(x)) return false; } return true; }; // carte maîtresse ?
+    const p = c => pts(c, a), V = k.vides, g1 = (j + 1) % 4, ami = (j + 2) % 4, g2 = (j + 3) % 4;
+    const reste = c => { const f = estA(c, a) ? FA : FN, s = cc(c); for (let i = 0; i < 8; i++) { const x = s * 8 + i; if (f[i] > f[rg(c)] && !vus.includes(x) && !main.includes(x)) return false; } return true; }; // carte maîtresse ?
+    let dehors = 0; if (a < 4) for (let i = 0; i < 8; i++) if (!vus.includes(a * 8 + i) && !main.includes(a * 8 + i)) dehors++;
     if (!pli.length) {
-      if (a < 4 && prenEq === j % 2) {
-        const at = l.filter(c => cc(c) === a); let dehors = 0; for (let k = 0; k < 8; k++) if (!vus.includes(a * 8 + k) && !main.includes(a * 8 + k)) dehors++;
-        if (at.length && dehors) { const m = at.filter(reste); if (m.length) return m.sort((x, y) => p(y) - p(x))[0]; if (at.length > 2) return at.sort((x, y) => p(x) - p(y))[0]; }
+      const eux = dehors && !(V[g1][a] && V[g2][a]); // il reste des atouts en face
+      if (a < 4 && k.eq === j % 2 && eux) { // celui qui prend fait tomber les atouts, son partenaire l'aide
+        const at = l.filter(c => cc(c) === a), m = at.filter(reste); if (m.length) return m.sort((x, y) => p(y) - p(x))[0]; if (at.length > 2 || (at.length && dehors > 3)) return at.sort((x, y) => p(x) - p(y))[0];
       }
-      const m = l.filter(c => (a >= SA || cc(c) !== a) && reste(c)); if (m.length) return m.sort((x, y) => p(y) - p(x))[0];
-      const h = l.filter(c => a >= SA || cc(c) !== a), q = h.length ? h : l;
-      return q.sort((x, y) => p(x) - p(y) || main.filter(z => cc(z) === cc(x)).length - main.filter(z => cc(z) === cc(y)).length)[0];
+      const coupe = c => a < 4 && eux && ((V[g1][cc(c)] && !V[g1][a]) || (V[g2][cc(c)] && !V[g2][a])); // cette couleur va se faire couper
+      const m = l.filter(c => (a >= SA || cc(c) !== a) && reste(c) && !coupe(c)); if (m.length) return m.sort((x, y) => p(y) - p(x))[0];
+      const ap = k.appel ? k.appel[ami] : -1; if (ap >= 0 && !vus.includes(ap * 8 + 7) && !main.includes(ap * 8 + 7)) { const r = l.filter(c => cc(c) === ap); if (r.length) return r.sort((x, y) => p(x) - p(y))[0]; } // répondre à l'appel
+      const h = l.filter(c => a >= SA || cc(c) !== a), q = h.length ? h : l, note = c => p(c) + (rg(c) === 3 ? 5 : 0) + (coupe(c) ? 3 : 0);
+      return q.sort((x, y) => note(x) - note(y) || main.filter(z => cc(z) === cc(x)).length - main.filter(z => cc(z) === cc(y)).length)[0];
     }
-    const d = cc(pli[0].c), m = pli[maitre(pli, a)], fm = force(m.c, a, d), der = pli.length === 3, ami = m.j % 2 === j % 2;
-    const bas = () => l.slice().sort((x, y) => (p(x) + (estA(x, a) && a < 4 ? 6 : 0)) - (p(y) + (estA(y, a) && a < 4 ? 6 : 0)))[0];
-    const haut = () => { const h = l.filter(c => a >= SA || cc(c) !== a); return (h.length ? h : l).slice().sort((x, y) => p(y) - p(x) || FN[rg(x)] - FN[rg(y)])[0]; };
-    if (ami && (der || reste(m.c) || fm >= 104)) { const x = haut(); return estA(x, a) && a < 4 && cc(x) !== d ? bas() : x; }
+    const d = cc(pli[0].c), m = pli[maitre(pli, a)], fm = force(m.c, a, d), der = pli.length === 3, notre = m.j % 2 === j % 2;
+    const cout = x => p(x) + (estA(x, a) && a < 4 ? 6 : 0) + (rg(x) !== 3 && main.includes(cc(x) * 8 + 3) && cc(x) !== a && main.filter(z => cc(z) === cc(x)).length === 2 ? 4 : 0); // ne pas laisser un dix tout seul
+    const bas = () => l.slice().sort((x, y) => cout(x) - cout(y))[0];
+    const haut = () => { // charger le pli de son équipe, en gardant un as qui fera son pli tout seul
+      const h = l.filter(c => a >= SA || cc(c) !== a), v = x => p(x) - (cc(x) !== d && rg(x) === 7 && main.length > 3 ? 8 : 0), t = (h.length ? h : l).slice().sort((x, y) => v(y) - v(x) || FN[rg(x)] - FN[rg(y)])[0];
+      if (v(t) < 5 && cc(t) !== d && main.length > 3) { const s = h.find(c => rg(c) < 3 && main.includes(cc(c) * 8 + 7)); if (s !== undefined) return s; } return t; // rien à donner : il appelle dans la couleur de son as
+    };
+    if (notre && (der || reste(m.c) || fm >= 104)) { const x = haut(); return estA(x, a) && a < 4 && cc(x) !== d ? bas() : x; }
     const g = l.filter(c => force(c, a, d) > fm);
     if (g.length) {
       if (der) return g.sort((x, y) => (estA(x, a) && a < 4 ? 50 : 0) - (estA(y, a) && a < 4 ? 50 : 0) || p(y) - p(x))[0];
@@ -362,23 +426,43 @@ const BEL = (() => {
     }
     return bas();
   }
+  function naif(main, pli, a, j, o, e) { // le coup d'un débutant : il joue ses as, prend dès qu'il peut, oublie son partenaire
+    const l = jouables(main, pli, a, j, o), p = c => pts(c, a), petit = l.slice().sort((x, y) => p(x) - p(y))[0], x = hasard(e); if (l.length === 1) return l[0];
+    if (!pli.length) { const as = l.filter(c => rg(c) === 7 && cc(c) !== a); if (as.length && x < .7) return as[entier(e, as.length)]; const h = l.filter(c => cc(c) !== a && rg(c) !== 3); return x < .85 && h.length ? h[entier(e, h.length)] : l[entier(e, l.length)]; }
+    const d = cc(pli[0].c), fm = force(pli[maitre(pli, a)].c, a, d), g = l.filter(c => force(c, a, d) > fm).sort((u, v) => force(u, a, d) - force(v, a, d)); if (g.length && x < .75) return x < .4 ? g[g.length - 1] : g[0]; return x < .92 ? petit : l[entier(e, l.length)];
+  }
+  function connues(e, j) { // cartes que tout le monde a vues ou devinées à coup sûr
+    const r = [], met = (c, q) => { if (q !== j && c !== undefined && !e.vus.includes(c) && !r.some(x => x[0] === c) && e.mains[q].includes(c)) r.push([c, q]); };
+    if (!e.o.contree && e.preneur >= 0) met(e.retourne, e.preneur); // la retourne
+    if (e.belDit === 1 && e.bel >= 0) for (const k of [5, 6]) met(e.atout * 8 + k, e.bel); // "belote" annoncée : l'autre carte suit
+    if (e.nbPlis > 0) e.ann.forEach((l, q) => l.forEach(x => { if (x.t === 'carre') for (let c = 0; c < 4; c++) met(c * 8 + x.k, q); else for (let i = 0; i < x.n; i++) met(x.c * 8 + x.h - i, q); })); // annonces montrées
+    return r;
+  }
+  function soupcons(e, q, c) { // chance qu'un joueur ait cette carte, d'après ce qu'il a dit
+    const s = cc(c), k = rg(c); let w = 1; const gros = k === 4 || k === 2 || k === 7;
+    if (e.atout < 4 && s === e.atout && q === e.preneur) w *= k === 4 ? 3.5 : k === 2 ? 2.6 : 1.8;
+    if (e.o.contree) { for (const d of e.dits || []) if (d.j === q && d.c === s && q !== e.preneur) w *= gros ? 2 : 1.4; }
+    else if (e.atout === cc(e.retourne ?? 0) && s === e.atout && q !== e.preneur && (e.dits || []).some(d => d.j === q && d.passe) && gros) w *= .6; // il a passé sur cette couleur
+    if (e.appel && e.appel[q] === s && k === 7) w *= 4; return w; // il a appelé dans la couleur
+  }
   function imagine(e, j) { // une répartition possible des cartes cachées
     const cach = []; for (let c = 0; c < 32; c++) if (!e.vus.includes(c) && !e.mains[j].includes(c)) cach.push(c);
-    const autres = [0, 1, 2, 3].filter(q => q !== j), nb = {}; autres.forEach(q => nb[q] = e.mains[q].length);
+    const autres = [0, 1, 2, 3].filter(q => q !== j), nb = {}, su = connues(e, j), W = {}; autres.forEach(q => { nb[q] = e.mains[q].length; W[q] = cach.map(c => soupcons(e, q, c)); });
     for (let k = 0; k < 24; k++) {
       const m = [[], [], [], []]; m[j] = e.mains[j].slice(); let ok = true;
       const l = melange(cach.slice(), e), poss = c => autres.filter(q => m[q].length < nb[q] && (k > 20 || (!e.vides[q][cc(c)] && !(cc(c) === e.atout && FA[rg(c)] > e.plafond[q]))));
-      if (!e.o.contree && e.retourne !== undefined && e.preneur !== j && l.includes(e.retourne) && nb[e.preneur] > 0) { m[e.preneur].push(e.retourne); l.splice(l.indexOf(e.retourne), 1); }
-      l.sort((x, y) => autres.filter(q => !e.vides[q][cc(x)]).length - autres.filter(q => !e.vides[q][cc(y)]).length);
-      for (const c of l) { const q = poss(c); if (!q.length) { ok = false; break; } m[q[Math.floor(hasard(e) * q.length)]].push(c); }
+      for (const [c, q] of su) if (l.includes(c)) { m[q].push(c); l.splice(l.indexOf(c), 1); }
+      const lib = c => autres.filter(q => !e.vides[q][cc(c)]).length; l.sort((x, y) => lib(x) - lib(y));
+      for (const c of l) { const q = poss(c); if (!q.length) { ok = false; break; } const i = cach.indexOf(c), w = q.map(z => W[z][i] * (nb[z] - m[z].length)); let t = hasard(e) * somme(w), z = 0; while (z < q.length - 1 && (t -= w[z]) > 0) z++; m[q[z]].push(c); }
       if (ok) return m;
     }
     return null;
   }
-  function deroule(e, mains, premier) { // joue la donne jusqu'au bout avec la politique rapide
+  const indices = e => ({ eq: e.preneur % 2, vides: e.vides, appel: e.appel });
+  function deroule(e, mains, premier, ind) { // joue la donne jusqu'au bout avec la politique rapide
     const a = e.atout, m = mains.map(x => x.slice()), pli = e.pli.slice(), vus = e.vus.slice(), p = e.pts.slice(), pl = e.plis.slice(); let t = e.tour, n = e.nbPlis, c = premier;
     while (n < 8) {
-      if (c === null) c = politique(m[t], pli, a, t, e.o, vus, e.preneur % 2);
+      if (c === null) c = politique(m[t], pli, a, t, e.o, vus, ind);
       m[t].splice(m[t].indexOf(c), 1); pli.push({ j: t, c }); vus.push(c); c = null;
       if (pli.length < 4) { t = suivant(t); continue; }
       const g = pli[maitre(pli, a)].j; n++; p[g % 2] += somme(pli.map(x => pts(x.c, a))) + (n === 8 ? 10 : 0); pl[g % 2]++; t = g; pli.length = 0;
@@ -388,53 +472,65 @@ const BEL = (() => {
   const seuil = e => e.phase === 'prise1' ? 62 : 58;
   // Points espérés avec cet atout, pour les enchères
   const espere = (main, a) => a >= SA ? 38 + vaut(main, a) * .98 : 34 + vaut(main, a) * .95;
-  function ia(e, n) {
-    const f = FORCES[n], j = e.tour, l = coups(e), main = e.mains[j];
-    if (e.phase === 'prise1') { const x = main.concat(e.retourne), v = vaut(x, cc(e.retourne)) + (hasard(e) - .5) * (30 - n * 6); return v > seuil(e) ? l[1] : l[0]; }
-    if (e.phase === 'prise2') { let b = l[0], bv = seuil(e); for (const m of l.slice(1)) { const v = vaut(main.concat(e.retourne), m.prend) + (hasard(e) - .5) * (30 - n * 6); if (v > bv) { bv = v; b = m; } } return b; }
-    if (e.phase === 'encheres') return iaEnchere(e, n, l);
+  const elan = (e, j) => { // au bord de la défaite on tente, tout près de gagner on assure
+    const c = e.o.cible; if (e.o.donnes || !c) return 0; const n = e.scores[j % 2], x = e.scores[1 - j % 2]; return (x > c - 90 ? 6 : 0) + (x - n > c * .4 ? 3 : 0) - (n > c - 90 && x < c - 160 ? 3 : 0);
+  };
+  function ia(e, n, trait) {
+    const f = esprit(n, trait), j = e.tour, l = coups(e), main = e.mains[j], cran = f.audace * 5 + elan(e, j), doute = () => (hasard(e) - .5) * (30 - n * 6);
+    if (e.phase === 'prise1') { const x = main.concat(e.retourne), v = vaut(x, cc(e.retourne)) + doute(); return v > seuil(e) - cran ? l[1] : l[0]; }
+    if (e.phase === 'prise2') { let b = l[0], bv = seuil(e) - cran; for (const m of l.slice(1)) { const v = vaut(main.concat(e.retourne), m.prend) + doute(); if (v > bv) { bv = v; b = m; } } return b; }
+    if (e.phase === 'encheres') return iaEnchere(e, n, l, cran);
     if (l.length === 1) return l[0];
-    if (hasard(e) < f.flou) return l[Math.floor(hasard(e) * l.length)];
-    const rapide = { c: politique(main, e.pli, e.atout, j, e.o, e.vus, e.preneur % 2) };
-    return f.essais ? cherche(e, f.essais) || rapide : rapide;
+    if (hasard(e) < f.flou) return { c: naif(main, e.pli, e.atout, j, e.o, e) };
+    const vus = f.oubli ? e.vus.filter((c, i) => i >= e.vus.length - e.pli.length - 4 || retient(e, j, c, f.oubli * (rg(c) === 7 || cc(c) === e.atout ? .5 : 1))) : e.vus; // les as et les atouts se retiennent mieux
+    const rapide = { c: politique(main, e.pli, e.atout, j, e.o, vus, indices(e)) };
+    return f.essais ? cherche(e, f.essais, rapide.c) || rapide : rapide;
   }
-  function cherche(e, essais) {
-    const j = e.tour, l = coups(e), q = j % 2, tot = l.map(() => 0); let k = 0;
+  function cherche(e, essais, habitude) {
+    const j = e.tour, l = coups(e), q = j % 2, tot = l.map(x => x.c === habitude ? essais * 2 : 0), ind = indices(e), t0 = montre(); let k = 0; // à égalité, le geste habituel l'emporte
     const an = e.annE, b = [0, 0]; if (e.bel >= 0) b[e.bel % 2] = 20;
-    for (; k < essais; k++) {
+    for (; k < essais && montre() - t0 < BUDGET; k++) {
       const m = imagine(e, j); if (!m) break;
       l.forEach((x, i) => {
-        const p = deroule(e, m, x.c), a = e.preneur % 2, ta = p[a] + b[a] + an[a], td = p[1 - a] + b[1 - a] + an[1 - a];
+        const p = deroule(e, m, x.c, ind), a = e.preneur % 2, ta = p[a] + b[a] + an[a], td = p[1 - a] + b[1 - a] + an[1 - a];
         const but = e.o.contree ? e.contrat.v : td + 1, ok = ta >= but && ta > td, s = ta - td + (ok ? 90 : -90) * (e.mult || 1);
         tot[i] += q === a ? s : -s;
       });
     }
     if (!k) return null; let b2 = 0; tot.forEach((v, i) => { if (v > tot[b2] + 1e-9) b2 = i; }); return l[b2];
   }
-  function iaEnchere(e, n, l) {
-    const j = e.tour, main = e.mains[j], k = e.contrat, ami = k && k.j === (j + 2) % 4, br = (hasard(e) - .5) * (34 - n * 7);
-    let best = -1, bv = 0;
-    for (let c = 0; c < (e.o.sansTout ? 6 : 4); c++) { const v = espere(main, c) + (ami && k.c === c ? 22 : 0); if (v > bv) { bv = v; best = c; } }
-    bv += br;
-    if (k && !ami && e.mult === 1 && l.some(x => x.coinche)) { const def = 162 - espere(main, k.c) * .55 - 20; if (k.v > def + 34 + (hasard(e) * 20) && k.v >= 100) return { coinche: 1 }; }
+  function soutien(main, c) { // ce qu'une main apporte à l'atout annoncé par son partenaire
+    let v = 0; const as = main.filter(x => rg(x) === 7);
+    if (c === SA) return as.length * 13 + main.filter(x => rg(x) === 3 && main.includes(cc(x) * 8 + 7)).length * 8;
+    if (c === TA) return main.filter(x => rg(x) === 4).length * 13 + main.filter(x => rg(x) === 2 && main.some(y => cc(y) === cc(x) && y !== x)).length * 7;
+    for (const x of main) if (cc(x) === c) v += rg(x) === 4 ? 18 : rg(x) === 2 ? 13 : rg(x) === 7 ? 8 : 4; v += as.filter(x => cc(x) !== c).length * 10; if (main.filter(x => cc(x) === c).length > 1) for (let s = 0; s < 4; s++) if (s !== c && !main.some(x => cc(x) === s)) v += 8; return v;
+  }
+  function iaEnchere(e, n, l, cran = 0) {
+    const j = e.tour, main = e.mains[j], k = e.contrat, ami = k && k.j === (j + 2) % 4, br = (hasard(e) - .5) * (34 - n * 7) + cran, a = e.dits.find(d => d.j === (j + 2) % 4 && d.v);
     if (e.mult > 1) return { passe: 1 };
-    const max = Math.floor((bv - 6) / 10) * 10; if (max < 80 || (ami && k.c === best && max < k.v + 10)) return { passe: 1 };
-    if (ami && k.c !== best && max < k.v + 20) return { passe: 1 };
+    if (k && !ami && k.j !== j && l.some(x => x.coinche)) { const def = 162 - espere(main, k.c) * .55 - 20 - (a ? 10 : 0); if (k.v > def + 34 - cran + hasard(e) * 20 && k.v >= 100) return { coinche: 1 }; }
+    const dit = (v, c) => l.some(x => x.v === v && x.c === c) ? { v, c } : { passe: 1 };
+    if (a && (ami || k.v < 150)) { // soutenir son partenaire : dix de plus par bonne aide
+      const deja = e.dits.some(d => d.j === j && d.c === a.c), x = soutien(main, a.c) + br * .5 - 17, monte = Math.max(0, Math.min(4, Math.floor(x / 10))); if (!deja && monte && a.v + monte * 10 > k.v) return dit(ami ? a.v + monte * 10 : k.v + 10, a.c);
+    }
+    let best = -1, bv = 0; for (let c = 0; c < (e.o.sansTout ? 6 : 4); c++) { const v = espere(main, c); if (v > bv) { bv = v; best = c; } }
+    bv += br; const max = Math.floor((bv - 6) / 10) * 10; if (max < 80 || (ami && (k.c === best || max < k.v + 20))) return { passe: 1 };
     const v = !k ? Math.min(max, 80 + (max >= 110 ? 20 : max >= 100 ? 10 : 0)) : k.v + 10;
-    return v <= Math.min(max, 160) && l.some(x => x.v === v && x.c === best) ? { v, c: best } : { passe: 1 };
+    return v <= Math.min(max, 160) ? dit(v, best) : { passe: 1 };
   }
   // Conseil soufflé au joueur : le meilleur coup et sa raison
   function conseil(e) {
-    const m = ia({ ...copie(e), g: e.g ^ 77 }, 4), a = e.atout;
+    const m = aPart(ia)({ ...copie(e), g: derive(e.g, 77) }, 4), a = e.atout;
     if (e.phase !== 'jeu') return { m, x: m.passe ? 'Ta main est trop courte, laisse parler les autres.' : m.coinche ? 'Leur contrat a l\'air trop haut pour eux.' : 'Tu as les cartes pour, vas-y.' };
     const d = e.pli.length ? cc(e.pli[0].c) : -1, mt = e.pli.length ? e.pli[maitre(e.pli, a)] : null;
     let x = 'C\'est ce qui rapporte le plus en moyenne.';
-    if (!mt) x = estA(m.c, a) ? 'Fais tomber les atouts.' : pts(m.c, a) >= 10 ? 'Encaisse avant que ça coupe.' : 'Petite carte, garde tes forces.';
+    if (!mt && e.appel && e.appel[2] === cc(m.c)) x = 'Ton partenaire a appelé dans cette couleur.';
+    else if (!mt) x = estA(m.c, a) ? 'Fais tomber les atouts.' : pts(m.c, a) >= 10 ? 'Encaisse avant que ça coupe.' : 'Petite carte, garde tes forces.';
     else if (force(m.c, a, d) > force(mt.c, a, d)) x = mt.j % 2 ? 'Tu peux prendre ce pli.' : 'Prends la main à ton partenaire, tu en as besoin.';
     else x = mt.j % 2 === 0 ? (pts(m.c, a) >= 4 ? 'Ton partenaire est maître, donne des points.' : 'Ton partenaire est maître, garde tes grosses cartes.') : 'Ce pli est pour eux, lâche le moins possible.';
     return { m, x };
   }
-  return { R, SA, TA, cc, rg, pts, force, maitre, jouables, annonces, nouvelle, coups, joue, ia, conseil, continuer, vaut, espere, FA, FN, estA };
+  return { gestes, R, SA, TA, cc, rg, pts, force, maitre, jouables, annonces, nouvelle, coups, joue, ia: aPart(ia), conseil, continuer, vaut, espere, FA, FN, estA };
 })();
 
 /* ---------- Domino à la mode Guyane et Antilles ---------- */
@@ -442,18 +538,32 @@ const BEL = (() => {
 const DOM = (() => {
   const TUILES = []; for (let a = 0; a <= 6; a++) for (let b = a; b <= 6; b++) TUILES.push([a, b]);
   const poids = t => TUILES[t][0] + TUILES[t][1], dbl = t => TUILES[t][0] === TUILES[t][1];
-  const DEF = { joueurs: 3, equipes: false, manches: 3, chire: true, points: 0, pioche: false, depart: 'gagnant', egalite: 'nulle' };
+  const DEF = { joueurs: 3, equipes: false, manches: 3, chire: true, points: 0, pioche: false, depart: 'gagnant', egalite: 'nulle', melange: 'table' };
   const NUL = 0b1111111;
   function nouvelle(o, graine) {
-    const e = { jeu: 'domino', o: { ...DEF, ...o }, g: graine | 0, donne: 0, histo: [], chires: 0 };
+    const e = { jeu: 'domino', o: { ...DEF, ...o }, g: semence(graine), donne: 0, histo: [], chires: 0 };
     e.n = e.o.joueurs; if (e.n !== 4) e.o.equipes = false;
     e.victoires = Array(e.n).fill(0); e.totaux = Array(e.n).fill(0); if (o.avance) e.victoires = o.avance.slice(0, e.n);
     e.main = -1; distribue(e); return e;
   }
   const camp = (e, j) => e.o.equipes ? j % 2 : j;
-  function distribue(e) {
-    const p = melange(suite(28), e); e.donne++;
-    e.mains = suite(e.n).map(i => p.slice(i * 7, i * 7 + 7)); e.talon = p.slice(e.n * 7);
+  const gestes = e => { const s = e.resu?.s; return { donneur: s ? s.indexOf(Math.max(...s)) : entier(e, e.n), coupeur: -1 }; }; // le plus gros reste brasse
+  function brassage(e, bat) { // les dominos retournés tournent sous les mains, puis chacun prend les sept plus proches
+    const S = Array(28).fill(null), met = (t, x, y) => S[t] = { t, x, y }, ch = [...e.gauche].reverse().concat(e.pose ? [e.pose] : [], e.droite);
+    ch.forEach((q, i) => { const r = Math.floor(i / 7), k = i % 7; met(q.t, (r % 2 ? 6 - k : k) / 3.5 - .86, r * .36 - .54); }); // la chaîne, encore en place
+    e.mains.forEach((m, j) => m.forEach((t, i) => met(t, Math.cos(j / e.n * 6.283) * .8 + i * .06, Math.sin(j / e.n * 6.283) * .8))); e.talon.forEach((t, i) => met(t, .75 + i * .04, .75));
+    if (S.includes(null)) return null; const nb = { peu: 4, longtemps: 16 }[bat] || 6 + entier(e, 4);
+    for (let k = 0; k < nb; k++) { // un tour de mains : tout tourne autour d'un point, plus fort au centre
+      const cx = cloche(e) * .5, cy = cloche(e) * .5, a = (hasard(e) < .5 ? -1 : 1) * (.8 + hasard(e) * 2.2), R = .7 + hasard(e) * .7;
+      for (const q of S) { const x = q.x - cx, y = q.y - cy, d = Math.hypot(x, y), w = d < R ? a * (1 - d / R) : 0, c = Math.cos(w), s = Math.sin(w); q.x = cx + x * c - y * s + cloche(e) * .22; q.y = cy + x * s + y * c + cloche(e) * .22; }
+    }
+    const m = suite(e.n).map(() => []), ordre = melange(suite(e.n), e), tourne = hasard(e) * 6.283, reste = S.slice(); // personne ne prend toujours au même endroit
+    for (let i = 0; i < 7; i++) for (const j of ordre) { const px = Math.cos(j / e.n * 6.283 + tourne), py = Math.sin(j / e.n * 6.283 + tourne); let b = 0, bd = 9; reste.forEach((q, z) => { const d = Math.hypot(q.x - px, q.y - py); if (d < bd) { bd = d; b = z; } }); m[j].push(reste.splice(b, 1)[0].t); }
+    return { mains: m, talon: reste.map(q => q.t), nb };
+  }
+  function distribue(e, moi = {}) {
+    const d = gestes(e), neuf = !e.donne, b = !neuf && e.o.melange !== 'parfait' ? brassage(e, e.o.melange === 'battu' ? 'longtemps' : moi.bat || e.o.mains?.[d.donneur]) : null; e.donne++; e.brume = tire32(e); e.geste = { ...d, fois: b?.nb || 0, riffle: 0, neuf };
+    if (b) { e.mains = b.mains; e.talon = b.talon; } else { const p = melange(suite(28), e); e.mains = suite(e.n).map(i => p.slice(i * 7, i * 7 + 7)); e.talon = p.slice(e.n * 7); }
     e.gauche = []; e.droite = []; e.pose = null; e.bouts = [-1, -1]; e.boude = Array(e.n).fill(0); e.suitePasse = 0; e.vus = []; e.resu = null; e.pioches = Array(e.n).fill(0);
     e.phase = 'jeu'; e.force = -1;
     if (e.main < 0 || e.o.depart === 'double') {
@@ -503,15 +613,18 @@ const DOM = (() => {
     if (fini) { e.phase = 'fin'; e.gagnant = j; e.cochons = suite(e.n).filter(i => !e.victoires[i]); e.resu.cochons = e.cochons; return; }
     if (e.o.chire && !e.o.points && !e.o.equipes && e.n > 2 && e.victoires.every(v => v > 0)) { e.resu.chire = true; e.chires++; e.resu.avant = e.victoires.slice(); e.victoires = e.victoires.map(() => 0); }
   }
-  const continuer = e => { if (e.phase === 'finDonne') distribue(e); };
+  const continuer = (e, moi) => { if (e.phase === 'finDonne') distribue(e, moi); };
 
   /* ----- Les adversaires ----- */
-  function note(main, m, bouts, vus, boude, moi, n, eq) { // intérêt d'un coup, sans imaginer les mains
+  function note(main, m, bouts, vus, boude, moi, n, eq, chez) { // intérêt d'un coup, sans imaginer les mains
     const [a, b] = TUILES[m.t]; let v = poids(m.t) * .9 + (a === b ? 9 + a * .6 : 0);
     const r = main.filter(t => t !== m.t); let nb = bouts.slice();
-    if (bouts[0] < 0) nb = [a, b]; else { const k = m.c === 'g' ? 0 : 1; nb[k] = a === bouts[k] ? b : a; }
+    const k = m.c === 'g' ? 0 : 1; if (bouts[0] < 0) nb = [a, b]; else nb[k] = a === bouts[k] ? b : a;
     const a2 = x => r.filter(t => TUILES[t].includes(x)).length; v += a2(nb[0]) * 2.6 + a2(nb[1]) * 2.6;
     for (let i = 1; i < n; i++) { const q = (moi + i) % n, ami = eq && q % 2 === moi % 2, bl = (boude[q] >> nb[0] & 1) + (boude[q] >> nb[1] & 1); v += (ami ? -1 : 1) * bl * (i === 1 ? 5 : 3); }
+    const dehors = x => { let t = 0; for (let i = 0; i <= 6; i++) { const d = TUILES.findIndex(z => z[0] === Math.min(x, i) && z[1] === Math.max(x, i)); if (!vus.includes(d) && !main.includes(d)) t++; } return t; }, u = dehors(nb[0]), w = dehors(nb[1]), sR = somme(r.map(poids)); // compter ce qui reste dehors sur chaque chiffre
+    if (!u && !w) v += a2(nb[0]) + a2(nb[1]) ? 9 : sR < 5 * r.length ? 6 : -9; else v += (3 - Math.min(3, u)) * (a2(nb[0]) ? 1.4 : -1) + (3 - Math.min(3, w)) * (a2(nb[1]) ? 1.4 : -1); // tenir un bout, ou se faire bloquer
+    if (chez && bouts[0] >= 0) { const q = chez[k]; if (eq && q === (moi + 2) % n) v -= 3; else if (q === (moi + 1) % n) v += 1.5; } // ne pas couvrir son partenaire, gêner le suivant
     return v;
   }
   function imagine(e, j) {
@@ -530,7 +643,7 @@ const DOM = (() => {
     const m = w.m.map(x => x.slice()), tal = w.talon.slice(), b = e.bouts.slice(), n = e.n; let t = e.tour, p = 0, x = premier, k = 0;
     while (k++ < 200) {
       if (!x) {
-        let bv = -1; for (const d of m[t]) { const [u, v] = TUILES[d]; for (let c = 0; c < 2; c++) if (u === b[c] || v === b[c]) { const z = poids(d) + (u === v ? 7 : 0) + hasard(e) * 5; if (z > bv) { bv = z; x = { t: d, c: c ? 'd' : 'g' }; } } }
+        let bv = -1; for (const d of m[t]) { const [u, v] = TUILES[d]; for (let c = 0; c < 2; c++) if (u === b[c] || v === b[c]) { const z = poids(d) + (u === v ? 7 : 0) + hasard(e) * 7; if (z > bv) { bv = z; x = { t: d, c: c ? 'd' : 'g' }; } } }
         if (!x) { if (e.o.pioche && tal.length) { m[t].push(tal.pop()); continue; } if (++p >= n) break; t = (t + 1) % n; continue; }
       }
       p = 0; const [u, v] = TUILES[x.t]; if (b[0] < 0) { b[0] = u; b[1] = v; } else { const c = x.c === 'g' ? 0 : 1; b[c] = u === b[c] ? v : u; }
@@ -538,25 +651,36 @@ const DOM = (() => {
     }
     const s = m.map(z => somme(z.map(poids))), min = Math.min(...s); return { j: s.filter(v => v === min).length > 1 ? -1 : s.indexOf(min), s: m };
   }
-  function ia(e, n) {
-    const f = FORCES[n], j = e.tour, l = coups(e); if (l.length === 1) return l[0];
-    if (hasard(e) < f.flou) return l[Math.floor(hasard(e) * l.length)];
-    const h = l.map(m => note(e.mains[j], m, e.bouts, e.vus, n > 1 ? e.boude : Array(e.n).fill(0), j, e.n, e.o.equipes));
+  const chez = e => [e.gauche.length ? e.gauche[e.gauche.length - 1].j : e.pose?.j ?? -1, e.droite.length ? e.droite[e.droite.length - 1].j : e.pose?.j ?? -1]; // qui a posé chaque bout
+  function valeur(e, j, r) { // ce que vaut cette fin de manche pour le joueur, partie en cours comprise
+    if (r.j < 0) return 0; const q = camp(e, r.j), moi = camp(e, j), V = e.victoires, M = e.o.manches, pts = e.o.points;
+    if (q === moi) return 1 + (!pts && V[j] === M - 1 ? .4 + (e.o.equipes ? 0 : .2 * V.filter((v, i) => i !== j && !v).length) : 0); // la gagne, et les cochons avec
+    let v = -1 / (e.n - 1) - somme(r.s[j].map(poids)) / (pts ? 120 : 400); if (!pts && V[r.j] === M - 1) v -= .8 + (V[j] ? 0 : .4); // tout le monde se ligue contre celui qui va finir
+    if (e.o.chire && !pts && !V[r.j] && V.every((x, i) => i === r.j || x > 0)) v += V[j] === Math.max(...V) ? -.15 : .2; return v; // être chiré arrange celui qui est derrière
+  }
+  function naif(e, l) { // un débutant pose le plus gros, le premier qui va, ou garde ses doubles trop longtemps
+    const x = hasard(e), t = l.slice().sort((a, b) => poids(b.t) - poids(a.t)); if (x < .45) return t[0]; if (x < .75) return l[0]; const s = l.filter(m => !dbl(m.t)); return s.length ? s[entier(e, s.length)] : l[entier(e, l.length)];
+  }
+  function ia(e, n, trait) {
+    const f = esprit(n, trait), j = e.tour, l = coups(e); if (l.length === 1) return l[0];
+    if (hasard(e) < f.flou) return naif(e, l);
+    const B = e.boude.map((b, q) => { let x = 0; for (let k = 0; k < 7; k++) if (b >> k & 1 && retient(e, j, q * 7 + k, f.oubli)) x |= 1 << k; return x; }), vus = f.oubli ? e.vus.filter((t, i) => i > e.vus.length - 6 || retient(e, j, 60 + t, f.oubli * .7)) : e.vus; // les dominos restent visibles, mais on ne recompte pas toujours
+    const h = l.map(m => note(e.mains[j], m, e.bouts, vus, B, j, e.n, e.o.equipes, chez(e)) + (dbl(m.t) || poids(m.t) > 8 ? f.audace * 2 : 0));
     if (!f.essais) return l[h.indexOf(Math.max(...h))];
-    const tot = l.map(() => 0), N = f.essais * 3; let k = 0;
-    for (; k < N; k++) { const w = imagine(e, j); if (!w) break; l.forEach((m, i) => { const r = deroule(e, w, m); tot[i] += r.j < 0 ? 0 : camp(e, r.j) === camp(e, j) ? 1 : -(1 / (e.n - 1)) - somme(r.s[j].map(poids)) / 400; }); }
+    const tot = l.map(() => 0), N = f.essais * 3, t0 = montre(); let k = 0;
+    for (; k < N && montre() - t0 < BUDGET; k++) { const w = imagine(e, j); if (!w) break; l.forEach((m, i) => { tot[i] += valeur(e, j, deroule(e, w, m)); }); }
     if (!k) return l[h.indexOf(Math.max(...h))];
     const s = l.map((_, i) => tot[i] / k + h[i] * .006); return l[s.indexOf(Math.max(...s))];
   }
   function conseil(e) {
-    const m = ia({ ...copie(e), g: e.g ^ 77 }, 4), j = e.tour;
+    const m = aPart(ia)({ ...copie(e), g: derive(e.g, 77) }, 4), j = e.tour;
     if (m.passe) return { m, x: 'Rien ne passe : tu es boudé.' }; if (m.pioche) return { m, x: 'Rien ne passe, pioche.' };
     const [a, b] = TUILES[m.t], k = m.c === 'g' ? 0 : 1, s = e.pose ? (a === e.bouts[k] ? b : a) : b, q = (j + 1) % e.n;
     let x = 'Tu gardes de quoi répondre au tour suivant.';
     if (a === b) x = 'Un double se pose tôt, après il reste coincé.'; else if (e.pose && e.boude[q] >> s & 1) x = 'Le joueur suivant a déjà boudé sur ce chiffre.'; else if (poids(m.t) >= 9) x = 'Débarrasse-toi des gros points.'; else if (e.mains[j].filter(t => t !== m.t && TUILES[t].includes(s)).length > 1) x = 'Tu as d\'autres dominos avec ce chiffre, tu tiens ce bout.';
     return { m, x };
   }
-  return { TUILES, poids, dbl, camp, nouvelle, coups, joue, ia, conseil, continuer, restes };
+  return { gestes, TUILES, poids, dbl, camp, nouvelle, coups, joue, ia: aPart(ia), conseil, continuer, restes };
 })();
 
 /* ---------- Poker chinois : la course (le 2 est la plus forte) et le treize (3, 5, 5) ---------- */
@@ -565,7 +689,7 @@ const CHI = (() => {
   const R = ['3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A', '2'];
   const rg = c => c >> 2, cc = c => c & 3, tri = l => l.slice().sort((a, b) => a - b);
   const NOMS = { 1: 'Carte seule', 2: 'Paire', 3: 'Brelan', s: 'Suite', c: 'Couleur', f: 'Full', q: 'Carré', x: 'Quinte flush' };
-  const DEF = { variante: 'course', joueurs: 4, limite: 50, donnes: 0, retour: true, brelan: true, basses: false, couleurHaut: true, derniere: true, double: true, bonus: true };
+  const DEF = { variante: 'course', joueurs: 4, limite: 50, donnes: 0, retour: true, brelan: true, basses: false, couleurHaut: true, derniere: true, double: true, bonus: true, melange: 'table' };
   // Reconnaît une combinaison. Retourne { n: nombre de cartes, k: genre, f: force } ou null.
   function lit(l, o) {
     const n = l.length; l = tri(l); const r = l.map(rg);
@@ -600,13 +724,21 @@ const CHI = (() => {
     return r;
   }
   function nouvelle(o, graine) {
-    const e = { jeu: 'chinois', o: { ...DEF, ...o }, g: graine | 0, donne: 0, histo: [] };
+    const e = { jeu: 'chinois', o: { ...DEF, ...o }, g: semence(graine), donne: 0, histo: [] };
     e.n = e.o.joueurs; e.scores = Array(e.n).fill(0); if (o.avance) e.scores = o.avance.slice(0, e.n); e.prec = -1; distribue(e); return e;
   }
-  function distribue(e) {
-    const p = melange(suite(52), e); e.donne++; e.resu = null;
+  function gestes(e) { // à la course, celui qui a perdu bat et donne. Au treize, chacun son tour. Son voisin coupe
+    const s = e.resu?.s, d = !s ? entier(e, e.n) : e.o.variante === 'course' && e.o.melange !== 'parfait' ? s.indexOf(Math.max(...s)) : ((e.donneur ?? 0) + 1) % e.n; return { donneur: d, coupeur: (d + e.n - 1) % e.n };
+  }
+  function ramasseTout(e) { // le tas du milieu dans l'ordre où il a été joué, les mains restantes posées dessus
+    const l = e.o.variante === 'treize' ? melange(suite(e.n), e).flatMap(j => (e.rangs[j] || [e.mains[j]]).flat()).concat(e.talon || []) : [...melange(suite(e.n), e).flatMap(j => e.mains[j]), ...e.vus.slice().reverse(), ...(e.talon || [])];
+    return new Set(l).size === 52 && l.length === 52 ? l : melange(suite(52), e);
+  }
+  function distribue(e, moi = {}) {
+    const d = gestes(e), neuf = !e.donne, r = neuf ? rebat(suite(52), e, 'parfait') : rebat(e.o.melange === 'parfait' ? suite(52) : ramasseTout(e), e, e.o.melange, moi.bat || e.o.mains?.[d.donneur], moi.coupe), p = r.p;
+    e.geste = { ...d, fois: r.fois, riffle: r.riffle, neuf }; e.donneur = d.donneur; e.brume = tire32(e); e.refus = suite(e.n).map(() => []); e.donne++; e.resu = null;
     const nb = e.o.variante === 'course' && e.n === 3 && e.o.toutes ? 17 : 13;
-    e.mains = suite(e.n).map(i => tri(p.slice(i * nb, i * nb + nb))); e.vus = [];
+    const x = donne(p, e.n, (e.donneur + 1) % e.n, Array(nb).fill(1)); e.mains = x.mains.map(tri); e.talon = x.reste; e.vus = []; // une carte à la fois
     if (e.o.variante === 'treize') { e.phase = 'range'; e.rangs = Array(e.n).fill(null); e.tour = 0; return; }
     e.phase = 'jeu'; e.table = null; e.passe = Array(e.n).fill(0); e.pli = []; e.dernier = -1;
     let b = 99; e.mains.forEach((m, j) => { if (m[0] < b) { b = m[0]; e.tour = j; } }); e.oblige = b;
@@ -633,7 +765,7 @@ const CHI = (() => {
     const j = e.tour, ev = [];
     if (e.phase === 'range') { e.rangs[j] = m.r; ev.push({ t: 'range', j }); e.tour = j + 1; if (e.tour >= e.n) { compteTreize(e); ev.push({ t: 'fin' }); } return ev; }
     if (m.passe) {
-      e.passe[j] = 1; e.pli.push({ j, passe: 1 }); ev.push({ t: 'passe', j }); let q = suivant(e, j);
+      e.passe[j] = 1; (e.refus ||= suite(e.n).map(() => []))[j].push({ n: e.table.q.n, f: e.table.q.f }); e.pli.push({ j, passe: 1 }); ev.push({ t: 'passe', j }); let q = suivant(e, j);
       const muets = suite(e.n).filter(i => i !== e.table.j).every(i => e.passe[i]);
       if (muets) { q = e.table.j; e.table = null; e.passe.fill(0); e.pli = []; ev.push({ t: 'libre', j: q }); }
       e.tour = q; return ev;
@@ -653,7 +785,7 @@ const CHI = (() => {
     const b = basGagne ? Math.min(...e.scores) : Math.max(...e.scores), l = suite(e.n).filter(j => e.scores[j] === b);
     if (e.o.donnes ? e.donne >= e.o.donnes : Math.max(...e.scores.map(Math.abs)) >= e.o.limite) if (l.length === 1) { e.phase = 'fin'; e.gagnant = l[0]; }
   }
-  const continuer = e => { if (e.phase === 'finDonne') distribue(e); };
+  const continuer = (e, moi) => { if (e.phase === 'finDonne') distribue(e, moi); };
 
   /* ----- La course : les adversaires ----- */
   // Découpe une main en paquets à jouer, du plus faible au plus fort
@@ -693,27 +825,39 @@ const CHI = (() => {
     }
     const c = m.map(z => { const q = z.length; return e.o.double && q >= 10 ? q * 2 : q; }); return somme(c) - c[moi] * n + (m[moi].length ? 0 : 6);
   }
-  function imagine(e, j) { const v = new Set([...e.vus, ...e.mains[j]]), l = melange(suite(52).filter(c => !v.has(c)), e); return e.mains.map((m, q) => q === j ? m.slice() : tri(l.splice(0, m.length))); }
-  function evalue(e, m, main) { // note rapide d'un coup : combien de paquets restent, et ce qu'on dépense
+  function doute(e, m) { // à quel point une répartition contredit ce qu'on a vu : passer sur un petit coup laisse penser qu'on n'avait rien au-dessus
+    let x = 0; e.refus?.forEach((l, q) => { for (const r of l) { if (r.n > 2 || !m[q].length) continue; const o = m[q].some((c, i) => rg(c) < 11 && (r.n === 1 ? c > r.f && rg(m[q][i - 1] ?? -9) !== rg(c) && rg(m[q][i + 1] ?? -9) !== rg(c) : c > r.f && i && rg(m[q][i - 1]) === rg(c))); if (o) x++; } }); return x;
+  }
+  function imagine(e, j, fin) { // une répartition possible. Un bon joueur écarte les moins crédibles
+    const v = new Set([...e.vus, ...e.mains[j]]), cach = suite(52).filter(c => !v.has(c)); let best = null, bv = 99;
+    for (let k = 0; k < (fin ? 4 : 1); k++) { const l = melange(cach.slice(), e), m = e.mains.map((z, q) => q === j ? z.slice() : tri(l.splice(0, z.length))), d = fin ? doute(e, m) : 0; if (d < bv) { bv = d; best = m; } if (!d) break; } return best;
+  }
+  function evalue(e, m, main, audace = 0) { // note rapide d'un coup : combien de paquets restent, et ce qu'on dépense
     if (m.passe) return -decoupe(main, e.o).length * 10 - 4;
     const r = main.filter(c => !m.l.includes(c)); if (!r.length) return 1e4;
     const dep = m.l.reduce((a, c) => a + Math.max(0, rg(c) - 9) * 2.2, 0), menace = Math.min(...e.mains.filter((_, i) => i !== e.tour).map(x => x.length));
-    return -decoupe(r, e.o).length * 10 + m.l.length * 1.5 - dep * (menace < 4 ? .2 : 1) - (e.table ? 0 : m.l[0] * .12) - rg(m.l[m.l.length - 1]) * .25;
+    return -decoupe(r, e.o).length * 10 + m.l.length * 1.5 - dep * (menace < 4 ? .2 : 1 - audace * .35) - (e.table ? 0 : m.l[0] * .12) - rg(m.l[m.l.length - 1]) * .25;
   }
-  function ia(e, n) {
+  function naif(e, l) { // un débutant joue sa plus petite carte qui passe, casse ses paires, ou claque un 2 trop tôt
+    const x = hasard(e), s = l.filter(m => m.l); if (!s.length) return l[l.length - 1]; const f = m => lit(m.l, e.o).f, n1 = s.filter(m => m.l.length === s[0].l.length).sort((a, b) => f(a) - f(b));
+    if (!e.table) { const p = s.filter(m => m.l.length < 5).sort((a, b) => a.l[0] - b.l[0] || b.l.length - a.l.length); return x < .7 ? p[0] : p[entier(e, Math.min(p.length, 6))]; }
+    return x < .65 ? n1[0] : x < .8 ? n1[n1.length - 1] : l[l.length - 1];
+  }
+  function ia(e, n, trait) {
     if (e.phase === 'range') return { r: rangeIA(e.mains[e.tour], n, e) };
-    const f = FORCES[n], j = e.tour, main = e.mains[j], l = coups(e); if (l.length === 1) return l[0];
-    if (hasard(e) < f.flou) { const s = l.filter(m => m.l && m.l.length < 5); if (s.length && hasard(e) < .75) return s[Math.floor(hasard(e) * Math.min(s.length, 4))]; return l[l.length - 1]; }
-    const h = l.map(m => ({ m, v: evalue(e, m, main) + (n < 2 ? hasard(e) * 9 : 0) })).sort((a, b) => b.v - a.v);
+    const f = esprit(n, trait), j = e.tour, main = e.mains[j], l = coups(e); if (l.length === 1) return l[0];
+    const fin = l.find(m => m.l?.length === main.length); if (fin) return fin; // finir, personne ne l'oublie
+    if (hasard(e) < f.flou) return naif(e, l);
+    const h = l.map(m => ({ m, v: evalue(e, m, main, f.audace) + (n < 2 ? hasard(e) * 9 : 0) })).sort((a, b) => b.v - a.v);
     if (!f.essais || h[0].v > 9e3) return h[0].m;
     const c = h.slice(0, n > 3 ? 7 : 5); if (e.table && !c.some(x => x.m.passe)) c.push(h.find(x => x.m.passe));
-    const tot = c.map(() => 0), N = Math.round(f.essais * .8);
-    for (let k = 0; k < N; k++) { const w = imagine(e, j); c.forEach((x, i) => tot[i] += deroule(e, w, x.m, j)); }
-    let b = 0; tot.forEach((v, i) => { if (v / N + c[i].v * .08 > tot[b] / N + c[b].v * .08) b = i; }); return c[b].m;
+    const tot = c.map(() => 0), N = Math.round(f.essais * .8), t0 = montre(); let k = 0;
+    for (; k < N && montre() - t0 < BUDGET; k++) { const w = imagine(e, j, n > 2); c.forEach((x, i) => tot[i] += deroule(e, w, x.m, j)); }
+    let b = 0; tot.forEach((v, i) => { if (v / k + c[i].v * .08 > tot[b] / k + c[b].v * .08) b = i; }); return c[b].m;
   }
   function conseil(e) {
-    if (e.phase === 'range') return { m: { r: rangeIA(e.mains[0], 4, { ...copie(e) }) }, x: 'Voilà comment je les rangerais.' };
-    const m = ia({ ...copie(e), g: e.g ^ 77 }, 4), main = e.mains[e.tour];
+    if (e.phase === 'range') return { m: { r: rangeIA(e.mains[0], 4, copie(e)) }, x: 'Voilà comment je les rangerais.' };
+    const m = aPart(ia)({ ...copie(e), g: derive(e.g, 77) }, 4), main = e.mains[e.tour];
     if (m.passe) return { m, x: 'Garde tes grosses cartes, laisse passer.' }; const n = m.l.length;
     return { m, x: n === main.length ? 'Tu peux finir maintenant !' : !e.table && n === 5 ? 'Cinq cartes d\'un coup, ça vide la main.' : !e.table ? 'Sors tes petites cartes pendant que tu as la main.' : rg(m.l[n - 1]) >= 11 ? 'Reprends la main, c\'est le moment.' : 'Ça passe et ça coûte peu.' };
   }
@@ -765,7 +909,7 @@ const CHI = (() => {
     s.forEach((v, i) => e.scores[i] += v); const m = Math.max(...s);
     e.resu = { s, ok, duels, noms: pk.map(x => x.map(y => NP[y.g])), j: s.indexOf(m), dragon: suite(n).filter(j => dragon(e.mains[j])) }; fini(e, false);
   }
-  return { R, NOMS, NP, rg, cc, lit, bat, combis, nouvelle, coups, joue, ia, conseil, continuer, valide, nomC, poker, correct, prime, vp, rangeIA, decoupe, alerte, dragon };
+  return { gestes, R, NOMS, NP, rg, cc, lit, bat, combis, nouvelle, coups, joue, ia: aPart(ia), conseil, continuer, valide, nomC, poker, correct, prime, vp, rangeIA, decoupe, alerte, dragon };
 })();
 const JEUX = { belote: BEL, domino: DOM, chinois: CHI };
 
@@ -775,22 +919,25 @@ const JEUX = { belote: BEL, domino: DOM, chinois: CHI };
 // Pour : e en équipe seulement, s chacun pour soi seulement, k jeux de cartes seulement, d domino seulement.
 const PALO = {
   salut: [['A kouman to fika ?', 'Comment tu vas ?', 'P'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['Ou a ou kaz !', 'Bienvenue !', 'N'], ['Vini !', 'Viens !', 'P'], ['Annou jwé !', 'Allons-y, on joue !', 'J'], ['Mo la pyanm-pyanm !', 'Je suis en pleine forme !', 'P']],
-  bon: [['Tandé !', 'Tu vois !', 'K'], ['Gadé sa !', 'Regarde ça !', 'J'], ['Chwit !', 'Délicieux !', 'K'], ['Pran sa !', 'Prends ça !', 'J'], ['To pè ?', 'Tu as peur ?', 'J'], ['Pa gadé mo kart !', 'Ne regarde pas mes cartes !', 'J', 'k'], ['Mo sa roun dòkò !', 'Je suis très fort !', 'J'], ['Mo ké gannyen !', 'Je vais gagner !', 'J', 's'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['A sa menm !', 'C\'est exactement ça !', 'B']],
+  bat: [['Koupé !', 'Coupe !', 'K', 'k'], ['Séparé !', 'Partage, distribue !', 'K', 'k'], ['Antann roun tibi !', 'Attends un peu !', 'P'], ['Véyé !', 'Surveille !', 'P'], ['Pa kouri ! Rété trankil !', 'Ne cours pas ! Reste tranquille !', 'B'], ['Mo ka fè vit !', 'Je fais vite !', 'B']],
+  bon: [['A tchika !', 'C\'est facile !', 'N'], ['A poko dilo pou mouyé mo !', 'Ce n\'est rien du tout !', 'N'], ['I ka fè cho !', 'Il fait chaud !', 'N'], ['Bidjoul !', 'Joli !', 'K'], ['Mo ké renté to !', 'Je vais te battre à plate couture !', 'J', 's'], ['Tandé !', 'Tu vois !', 'K'], ['Gadé sa !', 'Regarde ça !', 'J'], ['Chwit !', 'Délicieux !', 'K'], ['Pran sa !', 'Prends ça !', 'J'], ['To pè ?', 'Tu as peur ?', 'J'], ['Pa gadé mo kart !', 'Ne regarde pas mes cartes !', 'J', 'k'], ['Mo sa roun dòkò !', 'Je suis très fort !', 'J'], ['Mo ké gannyen !', 'Je vais gagner !', 'J', 's'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['A sa menm !', 'C\'est exactement ça !', 'B']],
   claque: [['Kouté sa !', 'Écoute ça !', 'P'], ['Panga !', 'Attention !', 'P'], ['Fout !', 'Oh là là !', 'K'], ['Mo manman !', 'Oh mon Dieu !', 'K'], ['Tchouboum !', 'Boum !', 'P']],
-  boude: [['Gnanpwen !', 'Il n\'y en a pas !', 'K'], ['Dévenn !', 'La malchance !', 'K'], ['Mo pa gen !', 'Je n\'ai pas !', 'J'], ['Zen ké kròk...', 'C\'est difficile...', 'K']],
-  boudeToi: [['Zafè kò !', 'Tant pis !', 'K'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['To pa gen ?', 'Tu n\'as pas ?', 'J'], ['Sa pa ka fè anyen.', 'Tant pis, ce n\'est rien.', 'K'], ['Kouraj !', 'Courage !', 'B']],
-  passe: [['Awa !', 'Non !', 'P'], ['Pa mo !', 'Pas moi !', 'P'], ['Mo pa pouvé !', 'Je ne peux pas !', 'P'], ['Défann !', 'Pas question !', 'K'], ['Pòkò...', 'Pas encore...', 'K'], ['N\'a wè !', 'On verra bien !', 'K']],
-  dernier: [['Panga !', 'Attention !', 'P'], ['Talò !', 'Bientôt !', 'K'], ['Nou ké wè !', 'On verra bien !', 'K']],
-  gagne: [['Mo gannyen !', 'J\'ai gagné !', 'J', 's'], ['Nou gannyen !', 'On a gagné !', 'B', 'e'], ['Nou bay yé oun plich !', 'On leur a mis une raclée !', 'B', 'e'], ['Kawka !', 'Terminé, plus de discussion !', 'K'], ['Mo tchò kontan !', 'J\'ai le cœur content !', 'P'], ['Grémési !', 'Grand merci !', 'P']],
-  perd: [['A pa vrè !', 'C\'est pas vrai !', 'P'], ['Mo pa dakò !', 'Je ne suis pas d\'accord !', 'P'], ['Koté sa !', 'Tu parles !', 'K'], ['A ten !', 'Bien sûr, c\'est ça !', 'K'], ['Mo las !', 'Je n\'en peux plus !', 'P'], ['Kò-a krazé !', 'Je suis à plat !', 'P'], ['A lavi-a ki konsa !', 'C\'est la vie !', 'B'], ['Vayan !', 'Fortiche !', 'B']],
+  boude: [['Gnanpwen !', 'Il n\'y en a pas !', 'K'], ['Dévenn !', 'La malchance !', 'K'], ['Mo pa gen !', 'Je n\'ai pas !', 'J'], ['Zen ké kròk...', 'C\'est difficile...', 'K'], ['Awa, sa pa posib !', 'Non, ce n\'est pas possible !', 'P']],
+  boudeToi: [['Zafè kò !', 'Tant pis !', 'K'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['To pa gen ?', 'Tu n\'as pas ?', 'J'], ['Sa pa ka fè anyen.', 'Tant pis, ce n\'est rien.', 'K'], ['Kouraj !', 'Courage !', 'B'], ['Pa kòlè !', 'Ne te fâche pas !', 'P']],
+  passe: [['Awa !', 'Non !', 'P'], ['Pa mo !', 'Pas moi !', 'P'], ['Mo pa pouvé !', 'Je ne peux pas !', 'P'], ['Défann !', 'Pas question !', 'K'], ['Pòkò...', 'Pas encore...', 'K'], ['N\'a wè !', 'On verra bien !', 'K'], ['Janmen !', 'Jamais !', 'B'], ['Mo non pli !', 'Moi non plus !', 'P']],
+  dernier: [['Panga !', 'Attention !', 'P'], ['Talò !', 'Bientôt !', 'K'], ['Nou ké wè !', 'On verra bien !', 'K'], ['Antann mo !', 'Attends-moi !', 'B'], ['Pi ta !', 'À bientôt !', 'N']],
+  gagne: [['Mo gannyen !', 'J\'ai gagné !', 'J', 's'], ['Nou gannyen !', 'On a gagné !', 'B', 'e'], ['Nou bay yé oun plich !', 'On leur a mis une raclée !', 'B', 'e'], ['Kawka !', 'Terminé, plus de discussion !', 'K'], ['Mo renté zòt !', 'Je vous ai battus à plate couture !', 'J', 's'], ['Mo tchò kontan !', 'J\'ai le cœur content !', 'P'], ['Grémési !', 'Grand merci !', 'P']],
+  perd: [['A pa vrè !', 'C\'est pas vrai !', 'P'], ['Mo pa dakò !', 'Je ne suis pas d\'accord !', 'P'], ['Koté sa !', 'Tu parles !', 'K'], ['A ten !', 'Bien sûr, c\'est ça !', 'K'], ['Atchen !', 'Bien sûr, c\'est ça !', 'K'], ['Sa pa bon !', 'Ce n\'est pas bien !', 'B'], ['Mo las !', 'Je n\'en peux plus !', 'P'], ['Kò-a krazé !', 'Je suis à plat !', 'P'], ['A lavi-a ki konsa !', 'C\'est la vie !', 'B'], ['Vayan !', 'Fortiche !', 'B']],
   cochon: [['Kochon ! Kochon !', 'Cochon ! Cochon !', 'J', 'd'], ['Kochon boukannen !', 'Cochon boucané !', 'J', 'd']],
-  ami: [['Dakò !', 'D\'accord !', 'P'], ['Joli !', 'Joli !', 'B'], ['Mé li !', 'Le voilà !', 'B'], ['To byen travay !', 'Tu as bien travaillé !', 'B'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['To gen rézon !', 'Tu as raison !', 'J']],
+  ami: [['Dakò !', 'D\'accord !', 'P'], ['Joli !', 'Joli !', 'B'], ['Mé li !', 'Le voilà !', 'B'], ['To byen travay !', 'Tu as bien travaillé !', 'B'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['To gen rézon !', 'Tu as raison !', 'J'], ['Enren !', 'Oui !', 'P'], ['Mo osi !', 'Moi aussi !', 'P'], ['Pa gen problenm !', 'Pas de problème !', 'P']],
   nous: [['Nou gannyen !', 'On a gagné !', 'B'], ['Yé pédi !', 'Ils ont perdu !', 'B'], ['Félisitasyon !', 'Félicitations !', 'B'], ['Nou bay yé oun plich !', 'On leur a mis une raclée !', 'B']],
   reproche: [['A to ki fè nou pédi !', 'C\'est toi qui nous as fait perdre !', 'B'], ['Kouraj !', 'Courage !', 'B'], ['A pa anyen !', 'Ce n\'est rien !', 'B']],
-  attente: [['A to pou jwé !', 'C\'est à toi de jouer !', 'P'], ['Pézé !', 'Accélère !', 'K'], ['Koumansé !', 'Commence !', 'P'], ['Kalkilé !', 'Calcule !', 'P'], ['To ka dronmi ?', 'Tu dors ?', 'J'], ['A kilèr i fika ?', 'Quelle heure est-il ?', 'N'], ['Parsou-mouton !', 'Gros paresseux !', 'K']]
+  surge: [['Panga !', 'Attention !', 'P'], ['Véyé !', 'Surveille !', 'P'], ['Arété !', 'Arrêtez !', 'P']],
+  attente: [['Atchwèlman !', 'Maintenant !', 'K'], ['Pitché !', 'Accélère !', 'K'], ['A to pou jwé !', 'C\'est à toi de jouer !', 'P'], ['Pézé !', 'Accélère !', 'K'], ['Koumansé !', 'Commence !', 'P'], ['Kalkilé !', 'Calcule !', 'P'], ['To ka dronmi ?', 'Tu dors ?', 'J'], ['A kilèr i fika ?', 'Quelle heure est-il ?', 'N'], ['Parsou-mouton !', 'Gros paresseux !', 'K']]
 };
-const ADIEU = [['A ounòt solèy !', 'À la prochaine !', 'P'], ['Maché byen !', 'Porte-toi bien !', 'N'], ['Nou wa wè !', 'On se reverra !', 'P'], ['A tanto !', 'À tout à l\'heure !', 'P']];
-const KRIK = [['Krik !', 'Le conteur appelle.', 'P'], ['Krak !', 'Le public répond.', 'P']];
+const ADIEU = [['A ounòt solèy !', 'À la prochaine !', 'P'], ['Maché byen !', 'Porte-toi bien !', 'N'], ['Nou wa wè !', 'On se reverra !', 'P'], ['A tanto !', 'À tout à l\'heure !', 'P'], ['Nou ké wè dimen bonmanten !', 'On se voit demain matin !', 'P']];
+const KRIK = [['Krik !', 'Le conteur appelle.', 'P'], ['Krak !', 'Le public répond.', 'P'], ['Mésyékrik !', 'Le conteur appelle plus fort.', 'P'], ['Mésyékrak !', 'Le public répond plus fort.', 'P'], ['Aboubou !', 'Le conteur relance.', 'P'], ['Bya !', 'Le public est toujours là.', 'P']];
+const CHIF = ['zéro', 'roun', 'dé', 'trwa', 'kat', 'senk', 'sis']; // les chiffres d'un domino
 
 // Les dolos, proverbes guyanais : [créole, traduction, sens, source]. C : La Guyane des proverbes, d'Auxence Contout, cité par Kaseko. G : blog guyancaravel. L : Jean-Paul Lidois, orthographe modernisée.
 const DOLOS = [
@@ -811,6 +958,10 @@ const DOLOS = [
   ['Ti poul swiv ti kanna épi i néyé.', 'Le poussin a suivi le caneton et il s\'est noyé.', 'Suivre les autres peut coûter cher.', 'P'],
   ['Béf douvan bwè bon dilo.', 'Le bœuf de devant boit la bonne eau.', 'Les premiers arrivés sont les mieux servis.', 'G'],
   ['Tro présé pa fè jou louvri.', 'Être trop pressé ne fait pas lever le jour.', 'Rien ne sert de se précipiter.', 'G'],
+  ['Gro gogo, a pa tanbou.', 'Un gros derrière n\'est pas un tambour.', 'Il ne faut pas se fier aux apparences.', 'C'],
+  ['Ou pa ka lésé djòl tanbou pou bat la so gogo.', 'On ne laisse pas la peau du tambour pour frapper sur son derrière.', 'Il faut s\'adresser à la bonne personne.', 'C'],
+  ['Sa ki andan tchò gnanm, a kouto oun so ki savé.', 'Ce qu\'il y a dans le cœur de l\'igname, seul le couteau le sait.', 'On ne connaît vraiment que ce qu\'on ouvre.', 'L'],
+  ['Mo sa féy tayòv, larozé pa ka touché mo.', 'Je suis une feuille de taro, la rosée ne me mouille pas.', 'Les moqueries glissent sur moi.', 'L'],
   ['Dilo tombé pa gen ranmasé.', 'L\'eau renversée ne se ramasse pas.', 'Ce qui est fait est fait.', 'L']
 ];
 
@@ -826,19 +977,23 @@ function entend(x) { if (!S.palo[x[0]]) { S.palo[x[0]] = 1; if (Object.keys(S.pa
 function ditCreole(j, x, ms = 2300) { entend(x); dit(j, creoleHTML(x), false, S.r.trad ? ms : 1700); }
 function salue() { // en début de partie, on se dit bonjour. Le soir, un conteur lance parfois "Krik !"
   if (!kr() || S.r.repliques === 'aucune') return; const l = placeGens().filter(j => P.gens[j] !== 'touloulou'); if (!l.length) return; const j = l[Math.random() * l.length | 0], h = P.type === 'niveau' ? parseInt(NIVEAUX[P.id].h) : new Date().getHours(), b = h >= 12 || h < 4 ? ['Bonswè !', 'Bonsoir !', 'P'] : ['Bonjou !', 'Bonjour !', 'P'];
-  if (P.ciel === 'nuit' && l.length > 1 && Math.random() < .5) { const q = l.find(x => x !== j); ditCreole(j, KRIK[0], 1500); return void plus(() => ditCreole(q, KRIK[1], 1500), 900 * Math.max(.5, RY())); }
+  if (P.ciel === 'nuit' && l.length > 1 && Math.random() < .5) { const q = l.find(x => x !== j), k = 2 * (Math.random() * 3 | 0); ditCreole(j, KRIK[k], 1500); return void plus(() => ditCreole(q, KRIK[k + 1], 1500), 900 * Math.max(.5, RY())); }
   ditCreole(j, b, 1500); plus(() => ditCreole(j, sortPalo('salut')), 1600 * Math.max(.5, RY()));
 }
 function doloDuJour() { // à la fin d'une partie, un proverbe de plus dans le carnet
   if (!kr()) return ''; const neufs = DOLOS.filter(d => !S.dolos[d[0]]), l = neufs.length ? neufs : DOLOS, d = l[neufs.length ? 0 : Math.random() * l.length | 0]; S.dolos[d[0]] = 1; if (Object.keys(S.dolos).length >= DOLOS.length) grave('dolo'); const a = ADIEU[Math.random() * ADIEU.length | 0]; entend(a);
   return `<div class="dolo"><small>${neufs.length ? 'Un dolo de plus dans ton carnet' : 'Le dolo de la table'}</small><p lang="gcr">${d[0]}</p><span>${d[1]} <i>${d[2]}</i></span><small class="adieu"><b lang="gcr">${a[0]}</b> ${a[1]}</small></div>`;
 }
+function annonceBoude(j) { // au domino, on dit ce qu'on n'a pas : "Gnanpwen trwa, gnanpwen sis !"
+  const l = [...new Set(P.e.bouts)]; if (!kr() || S.r.repliques === 'aucune' || P.gens[j] === 'touloulou' || !parleCreole(j)) return parle(j, 'boude', .5); const x = l.map(n => 'gnanpwen ' + CHIF[n]).join(', ') + ' !', f = 'Pas de ' + l.join(', pas de ') + ' !'; dit(j, creoleHTML([x[0].toUpperCase() + x.slice(1), f]), false, 2300);
+}
+const bi = (creole, fr) => kr() === 3 ? `<span class="bi"><b lang="gcr">${colle(creole)}</b><small>${fr}</small></span>` : fr; // en "Presque tout", les boutons aussi parlent créole
 const aToiHTML = fr => kr() > 1 ? `<span class="dit kr"><b lang="gcr">A to pou jwé !</b><small>${fr}</small></span>` : `<span class="dit">${fr}</span>`;
 const bonjour = () => { const h = new Date().getHours(), soir = h >= 12 || h < 4; return `<b lang="gcr">${soir ? 'Bonswè' : 'Bonjou'}</b>`; }; // en Guyane, on dit bonsoir dès midi
 const carnetCreole = () => {
   const toutes = [...new Map([...Object.values(PALO).flat(), ...ADIEU, ...KRIK].map(x => [x[0], x])).values()], vus = toutes.filter(x => S.palo[x[0]]), nd = DOLOS.filter(d => S.dolos[d[0]]);
-  return `<h2>Le créole de la table</h2><p>Chaque partie finie apporte un dolo, un proverbe guyanais. Les phrases entendues à table se notent ici.</p><h3>Dolos, ${nd.length} sur ${DOLOS.length}</h3>${nd.length ? nd.map(d => `<div class="dolo"><p lang="gcr">${d[0]}</p><span>${d[1]} <i>${d[2]}</i></span></div>`).join('') : '<p>Aucun pour l\'instant. Termine une partie.</p>'}<h3>Entendu à table, ${vus.length} sur ${toutes.length}</h3>${vus.length ? `<table class="tab">${vus.map(x => `<tr><td lang="gcr"><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table>` : '<p>Tends l\'oreille, ça parle.</p>'}
-<h3>Pour s'y retrouver</h3><table class="tab">${[['mo, to, li', 'je, tu, il ou elle'], ['nou, zòt, yé', 'nous, vous, ils ou elles'], ['Mo ka jwé', 'Je joue, je suis en train de jouer'], ['Mo ké jwé', 'Je jouerai'], ['Mo té ka jwé', 'Je jouais'], ['Mo pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Mo kart', 'Ma carte'], ['Kart-a, kart-ya', 'La carte, les cartes']].map(x => `<tr><td lang="gcr"><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table>`;
+  return `<h2>Le créole de la table</h2><p>Chaque partie finie apporte un dolo, un proverbe guyanais. Les phrases entendues à table se notent ici.</p><h3>Dolos, ${nd.length} sur ${DOLOS.length}</h3>${nd.length ? nd.map(d => `<div class="dolo"><p lang="gcr">${d[0]}</p><span>${d[1]} <i>${d[2]}</i></span></div>`).join('') : '<p>Aucun pour l\'instant. Termine une partie.</p>'}<h3>Entendu à table, ${vus.length} sur ${toutes.length}</h3>${vus.length ? `<table class="tab mots">${vus.map(x => `<tr><td lang="gcr"><b>${colle(x[0])}</b></td><td>${colle(x[1])}</td></tr>`).join('')}</table>` : '<p>Tends l\'oreille, ça parle.</p>'}
+<h3>Compter ses dominos</h3><div class="chif">${CHIF.map((x, i) => `<span>${dominoSVG(i, i, S.r.bois)}<b lang="gcr">${x}</b></span>`).join('')}</div><h3>Pour s'y retrouver</h3><table class="tab mots">${[['mo, to, li', 'je, tu, il ou elle'], ['nou, zòt, yé', 'nous, vous, ils ou elles'], ['Mo ka jwé', 'Je joue, je suis en train de jouer'], ['Mo ké jwé', 'Je jouerai'], ['Mo té ka jwé', 'Je jouais'], ['Mo pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Mo kart', 'Ma carte'], ['Kart-a, kart-ya', 'La carte, les cartes']].map(x => `<tr><td lang="gcr"><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table>`;
 };
 
 /* ---------- Le lycée : camarades, années, gravures, répliques ---------- */
@@ -858,6 +1013,12 @@ const GENS = {
   georgette: { nom: 'Tatie Georgette', av: { g: 'f', v: 1, p: '#6d4129', c: 'court', k: '#8a827c', t: 'tee', h: '#f0c98a', a: ['foulard', 'creoles', 'perles'] }, bio: 'Tient le snack devant le portail. Beurre un sandwich, coupe ton as, rend la monnaie.', mot: 'Tu me dois encore deux sodas et une revanche. Maché byen là-bas, mon enfant, et mange.' },
   blaise: { nom: 'M. Blaise', av: { g: 'm', v: 1, p: '#8a5838', c: 'chauve', k: '#241612', t: 'chemise', h: '#dfe5ea', a: ['lunettes', 'cravate', 'bouc'] }, bio: 'Le surgé. Confisque les jeux depuis vingt ans. Range tout dans une armoire, sauf un.', mot: 'Je te rends tes trois jeux confisqués. Je garde le quatrième, il porte chance.' },
   touloulou: { nom: 'Le touloulou', av: { g: 'f', p: '#e8372c', c: 'masque', k: '#e8372c', t: 'tee', h: '#e0302a', a: [] }, bio: 'Robe, gants, masque, voix changée. Personne ne sait qui c\'est. Tout le monde a une théorie.', mot: 'Tu ne sauras jamais. Mais j\'étais dans ta classe.' }
+};
+// Le caractère à table : mémoire et audace de -1 à 1, allure (1 : normale), façon de battre les cartes
+const TEMPER = {
+  naomie: { memoire: 1, audace: -.3, pose: 1.15, bat: 'soigneux' }, wesley: { memoire: -.4, audace: 1, pose: .65, bat: 'frime' }, meilin: { memoire: .7, audace: .2, pose: .85, bat: 'bien' }, jordan: { memoire: -.8, audace: .6, pose: .85, bat: 'brouillon' }, fabrice: { memoire: -.4, audace: -.4, pose: 1.25, bat: 'normal' },
+  rosangela: { memoire: .1, audace: .7, pose: .85, bat: 'bien' }, tou: { memoire: .6, audace: -.1, pose: 1.1, bat: 'normal' }, sergino: { memoire: .3, audace: -.5, pose: 1.45, bat: 'lent' }, kadi: { memoire: .8, audace: 0, pose: 1.05, bat: 'normal' }, stacy: { memoire: .4, audace: -.6, pose: 1, bat: 'soigneux' },
+  edmond: { memoire: .9, audace: .1, pose: 1.5, bat: 'lent' }, georgette: { memoire: .5, audace: .3, pose: .7, bat: 'presse' }, blaise: { memoire: .5, audace: -.2, pose: .9, bat: 'soigneux' }, touloulou: { memoire: 0, audace: .8, pose: 1, bat: 'brouillon' }
 };
 const ELEVES = ['naomie', 'wesley', 'meilin', 'jordan', 'fabrice', 'rosangela', 'tou', 'sergino', 'kadi', 'stacy'];
 
@@ -977,6 +1138,7 @@ const GRAVURES = [ // id, nom, condition écrite
 
 // Répliques. Une phrase ne revient qu'une fois les autres passées.
 const DIT = {
+  bat: ['Coupe bien, hein.', 'Je bats, tu surveilles.', 'Qui a rangé ce paquet ?', 'Regarde mes mains, rien dans les manches.', 'Encore un tour et je donne.'],
   bon: ['Et voilà.', 'Prends ça.', 'Range ça dans ton sac.', 'Tu l\'avais pas vue venir.', 'Note-le dans ton agenda.', 'Ça, c\'est du travail.', 'Doucement, mais sûrement.', 'Il faut réviser, hein.', 'C\'est cadeau.'],
   claque: ['La table a tremblé !', 'Paf !', 'Écoute le bruit que ça fait.', 'Celui-là, on l\'a entendu au CDI.', 'Même le surgé a sursauté.'],
   boude: ['Boudé...', 'Rien. Le désert.', 'Je passe, regarde ailleurs.', 'J\'ai que des regrets.', 'Boudé, et fier.'],
@@ -1294,14 +1456,17 @@ const moi = () => ({ nom: S.nom || 'Toi', av: S.av });
 const qui = j => j === 0 ? moi() : GENS[P.gens[j]];
 
 function lancePartie(ctx) { // ctx : { type, jeu, o, gens, force, ciel, surge, chrono, but, titre, graine, sansConseil, coef, id }
-  stoppe(); const f = ctx.force, g = ctx.graine ?? (Math.random() * 2 ** 31 | 0);
-  P = { ...ctx, gens: [null, ...ctx.gens], f: { gagne: false, perdues: 0, cochons: 0, bloques: 0, dedans: 0, belotes: 0, gros: 0, triples: 0, conseils: 0, pris: 0, echappe: 0, claques: 0, capots: 0, ecart: 0 }, coups: 0, dernierSurge: 0, debut: Date.now() };
-  J = JEUX[ctx.jeu]; P.e = J.nouvelle(ctx.o || {}, g); const n = P.e.n;
+  stoppe(); const f = ctx.force;
+  P = { ...ctx, gens: [null, ...ctx.gens], f: { gagne: false, perdues: 0, cochons: 0, bloques: 0, dedans: 0, belotes: 0, gros: 0, triples: 0, conseils: 0, pris: 0, echappe: 0, claques: 0, capots: 0, ecart: 0 }, coups: 0, dernierSurge: 0, compte: 0, salue: 0, reste: 0, fini: 0, avant: null, debut: Date.now() };
+  J = JEUX[ctx.jeu]; P.e = J.nouvelle({ ...ctx.o, melange: ctx.graine === undefined ? S.r.melange : 'parfait', mains: P.gens.map(x => x ? TEMPER[x].bat : 'normal') }, ctx.graine); const n = P.e.n; // la partie du jour garde les mêmes donnes pour tout le monde
   P.forces = suite(n).map(j => j === 2 && estEquipe(P.e) ? Math.max(1, Math.min(4, f)) : f); vue = {}; S.partie = null;
   ouvreTable(); if (!S.lu[ctx.jeu + (ctx.o?.variante || '')]) { S.lu[ctx.jeu + (ctx.o?.variante || '')] = 1; garde(); bref(ctx.jeu, ctx.o); } else debutDonne();
 }
 function reprendPartie() { stoppe(); P = S.partie; J = JEUX[P.jeu]; vue = {}; ouvreTable(); tour(avance, 400); }
-const gardePartie = () => { S.partie = P && P.e.phase !== 'fin' ? P : null; garde(); };
+const gardePartie = () => { S.partie = P && !P.fini ? P : null; garde(); };
+const caractere = j => { const t = TEMPER[P.gens[j]] || {}; return P.gens[j] === 'fabrice' ? { ...t, memoire: Math.min(.8, t.memoire + (S.gens.fabrice?.j || 0) * .08) } : t; }; // Fabrice apprend au fil des parties
+const permis = m => P.e.phase === 'range' || J.coups(P.e).some(x => ['passe', 'pioche', 'prend', 'coinche', 'surcoinche', 'v', 'c', 't'].every(k => x[k] === m[k]) && (!m.l || m.l.length === x.l?.length && m.l.every(c => x.l.includes(c))));
+const jeJoue = (m, v) => { if (aToi() && !vue.pause && !tiroir && !$('.surge') && permis(m)) coup(m, v); }; // un appui de trop, ou en retard, ne fait rien
 
 function ouvreTable() {
   ecranActuel = 'table'; const c = P.ciel || 'matin'; SON.climat(c);
@@ -1353,7 +1518,7 @@ function ardoise() {
   } else {
     const dom = P.jeu === 'domino', eq = dom && e.o.equipes, l = eq ? [0, 1] : [0, ...placeGens()], pt = dom && e.o.points, V = j => dom ? (pt ? e.totaux[j] : (vue.avantChire || e.victoires)[j]) : ptsVus(j), v = l.map(V), bas1 = !dom && e.o.variante === 'course', top = bas1 ? Math.min(...v) : Math.max(...v), egal = v.every(x => x === v[0]), presque = dom && !pt && v.some(x => x === e.o.manches - 1);
     h = `<span class="lig l${l.length}">${l.map((j, i) => { const risque = presque && !v[i] && e.o.manches > 1; return `<span class="camp ${j === 0 ? 'moi' : ''} ${!egal && v[i] === top ? 'devant' : ''} ${risque ? 'risque' : ''}"><small>${eq ? (j ? `${court(1)}, ${court(3)}` : `Toi, ${court(2)}`) : court(j)}</small>${dom && !pt && e.o.manches <= 5 ? `<b class="pts" aria-label="${v[i]} sur ${e.o.manches}">${suite(e.o.manches).map(q => `<i class="${q < v[i] ? 'ok' : ''}"></i>`).join('')}</b>` : `<b>${v[i]}${dom && !pt ? `<em>/${e.o.manches}</em>` : ''}</b>`}</span>`; }).join('')}</span>`;
-    bas = `<span>${dom ? (pt ? `Partie en ${pt} points` : `Manche ${e.donne}${e.chires ? ', déjà chiré' : ''}`) : (e.o.donnes ? `Donne ${e.donne}/${e.o.donnes}` : `Jusqu'à ${e.o.limite} points`)}</span><span>${dom ? `ta main vaut ${somme(e.mains[0].filter(t => !vue.cache?.has(t)).map(DOM.poids))}` : bas1 ? 'le moins de points gagne' : 'le plus de points gagne'}</span>`;
+    bas = `<span>${dom ? (pt ? `Partie en ${pt} points` : `Manche ${e.donne}${e.chires ? ', déjà chiré' : ''}`) : (e.o.donnes ? `Donne ${e.donne}/${e.o.donnes}` : `Jusqu'à ${e.o.limite} points`)}</span><span>${dom ? `ta main vaut ${somme(e.mains[0].filter(t => !vue.cache?.has(t)).map(DOM.poids))}` : bas1 ? 'le plus bas gagne' : 'le plus haut gagne'}</span>`;
   }
   const x = `${h}<span class="ce">${bas}</span>`; if (z.dataset.h === x) return; const av = [...z.querySelectorAll('.camp b')].map(b => b.innerHTML); z.innerHTML = x; z.dataset.h = x; if (av.length) z.querySelectorAll('.camp b').forEach((b, i) => { if (av[i] !== undefined && av[i] !== b.innerHTML) b.classList.add('bouge'); });
 }
@@ -1377,15 +1542,15 @@ function prepare(avant) { // cache les cartes qui vont être distribuées
 }
 function distribue(avant, fin) {
   const e = P.e, T = RD() * (avant ? .5 : 1); prepare(avant); vue.distr.fin = fin; vue.sig = ''; dessine(); agir(''); if (!T || e.o.variante === 'treize') return finDistr(true);
-  const dom = P.jeu === 'domino', t = $('#tapis'), b = t.getBoundingClientRect(), don = P.jeu === 'belote' ? e.donneur : -1, pq = [], nb = e.mains.map((m, j) => m.length - vue.nb[j]), prem = ((don < 0 ? e.tour : don) + 1) % e.n;
+  const dom = P.jeu === 'domino', t = $('#tapis'), b = t.getBoundingClientRect(), don = dom ? -1 : e.donneur ?? -1, geste = !avant && !dom && e.geste, pq = [], nb = e.mains.map((m, j) => m.length - vue.nb[j]), prem = ((don < 0 ? e.tour : don) + 1) % e.n;
   const paquets = dom ? suite(7).map(() => 1) : P.jeu === 'belote' ? (avant ? [3] : e.o.contree ? [3, 2, 3] : [3, 2]) : suite(Math.max(...nb)).map(() => 1);
   for (const k of paquets) for (let i = 0; i < e.n; i++) { const j = (prem + i) % e.n, q = Math.min(k, nb[j]); if (q > 0) { nb[j] -= q; pq.push([j, q]); } }
-  const R = j => (j ? $(`.jr[data-j="${j}"] .plaque`) : $('#main'))?.getBoundingClientRect(), but = suite(e.n).map(R), w = dom ? 26 : 44, h = dom ? 52 : 62, cx = b.width / 2 - w / 2, cy = b.height / 2 - h / 2, dep = don > 0 ? { x: but[don].x + but[don].width / 2 - b.x - w / 2, y: but[don].y - b.y } : don === 0 ? { x: cx, y: b.height - h } : { x: cx, y: cy };
+  const R = j => (j ? $(`.jr[data-j="${j}"] .plaque`) : $('#main'))?.getBoundingClientRect(), but = suite(e.n).map(R), w = dom ? 26 : 44, h = dom ? 52 : 62, cx = b.width / 2 - w / 2, cy = b.height / 2 - h / 2, dep = don > 0 ? { x: but[don].x + but[don].width / 2 - b.x - w / 2, y: Math.min(b.height - h, but[don].bottom - b.y + 10) } : don === 0 ? { x: cx, y: b.height - h } : { x: cx, y: cy };
   const dos = dom ? dosDomino(S.r.bois) : dosSVG(S.r.dos), pile = document.createElement('div'); pile.className = 'pile'; t.append(pile); const pose = (x, y, r = 0) => { const d = document.createElement('div'); d.className = 'v'; d.style.cssText = `width:${w}px;transform:translate(${x}px,${y}px) rotate(${r}deg)`; d.innerHTML = dos; pile.append(d); return d; };
-  const libres = {}; suite(e.n).forEach(j => libres[j] = j ? null : [...vue.cache]); let t0 = 0, tuiles = [];
+  const libres = {}; suite(e.n).forEach(j => libres[j] = j ? null : [...vue.cache]); let t0 = 0, tuiles = []; if (!avant && T > 900 && e.geste?.donneur) plus(() => parle(e.geste.donneur, 'bat', .4), P.coups ? 60 : 2600); if (!avant && e.geste) agir(`<span class="dit">${motGeste(e)}</span>`);
   if (dom) { // on brasse, faces cachées
     t0 = T * .45; const L = Math.min(b.width * .8, 420), pos = () => [cx + (Math.random() - .5) * L, cy + (Math.random() - .5) * Math.min(b.height * .6, 240), Math.random() * 360]; tuiles = suite(28).map(() => { const p = pos(), d = pose(...p), k = [p, pos(), pos(), pos()]; d.animate(k.map(q => ({ transform: `translate(${q[0]}px,${q[1]}px) rotate(${q[2]}deg)` })), { duration: t0, easing: 'ease-in-out', fill: 'forwards' }); d.p = k[3]; return d; }); SON.joue('pose', .3); [.35, .7].forEach(x => plus(() => SON.joue('pose', .25), t0 * x));
-  } else pose(dep.x, dep.y).classList.add('tas');
+  } else { pose(dep.x, dep.y).classList.add('tas'); if (geste) { t0 = T * .42; batPaquet(geste, pose, dep, w, t0); } }
   const dt = (T - t0) / pq.length, vol = Math.max(110, Math.min(330, dt * 5)); let son = 0;
   pq.forEach(([j, q], i) => plus(() => {
     const d = dom ? tuiles.pop() : pose(dep.x, dep.y), g = but[j], de = dom ? d.p : [dep.x, dep.y, 0]; const n = performance.now(); if (n - son > 75) { son = n; SON.joue('carte'); }
@@ -1393,6 +1558,16 @@ function distribue(avant, fin) {
     plus(() => { if (!vue.nb) return; vue.nb[j] += q; if (j) { const x = $(`.jr[data-j="${j}"] .nb`); if (x) x.textContent = vue.nb[j]; } else suite(q).forEach(() => { const l = triMain(e.mains[0]).find(c => vue.cache.has(c)); vue.cache.delete(l); $(`#main [data-c="${l}"]`)?.classList.remove('cache'); }); }, vol * .85);
   }, t0 + i * dt));
   plus(() => finDistr(true), T + vol + 40);
+}
+const motGeste = e => { const g = e.geste, qi = j => j ? qui(j).nom : 'Tu', bat = P.jeu === 'domino' ? 'brasse' : 'bat', s = j => j ? '' : 's'; return g.coupeur < 0 || e.o.melange === 'parfait' ? `${qi(g.donneur)} ${bat}${s(g.donneur)}` : e.o.melange === 'coupe' && !g.neuf ? `${qi(g.coupeur)} coupe${s(g.coupeur)}, ${g.donneur ? qi(g.donneur) : 'tu'} donne${s(g.donneur)}` : `${qi(g.donneur)} bat${s(g.donneur)}, ${g.coupeur ? qi(g.coupeur) : 'tu'} coupe${s(g.coupeur)}`; };
+function batPaquet(g, pose, dep, w, T) { // on voit les gestes : battre à la main ou à l'américaine, puis couper
+  const b = `translate(${dep.x}px,${dep.y}px)`, k = Math.max(1, Math.min(4, Math.round(T / 170) - 1)), riffle = g.riffle > g.fois || (g.neuf && Math.random() < .4), seul = P.e.o.melange === 'coupe' && !g.neuf, tb = seul ? 0 : T * .7, a = pose(dep.x, dep.y), c = pose(dep.x, dep.y);
+  if (tb) {
+    if (riffle) for (const [d, s] of [[a, -1], [c, 1]]) d.animate([{ transform: b }, { transform: `${b} translate(${s * w * .56}px,-4px) rotate(${s * 9}deg)`, offset: .4 }, { transform: `${b} translate(${s * w * .2}px,-9px) rotate(${s * 4}deg)`, offset: .75 }, { transform: b }], { duration: tb / k, iterations: k, easing: 'ease-in-out' });
+    else a.animate([{ transform: b }, { transform: `${b} translate(${w * .12}px,${-w * .75}px) rotate(5deg)`, offset: .45 }, { transform: `${b} translate(${w * .3}px,${w * .2}px) rotate(-3deg)`, offset: .75 }, { transform: b }], { duration: tb / k, iterations: k, easing: 'ease-in-out' });
+    for (let i = 0; i < k; i++) plus(() => SON.joue('carte'), i * tb / k + tb / k * .4);
+  }
+  plus(() => { SON.joue('prend'); c.animate([{ transform: b }, { transform: `${b} translate(${w * .95}px,-3px) rotate(3deg)`, offset: .5 }, { transform: b }], { duration: T - tb, easing: 'ease-in-out' }); }, tb); plus(() => { a.remove(); c.remove(); }, T);
 }
 function finDistr(suivre) { const d = vue.distr; if (!d) return; stoppe(); vue.distr = vue.cache = vue.nb = null; $('.pile')?.remove(); vue.sig = ''; dessine(); if (suivre && d.fin) d.fin(); }
 
@@ -1408,7 +1583,8 @@ function triMain(l) {
   if (P.jeu === 'belote') { const a = e.atout, o = [3, 2, 1, 0].sort((x, y) => (y === a) - (x === a)); if (a >= 0 && a < 4) { const r = o.filter(c => c !== a), alt = []; const R = r.filter(c => c % 2 === 0), N = r.filter(c => c % 2); let k = a % 2 === 0; while (R.length || N.length) { const s = k ? N : R, t = k ? R : N; alt.push(s.length ? s.shift() : t.shift()); k = !k; } o.splice(0, 4, a, ...alt); } else o.splice(0, 4, 3, 2, 1, 0); const F = c => BEL.estA(c, a) ? BEL.FA[c & 7] : BEL.FN[c & 7]; return l.slice().sort((x, y) => o.indexOf(x >> 3) - o.indexOf(y >> 3) || F(y) - F(x)); }
   return S.r.tri === 'couleur' ? l.slice().sort((a, b) => (a & 3) - (b & 3) || a - b) : l.slice().sort((a, b) => a - b);
 }
-function dessineMain() {
+function dessineMain() { const f = document.activeElement?.closest?.('#main') ? document.activeElement.dataset.c : null; etaleMain(); if (f !== null && f !== undefined) ($(`#main [data-c="${f}"]`) || $('#main [data-c]'))?.focus({ preventScroll: true }); if (prise?.actif) { const b = $(`#main [data-c="${prise.c}"]`); if (b) { prise.b = b; b.classList.add('tire'); b.style.transform = prise.t; } else prise = null; } }
+function etaleMain() {
   const m = $('#main'), e = P.e, W = Math.min(innerWidth - 16, 900), l = triMain(e.mains[0]), ok = aToi(); if (P.jeu === 'chinois' && e.o.variante === 'treize') { m.innerHTML = ''; m.style.height = '0'; return; }
   const jou = new Set(), libre = P.jeu === 'chinois' && !e.table; if (ok && e.phase === 'jeu' && !libre) J.coups(e).forEach(x => x.l ? x.l.forEach(c => jou.add(c)) : jou.add(x.t ?? x.c)); const gris = ok && S.r.aide && e.phase === 'jeu' && !libre, cl = c => (gris && !jou.has(c) ? 'non ' : '') + (vue.cache?.has(c) ? 'cache ' : '') + (vue.sel.includes(c) ? 'sel ' : '') + (vue.vise?.includes(c) ? 'vise' : '');
   vue.sel = (vue.sel || []).filter(c => l.includes(c));
@@ -1422,20 +1598,32 @@ function dessineMain() {
   m.style.width = W + 'px'; m.style.height = (deux ? h * 1.62 : h) + 'px';
   m.innerHTML = l.map((c, i) => { const r = Math.floor(i / k), q = i % k, nb = r ? l.length - k : Math.min(k, l.length), x0 = (W - (nb - 1) * pas - w) / 2; return `<button class="c ${cl(c)}" data-c="${c}" aria-label="${nomCarte(c)}" style="width:${w}px;left:${x0 + q * pas}px;top:${r * h * .62}px;z-index:${i + 1}">${face(c)}</button>`; }).join('');
 }
-function brancheMain() { // toucher pour choisir, glisser vers la table pour jouer
-  const m = $('#main'); let g = null, bloqueClic = 0;
-  const bouge = ev => { if (!g || ev.pointerId !== g.id) return; const x = ev.clientX - g.x, y = ev.clientY - g.y; if (!g.actif && Math.hypot(x, y) < 9) return; if (!g.actif) { g.actif = true; g.b.classList.add('tire'); if (P.jeu === 'domino') { vue.sel = [g.c]; cibles(g.c); } } g.b.style.transform = `translate(${x}px,${y}px) rotate(${Math.max(-10, Math.min(10, x / 14))}deg) scale(1.08)`; g.pts.push([ev.timeStamp, ev.clientX, ev.clientY]); };
-  const fin = ev => {
-    if (!g || ev.pointerId !== g.id) return; const s = g; g = null; if (!s.actif) return; bloqueClic = Date.now(); s.b.classList.remove('tire');
-    const y = ev.clientY - s.y, q = s.pts.filter(p => p[0] > ev.timeStamp - 90), v = q.length > 1 ? Math.hypot(ev.clientX - q[0][1], ev.clientY - q[0][2]) / Math.max(1, ev.timeStamp - q[0][0]) : 0; s.b.style.transform = '';
-    if (ev.type === 'pointercancel' || y > -56) { ciblesOte(); if (P.jeu === 'domino') vue.sel = []; dessineMain(); return; } depose(s.c, Math.min(1, .3 + v * .45), ev.clientX, ev.clientY);
-  };
-  m.addEventListener('pointerdown', ev => { const b = ev.target.closest('[data-c]'); if (!b || !aToi() || ev.button) return; g = { b, c: +b.dataset.c, x: ev.clientX, y: ev.clientY, id: ev.pointerId, pts: [[ev.timeStamp, ev.clientX, ev.clientY]] }; try { b.setPointerCapture(ev.pointerId); } catch (x) {} });
-  m.addEventListener('pointermove', bouge); m.addEventListener('pointerup', fin); m.addEventListener('pointercancel', fin);
-  m.addEventListener('click', ev => { const b = ev.target.closest('[data-c]'); if (!b || Date.now() - bloqueClic < 350) return; touche(+b.dataset.c); });
+// Toucher pour choisir, glisser vers la table pour jouer. Un seul doigt à la fois, suivi sur toute la fenêtre.
+let prise = null, finPrise = 0;
+function lachePrise() { if (!prise) return; const s = prise; prise = null; if (!s.actif) return; finPrise = Date.now(); s.b.classList.remove('tire'); s.b.style.transform = ''; ciblesOte(); if (P && ecranActuel === 'table') { if (P.jeu === 'domino') vue.sel = []; dessineMain(); } }
+addEventListener('pointermove', ev => {
+  const g = prise; if (!g || ev.pointerId !== g.id) return; if (!aToi() || tiroir) return lachePrise(); const x = ev.clientX - g.x, y = ev.clientY - g.y; if (!g.actif && Math.hypot(x, y) < 9) return;
+  if (!g.actif) { g.actif = true; g.b.classList.add('tire'); if (P.jeu === 'domino') { vue.sel = [g.c]; cibles(g.c); } } g.t = `translate(${x}px,${y}px) rotate(${Math.max(-10, Math.min(10, x / 14))}deg) scale(1.08)`; g.b.style.transform = g.t; g.pts.push([ev.timeStamp, ev.clientX, ev.clientY]); if (g.pts.length > 40) g.pts.shift();
+});
+addEventListener('pointerup', ev => {
+  const s = prise; if (!s || ev.pointerId !== s.id) return; if (!s.actif) { prise = null; return; } const y = ev.clientY - s.y, q = s.pts.filter(p => p[0] > ev.timeStamp - 90), v = q.length > 1 ? Math.hypot(ev.clientX - q[0][1], ev.clientY - q[0][2]) / Math.max(1, ev.timeStamp - q[0][0]) : 0;
+  if (y > -56 || !aToi() || tiroir) return lachePrise(); const r = s.b.getBoundingClientRect(); prise = null; finPrise = Date.now(); s.b.classList.remove('tire'); vue.lance = { c: s.c, r }; depose(s.c, Math.min(1, .3 + v * .45), ev.clientX, ev.clientY); if (vue) vue.lance = null; if (s.b.isConnected) s.b.style.transform = '';
+});
+addEventListener('pointercancel', ev => { if (prise && ev.pointerId === prise.id) lachePrise(); }); addEventListener('blur', lachePrise);
+function brancheMain() {
+  const m = $('#main'); prise = null;
+  m.addEventListener('pointerdown', ev => { const b = ev.target.closest('[data-c]'); if (!b || !aToi() || P.e.phase !== 'jeu' || ev.button || prise?.actif) return; prise = { b, c: +b.dataset.c, x: ev.clientX, y: ev.clientY, id: ev.pointerId, pts: [[ev.timeStamp, ev.clientX, ev.clientY]] }; });
+  m.addEventListener('click', ev => { const b = ev.target.closest('[data-c]'); if (!b || Date.now() - finPrise < 350) return; touche(+b.dataset.c); });
 }
+addEventListener('keydown', ev => { // au clavier : flèches pour parcourir la main, Entrée pour choisir puis jouer, C conseil, Espace accélère
+  if (ecranActuel !== 'table' || !P || tiroir || ev.ctrlKey || ev.metaKey || ev.altKey) return; const k = ev.key, l = [...document.querySelectorAll('#main [data-c]')], i = l.indexOf(document.activeElement);
+  if ((k === 'ArrowLeft' || k === 'ArrowRight') && l.length) { l[(i < 0 ? 0 : i + (k === 'ArrowRight' ? 1 : l.length - 1)) % l.length].focus({ preventScroll: true }); ev.preventDefault(); }
+  else if (k === 'ArrowUp' && i >= 0) { ev.preventDefault(); touche(+l[i].dataset.c); } else if ((k === 'c' || k === 'C') && !P.sansConseil) souffle(); else if (k === ' ' && !document.activeElement?.closest('button')) { ev.preventDefault(); presse(); }
+});
 function touche(c) {
-  if (!aToi() || !['jeu'].includes(P.e.phase)) return; SON.joue('prend');
+  if (!P || vue.pause || tiroir || $('.surge')) return; if (!aToi()) { // préparer son coup pendant que les autres jouent
+    if (P.e.phase !== 'jeu' || vue.distr || P.e.tour === 0 && !vue.pli) return; SON.joue('prend'); vue.sel = P.jeu === 'chinois' ? vue.sel.includes(c) ? vue.sel.filter(x => x !== c) : [...vue.sel, c] : vue.sel[0] === c ? [] : [c]; return dessineMain(); }
+  if (P.e.phase !== 'jeu') return; SON.joue('prend');
   if (P.jeu === 'chinois' && P.e.table && P.e.table.q.n < 5) { // le nombre de cartes est connu : un toucher choisit la combinaison, le deuxième la joue
     if (vue.sel.includes(c) && CHI.valide(P.e, vue.sel).ok) return joueSelection(.5);
     const l = J.coups(P.e).filter(m => m.l?.includes(c)).sort((a, b) => CHI.lit(a.l, P.e.o).f - CHI.lit(b.l, P.e.o).f); vue.sel = l.length ? l[0].l.slice() : [c]; vue.vise = null; dessineMain(); boutonsCourse(); if (S.r.direct && l.length === 1) joueSelection(.5); return;
@@ -1447,27 +1635,27 @@ function touche(c) {
 const DOMcoups = c => J.coups(P.e).filter(m => m.t === c);
 function refuse(x) { SON.joue('alerte'); vibre([10, 40, 10]); agir(`<span class="dit">${x}</span>`); $('#agir').dataset.h = ''; }
 function depose(c, v, x, y) {
-  if (!aToi()) return;
+  if (!aToi() || P.e.phase !== 'jeu') return;
   if (P.jeu === 'domino') {
     const l = DOMcoups(c); if (!l.length) { vue.sel = []; ciblesOte(); dessineMain(); return refuse(P.e.force >= 0 ? 'La première manche commence par ton plus fort double.' : 'Ce domino ne va sur aucun bout.'); }
     let m = l[0]; if (l.length > 1) { if (x === undefined) { cibles(c); return; } const d = l.map(k => { const r = $(`.but[data-c="${k.c}"]`)?.getBoundingClientRect(); return r ? Math.hypot(r.x + r.width / 2 - x, r.y + r.height / 2 - y) : 1e9; }); m = l[d.indexOf(Math.min(...d))]; }
-    return coup(m, v);
+    return jeJoue(m, v);
   }
-  if (P.jeu === 'belote') { const ok = J.coups(P.e).some(m => m.c === c); if (!ok) { vue.sel = []; dessineMain(); return refuse(raisonBelote(c)); } return coup({ c }, v); }
+  if (P.jeu === 'belote') { const ok = J.coups(P.e).some(m => m.c === c); if (!ok) { vue.sel = []; dessineMain(); return refuse(raisonBelote(c)); } return jeJoue({ c }, v); }
   if (!vue.sel.includes(c)) vue.sel = [c]; joueSelection(v);
 }
 function raisonBelote(c) { const e = P.e, d = e.pli[0].c >> 3, m = e.mains[0]; if (m.some(x => x >> 3 === d)) return c >> 3 === d ? 'À l\'atout, il faut monter.' : `Il faut fournir à ${NOMSC[d].toLowerCase()}.`; return c >> 3 === e.atout ? 'Tu peux couper plus haut, c\'est obligatoire.' : 'Tu n\'as plus la couleur : il faut couper.'; }
 
 /* ----- Déroulé ----- */
 function coup(m, v = .4) {
-  clearTimeout(vue.tour); vue.suite = null; stoppeChrono(); ciblesOte(); const e = P.e, j = e.tour, depuis = j === 0 ? rectMain(m) : null; vue.sel = []; vue.vise = null; P.coups++;
+  clearTimeout(vue.tour); vue.suite = null; stoppeChrono(); ciblesOte(); const e = P.e, j = e.tour, depuis = j === 0 ? rectMain(m) : null; if (j === 0) { vue.sel = []; vue.vise = null; P.reste = 0; } P.coups++;
   if (j === 0 && e.phase !== 'range') { const f = copie(P.f); P.avant = { e: copie(e), f, coups: P.coups - 1 }; }
   const mains = /^prise|encheres/.test(e.phase) ? e.mains.map(x => x.slice()) : null, ev = J.joue(e, m); let att = 260; vue.der = { j, depuis, m, v };
   if (j === 0 && P.jeu === 'domino' && v > .6 && m.t !== undefined) { P.f.claques++; S.st.claques = (S.st.claques || 0) + 1; if (S.st.claques >= 50) grave('claque'); }
   for (const x of ev) {
     if (x.t === 'carte') { SON.joue('carte'); }
     if (x.t === 'pose') { const g = { douce: .45, normale: 1, forte: 1.35 }[S.r.claque], w = Math.min(1, v * g); vue.choc = w; plus(() => { SON.joue('pose', w); secoue(w); }, calme() ? 0 : 190 * RG()); if (j && w > .7) parle(j, 'claque', .6); else if (j) parle(j, 'bon', .1); }
-    if (x.t === 'boude') { SON.joue('boude'); dit(j, 'Boudé !', true); vibre([20, 60, 20]); if (j) { humeur(j, 'triste'); plus(() => parle(j, 'boude', .35), 900 * Math.max(.5, RY())); } else { const q = placeGens()[Math.random() * (e.n - 1) | 0]; plus(() => parle(q, 'boudeToi', .5), 500); } att = 500; }
+    if (x.t === 'boude') { SON.joue('boude'); dit(j, 'Boudé !', true); vibre([20, 60, 20]); if (j) { humeur(j, 'triste'); plus(() => annonceBoude(j), 900 * Math.max(.5, RY())); } else { const q = placeGens()[Math.random() * (e.n - 1) | 0]; plus(() => parle(q, 'boudeToi', .5), 500); } att = 500; }
     if (x.t === 'pioche') { SON.joue('prend'); dit(j, 'Je pioche'); }
     if (x.t === 'dit') { SON.joue(x.fort ? 'fort' : 'clic'); const s = x.atout === undefined ? '' : ' ' + (x.atout < 4 ? enseigne(x.atout) : x.atout === 4 ? 'sans-atout' : 'tout-atout'); if (j) dit(j, x.x + s, x.fort); else if (x.fort) tampon(x.x); att = 620; }
     if (x.t === 'annonce') { const t = x.l.map(a => a.nom).join(' et '); plus(() => { dit(j, t, true, 2200); }, 500); if (x.l.some(a => a.t === 'carre') && j === 0) grave('carre'); att = 900; }
@@ -1486,7 +1674,7 @@ function coup(m, v = .4) {
   if (vue.pli) { plus(() => envole('+' + vue.pliV, vue.pliG % 2), 260 * RG()); if (S.r.pli === 3) { vue.suite = ramasse; clearTimeout(vue.tour); agir('<button class="btn petit" id="ramasse">Ramasser le pli</button>'); $('#ramasse').onclick = presse; return; } return tour(ramasse, RP() + 260 * RG()); }
   tour(avance, att * RY());
 }
-function rectMain(m) { const l = m.l || [m.c ?? m.t]; return l.map(c => $(`#main [data-c="${c}"]`)?.getBoundingClientRect()); }
+function rectMain(m) { const l = m.l || [m.c ?? m.t]; return l.map(c => vue.lance && vue.lance.c === c ? vue.lance.r : $(`#main [data-c="${c}"]`)?.getBoundingClientRect()); }
 function ramasse() { if (!vue.pli) return; agir(''); SON.joue('pli'); const g = $(`.jr[data-j="${vue.pliG}"]`)?.getBoundingClientRect() || $('#main').getBoundingClientRect(); document.querySelectorAll('#tapis .c').forEach(c => { const r = c.getBoundingClientRect(); if (!calme()) c.animate([{}, { transform: `translate(${g.x + g.width / 2 - r.x - r.width / 2}px,${g.y + 40 - r.y}px) scale(.3)`, opacity: .2 }], { duration: 260 * RG(), fill: 'forwards' }); }); tour(() => { vue.pli = null; dessine(); avance(); }, calme() ? 60 : 270 * RG()); }
 function avance() {
   if (ecranActuel !== 'table' || !P || vue.pause) return; const e = P.e;
@@ -1494,25 +1682,30 @@ function avance() {
   if (tireSurge()) return;
   if (e.tour === 0) return tonTour();
   const n = P.forces[e.tour], j = e.tour; dessineGens(); if (e.phase !== 'range') agir('');
-  const t = e.phase === 'range' ? 120 : (430 + Math.random() * 520 + n * 60) * RY();
-  tour(() => { if (vue.pause) return; const m = J.ia(e, n), g = P.gens[j]; coup(m, g === 'wesley' ? .75 + Math.random() * .25 : g === 'edmond' ? .55 + Math.random() * .4 : .25 + Math.random() * .5); }, t);
+  const t = pense(e, j, n);
+  tour(() => { if (vue.pause) return; const m = J.ia(e, n, caractere(j)), g = P.gens[j]; coup(m, g === 'wesley' ? .75 + Math.random() * .25 : g === 'edmond' ? .55 + Math.random() * .4 : .25 + Math.random() * .5); }, t);
+}
+function pense(e, j, n) { // une évidence se joue vite, un vrai choix prend du temps, et chacun a son allure
+  if (e.phase === 'range') return 120; const l = J.coups(e).length, seul = l === 1, dit = /^prise|encheres/.test(e.phase), base = seul ? 300 : dit ? 620 + Math.random() * 500 : 380 + Math.min(l, P.jeu === 'chinois' ? 14 : 8) * (P.jeu === 'chinois' ? 32 : 62) + (e.pli?.length === 0 || !e.table && P.jeu === 'chinois' ? 180 : 0);
+  return (base * (.7 + Math.random() * .65) + (seul ? 0 : n * 45) + (!seul && Math.random() < .07 ? 750 : 0)) * (caractere(j).pose || 1) * RY();
 }
 function tonTour() {
-  dessine(); const e = P.e; vibre(12);
-  if (P.jeu === 'domino') { const l = J.coups(e); if (l[0].passe) { if (S.r.auto) { agir('<span class="dit">Rien ne passe</span>'); return tour(() => coup({ passe: 1 }), 700 * RY()); } agir('<button class="btn rouge" id="boude">Boudé</button>'); $('#boude').onclick = () => coup({ passe: 1 }); } else if (l[0].pioche) { agir('<button class="btn" id="pioche">Piocher</button>'); $('#pioche').onclick = () => coup({ pioche: 1 }); } else agir(aToiHTML(e.force >= 0 ? 'Tu ouvres avec ton plus fort domino' : !e.pose ? 'Tu ouvres, choisis un domino' : 'À toi')); if (e.force >= 0) { vue.vise = [e.force]; dessineMain(); } }
+  const e = P.e; if (vue.sel?.length && e.phase === 'jeu') { const c = vue.sel, ok = P.jeu === 'chinois' ? CHI.valide(e, c).ok || !e.table : J.coups(e).some(m => (m.t ?? m.c) === c[0]); if (!ok) vue.sel = []; } dessine(); vibre(12);
+  if (P.jeu === 'belote' && e.phase === 'jeu' && S.r.auto && e.mains[0].length === 1) return tour(() => jeJoue({ c: e.mains[0][0] }), 420 * RY()); // la dernière carte part toute seule
+  if (P.jeu === 'domino') { const l = J.coups(e); if (l[0].passe) { if (S.r.auto) { agir('<span class="dit">Rien ne passe</span>'); return tour(() => jeJoue({ passe: 1 }), 700 * RY()); } agir('<button class="btn rouge" id="boude">Boudé</button>'); $('#boude').onclick = () => jeJoue({ passe: 1 }); } else if (l[0].pioche) { agir('<button class="btn" id="pioche">Piocher</button>'); $('#pioche').onclick = () => jeJoue({ pioche: 1 }); } else agir(aToiHTML(e.force >= 0 ? 'Tu ouvres avec ton plus fort domino' : !e.pose ? 'Tu ouvres, choisis un domino' : 'À toi')); if (e.force >= 0) { vue.vise = [e.force]; dessineMain(); } else if (vue.sel.length) cibles(vue.sel[0]); }
   if (P.jeu === 'belote' && e.phase === 'jeu') agir(aToiHTML(e.pli.length ? 'À toi' : 'À toi d\'entamer'));
-  if (P.jeu === 'chinois' && e.phase === 'jeu') { if (S.r.auto && J.coups(e)[0].passe) { agir('<span class="dit">Rien au-dessus</span>'); return tour(() => coup({ passe: 1 }), 700 * RY()); } boutonsCourse(); }
-  if (P.chrono && e.phase !== 'range') lanceChrono(P.chrono);
+  if (P.jeu === 'chinois' && e.phase === 'jeu') { if (S.r.auto && J.coups(e)[0].passe) { agir('<span class="dit">Rien au-dessus</span>'); return tour(() => jeJoue({ passe: 1 }), 700 * RY()); } boutonsCourse(); }
+  if (P.chrono && e.phase !== 'range') lanceChrono(P.reste || P.chrono);
   vue.att = plus(() => { if (e.tour === 0 && !vue.pause) parle(placeGens()[Math.random() * (e.n - 1) | 0], 'attente', .7); }, 16000);
 }
-function lanceChrono(s) { $('#temps').innerHTML = `<div class="chrono"><i style="animation-duration:${s}s!important"></i></div>`; vue.chr = plus(() => { if (P.e.tour !== 0 || vue.pause) return; toast('Trop tard, la table joue pour toi.'); const l = J.coups(P.e), m = l.find(x => x.passe) || (P.jeu === 'chinois' ? l[0] : J.ia(P.e, 1)); coup(m); }, s * 1000); }
-function stoppeChrono() { for (const k of ['chr', 'att']) { clearTimeout(vue[k]); vue[k] = 0; } const t = $('#temps'); if (t) t.innerHTML = ''; }
+function lanceChrono(s) { vue.finChr = Date.now() + s * 1000; $('#temps').innerHTML = `<div class="chrono"><i style="animation-duration:${P.chrono}s!important;animation-delay:-${P.chrono - s}s!important"></i></div>`; vue.chr = plus(() => { if (P.e.tour !== 0 || vue.pause) return; toast('Trop tard, la table joue pour toi.'); const l = J.coups(P.e), m = l.find(x => x.passe) || (P.jeu === 'chinois' ? l[0] : J.ia(P.e, 1)); fermeFeuille(); lachePrise(); jeJoue(m); }, s * 1000); }
+function stoppeChrono() { for (const k of ['chr', 'att']) { clearTimeout(vue[k]); vue[k] = 0; } vue.finChr = 0; const t = $('#temps'); if (t) t.innerHTML = ''; }
 
 /* ----- Le surgé ----- */
 function tireSurge() {
   const n = S.r.surge === 'absent' ? 0 : P.surge || 0, e = P.e; if (!n || e.phase !== 'jeu' || P.coups - P.dernierSurge < 14 || Math.random() > [0, .012, .03, .055][n]) return false;
   P.dernierSurge = P.coups; stoppe(); stoppeChrono(); SON.joue('cles'); vibre([30, 50, 30, 50, 30]); const s = S.r.reflexe === 'long' ? 7 : [0, 4, 3.4, 2.8][n], d = document.createElement('div'); d.className = 'surge';
-  d.innerHTML = `<div class="h">${portrait(GENS.blaise.av, 'fache')}<div class="plaque">M. Blaise<small>le surgé</small></div></div><h2>Le surgé arrive !</h2><div class="temps"><i style="animation-duration:${s}s!important"></i></div><button class="btn rouge" id="planque">Planque le jeu</button>`; $('#jeu').append(d); $('#planque').focus({ preventScroll: true });
+  d.innerHTML = `<div class="h">${portrait(GENS.blaise.av, 'fache')}<div class="plaque">M. Blaise<small>le surgé</small></div></div><h2>${kr() ? sortPalo('surge')[0] + ' ' : ''}Le surgé arrive !</h2><div class="temps"><i style="animation-duration:${s}s!important"></i></div><button class="btn rouge" id="planque">Planque le jeu</button>`; $('#jeu').append(d); $('#planque').focus({ preventScroll: true });
   const fin = ok => { clearTimeout(t); d.remove(); if (!P) return; if (ok) { P.f.echappe++; S.st.echappe = (S.st.echappe || 0) + 1; if (S.st.echappe >= 10) grave('surge10'); } else { P.f.pris++; S.st.pris = (S.st.pris || 0) + 1; if (S.st.pris >= 3) grave('colle'); }
     const c = document.createElement('div'); c.className = 'cahiers'; c.innerHTML = ok ? cahiers() : ''; $('#jeu').append(c); SON.joue(ok ? 'pose' : 'perd', .5); const l = ok ? SURGE_OK : SURGE_NON; toast((ok ? '' : 'Pris ! 2 points de moins. ') + l[Math.random() * l.length | 0]); gardePartie(); plus(() => { c.remove(); avance(); }, 1900); };
   const t = plus(() => fin(false), s * 1000); $('#planque').onclick = () => fin(true); return true;
@@ -1547,13 +1740,13 @@ function vueBelote() {
 function vole(c, de, v = .4, rot = 0) { if (!de || calme()) return; const r = c.getBoundingClientRect(), b = getComputedStyle(c).transform, T = b === 'none' ? '' : b; c.animate([{ transform: `translate(${de.x + de.width / 2 - r.x - r.width / 2}px,${de.y + de.height / 2 - r.y - r.height / 2}px) ${T} scale(${v > .6 ? 1.5 : 1.1})` }, { transform: T || 'none' }], { duration: 240 * RG(), easing: 'cubic-bezier(.3,.1,.4,1)' }); }
 function encheres() {
   const e = P.e, l = J.coups(e);
-  if (e.phase === 'prise1') { agir(`<button class="btn" id="prend">Je prends ${enseigne(e.retourne >> 3)}</button><button class="btn blanc" id="passe">Passe</button>`); $('#prend').onclick = () => coup(l[1]); $('#passe').onclick = () => coup(l[0]); }
-  if (e.phase === 'prise2') { agir(l.slice(1).map((m, i) => `<button class="btn" data-i="${i + 1}" aria-label="Prendre à ${NOMSC[m.prend]}">${enseigne(m.prend)}</button>`).join('') + '<button class="btn blanc" data-i="0">Passe</button>'); document.querySelectorAll('#agir [data-i]').forEach(b => b.onclick = () => coup(l[+b.dataset.i])); }
+  if (e.phase === 'prise1') { agir(`<button class="btn" id="prend">Je prends ${enseigne(e.retourne >> 3)}</button><button class="btn blanc" id="passe">Passe</button>`); $('#prend').onclick = () => jeJoue(l[1]); $('#passe').onclick = () => jeJoue(l[0]); }
+  if (e.phase === 'prise2') { agir(l.slice(1).map((m, i) => `<button class="btn" data-i="${i + 1}" aria-label="Prendre à ${NOMSC[m.prend]}">${enseigne(m.prend)}</button>`).join('') + '<button class="btn blanc" data-i="0">Passe</button>'); document.querySelectorAll('#agir [data-i]').forEach(b => b.onclick = () => jeJoue(l[+b.dataset.i])); }
   if (e.phase === 'encheres') {
     const vs = [...new Set(l.filter(m => m.v).map(m => m.v))], a = vue.anc ||= { c: 0 }; if (!vs.includes(a.v)) a.v = vs[0];
     const f = () => { agir(`<div class="panneau">${vs.length ? `<div class="seg">${(e.o.sansTout ? [3, 2, 1, 0, 4, 5] : [3, 2, 1, 0]).map(c => `<button data-c="${c}" aria-pressed="${a.c === c}" aria-label="${c < 4 ? NOMSC[c] : ''}">${c < 4 ? enseigne(c) : c === 4 ? 'Sans' : 'Tout'}</button>`).join('')}</div><div class="seg"><button data-d="-1" aria-label="Moins" ${a.v === vs[0] ? 'disabled' : ''}>-</button><button class="v" id="annonce" style="background:var(--mangue);min-width:150px">Annoncer ${a.v === 250 ? 'capot' : a.v}</button><button data-d="1" aria-label="Plus" ${a.v === vs[vs.length - 1] ? 'disabled' : ''}>+</button></div>` : ''}<div class="seg"><button id="passe">Passe</button>${l.some(m => m.coinche) ? '<button id="coinche" style="background:var(--ibis);color:#fff">Coinche</button>' : ''}${l.some(m => m.surcoinche) ? '<button id="sur" style="background:var(--ibis);color:#fff">Surcoinche</button>' : ''}</div></div>`);
       document.querySelectorAll('#agir [data-c]').forEach(b => b.onclick = () => { a.c = +b.dataset.c; SON.joue('clic'); f(); }); document.querySelectorAll('#agir [data-d]').forEach(b => b.onclick = () => { a.v = vs[vs.indexOf(a.v) + +b.dataset.d]; SON.joue('clic'); f(); });
-      if ($('#annonce')) $('#annonce').onclick = () => coup({ v: a.v, c: a.c }); $('#passe').onclick = () => coup({ passe: 1 }); if ($('#coinche')) $('#coinche').onclick = () => coup({ coinche: 1 }); if ($('#sur')) $('#sur').onclick = () => coup({ surcoinche: 1 }); };
+      if ($('#annonce')) $('#annonce').onclick = () => jeJoue({ v: a.v, c: a.c }); $('#passe').onclick = () => jeJoue({ passe: 1 }); if ($('#coinche')) $('#coinche').onclick = () => jeJoue({ coinche: 1 }); if ($('#sur')) $('#sur').onclick = () => jeJoue({ surcoinche: 1 }); };
     f();
   }
 }
@@ -1590,7 +1783,7 @@ function vueDomino() {
 function ciblesOte() { document.querySelectorAll('.but').forEach(b => b.remove()); }
 function cibles(c, seul) {
   ciblesOte(); const e = P.e, t = $('#tapis'), W = t.clientWidth, H = hautDom(t), l = DOMcoups(c).filter(m => !seul || m.c === seul); if (!l.length) return; const m0 = mesure(serpente(e, demiL(W, H)), W, H);
-  for (const m of l) { const q = serpente(e, demiL(W, H), m).find(x => x.fant), { u, ox, oy } = e.pose ? m0 : { u: 42, ox: W / 2, oy: H / 2 }, h = q.a % 180 ? 1 : .5, v = q.a % 180 ? .5 : 1, b = document.createElement('button'); b.className = 'but'; b.dataset.c = m.c; b.setAttribute('aria-label', 'Poser ici'); const x = Math.max(0, Math.min(W - h * 2 * u, ox + (q.x - h) * u)), y = Math.max(0, Math.min(H - v * 2 * u, oy + (q.y - v) * u)); b.style.cssText = `left:${x}px;top:${y}px;width:${h * 2 * u}px;height:${v * 2 * u}px`; b.onclick = () => coup(m, .5); t.append(b); }
+  for (const m of l) { const q = serpente(e, demiL(W, H), m).find(x => x.fant), { u, ox, oy } = e.pose ? m0 : { u: 42, ox: W / 2, oy: H / 2 }, h = q.a % 180 ? 1 : .5, v = q.a % 180 ? .5 : 1, b = document.createElement('button'); b.className = 'but'; b.dataset.c = m.c; b.setAttribute('aria-label', 'Poser ici'); const x = Math.max(0, Math.min(W - h * 2 * u, ox + (q.x - h) * u)), y = Math.max(0, Math.min(H - v * 2 * u, oy + (q.y - v) * u)); b.style.cssText = `left:${x}px;top:${y}px;width:${h * 2 * u}px;height:${v * 2 * u}px`; b.onclick = () => jeJoue(m, .5); t.append(b); }
 }
 
 /* ----- Poker chinois, la course ----- */
@@ -1612,11 +1805,11 @@ function boutonsCourse() {
   if (!aToi()) return; const e = P.e, v = vue.sel.length ? CHI.valide(e, vue.sel) : null;
   if ($('#mot')) $('#mot').innerHTML = motCourse();
   if (J.coups(e)[0].passe) agir('<button class="btn petit" id="passe">Rien au-dessus, je passe</button>'); else agir(`${e.table ? '<button class="btn blanc petit" id="passe">Passe</button>' : ''}<button class="btn petit" id="jouer" ${v?.ok ? '' : 'disabled'}>${v?.ok && v.q.n > 1 ? 'Jouer les ' + v.q.n : 'Jouer'}</button><button class="rond" id="propose" aria-label="Montrer un coup possible" title="Un coup possible">${pic('main')}</button><button class="rond" id="tri" aria-label="Trier par ${S.r.tri === 'couleur' ? 'force' : 'couleur'}" title="Trier">${pic('tri')}</button>`);
-  if ($('#jouer')) $('#jouer').onclick = () => joueSelection(.5); if ($('#passe')) $('#passe').onclick = () => coup({ passe: 1 });
+  if ($('#jouer')) $('#jouer').onclick = () => joueSelection(.5); if ($('#passe')) $('#passe').onclick = () => jeJoue({ passe: 1 });
   if (!$('#tri')) return; $('#tri').onclick = () => { S.r.tri = S.r.tri === 'couleur' ? 'force' : 'couleur'; garde(); SON.joue('carte'); dessineMain(); boutonsCourse(); };
   $('#propose').onclick = () => { const l = J.coups(e).filter(m => m.l).sort((a, b) => a.l.length === b.l.length ? CHI.lit(a.l, e.o).f - CHI.lit(b.l, e.o).f : b.l.length - a.l.length), u = [], k = new Set(); for (const m of l) { const q = CHI.lit(m.l, e.o), s = q.k + (q.n === 1 ? m.l[0] : q.f); if (!k.has(s)) { k.add(s); u.push(m.l); } } if (!u.length) return refuseDoux('Rien ne passe au-dessus, tu peux passer.'); const n = e.pli.length + '/' + e.mains[0].length; if (vue.propN !== n) { vue.prop = -1; vue.propN = n; } vue.prop = (vue.prop + 1) % u.length; vue.sel = u[vue.prop].slice(); SON.joue('prend'); dessineMain(); boutonsCourse(); };
 }
-function joueSelection(v) { const r = CHI.valide(P.e, vue.sel); if (!r.ok) { dessineMain(); return refuse(r.x); } coup({ l: vue.sel.slice() }, v); }
+function joueSelection(v) { const r = CHI.valide(P.e, vue.sel); if (!r.ok) { dessineMain(); return refuse(r.x); } jeJoue({ l: vue.sel.slice() }, v); }
 
 /* ----- Poker chinois, le treize ----- */
 function vueTreize() {
@@ -1626,13 +1819,13 @@ function vueTreize() {
   const R = vue.rang, ph = R.map(CHI.poker), ok = CHI.correct(R), cote = H < 330 && W > H * 2, w = cote ? Math.min((W - 60) / 13 - 4, (H - 34) / 1.4) : Math.min(100, (W - 34) / 5 - 4, (H - 86) / 3 / 1.4), NR = ['Devant', 'Milieu', 'Fond']; let h = '';
   R.forEach((r, i) => { const L = r.length * (w + 4) + 12, y = cote ? 20 : 20 + i * (w * 1.4 + 29), x0 = cote ? 6 + [0, 3, 8][i] * (w + 4) + i * 18 : (W - L) / 2, faux = (i && ph[i - 1].f > ph[i].f) || (i < 2 && ph[i].f > ph[i + 1].f); h += `<div class="rang ${faux ? 'faux' : ''}" style="left:${x0}px;top:${y}px;width:${L}px;height:${w * 1.4 + 10}px"><span>${NR[i]} : ${CHI.NP[ph[i].g]}</span></div>` + r.map((c, k) => `<button class="c ${vue.prise?.[0] === i && vue.prise[1] === k ? 'sel' : ''}" data-r="${i}" data-k="${k}" aria-label="${nomCarte(c)}" style="width:${w}px;left:${x0 + 7 + k * (w + 4)}px;top:${y + 6}px;z-index:2">${face(c)}</button>`).join(''); });
   t.innerHTML = `<div class="main" style="position:absolute;inset:0;overflow-y:auto">${h}</div>`; const z = t.firstChild; let g = null;
-  const echange = (a, b) => { [vue.rang[a[0]][a[1]], vue.rang[b[0]][b[1]]] = [vue.rang[b[0]][b[1]], vue.rang[a[0]][a[1]]]; vue.prise = null; SON.joue('carte'); vueTreize(); };
-  z.onclick = ev => { const b = ev.target.closest('[data-r]'); if (!b || vue.glisse) return; const p = [+b.dataset.r, +b.dataset.k]; SON.joue('prend'); if (!vue.prise) { vue.prise = p; vueTreize(); } else if (vue.prise + '' === p + '') { vue.prise = null; vueTreize(); } else echange(vue.prise, p); };
-  z.onpointerdown = ev => { const b = ev.target.closest('[data-r]'); if (b) { g = { b, x: ev.clientX, y: ev.clientY }; vue.glisse = false; } };
+  const echange = (a, b) => { if (!vue.rang || !aToi()) return; [vue.rang[a[0]][a[1]], vue.rang[b[0]][b[1]]] = [vue.rang[b[0]][b[1]], vue.rang[a[0]][a[1]]]; vue.prise = null; SON.joue('carte'); vueTreize(); };
+  z.onclick = ev => { const b = ev.target.closest('[data-r]'); if (!b || vue.glisse || !vue.rang || !aToi()) return; const p = [+b.dataset.r, +b.dataset.k]; SON.joue('prend'); if (!vue.prise) { vue.prise = p; vueTreize(); } else if (vue.prise + '' === p + '') { vue.prise = null; vueTreize(); } else echange(vue.prise, p); };
+  z.onpointerdown = ev => { const b = ev.target.closest('[data-r]'); if (b && !g && vue.rang && aToi()) { g = { b, x: ev.clientX, y: ev.clientY }; vue.glisse = false; } };
   z.onpointermove = ev => { if (!g) return; const x = ev.clientX - g.x, y = ev.clientY - g.y; if (!vue.glisse && Math.hypot(x, y) < 10) return; if (!vue.glisse) { vue.glisse = true; try { z.setPointerCapture(ev.pointerId); } catch (e) {} } g.b.classList.add('tire'); g.b.style.transform = `translate(${x}px,${y}px) scale(1.1)`; };
   z.onpointerup = z.onpointercancel = ev => { if (!g) return; const s = g; g = null; if (!vue.glisse) return; setTimeout(() => vue.glisse = false, 60); const c = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('[data-r]'); if (c && c !== s.b) echange([+s.b.dataset.r, +s.b.dataset.k], [+c.dataset.r, +c.dataset.k]); else vueTreize(); };
   agir(`<button class="btn petit" id="pret" ${ok ? '' : 'disabled'}>C'est rangé</button><button class="btn mer petit" id="depart">Tout remettre</button><span class="dit" style="width:100%">${ok ? 'Touche deux cartes pour les échanger. Toujours plus fort vers le fond.' : 'Mal rangé : le fond doit battre le milieu, le milieu doit battre le devant.'}</span>`);
-  $('#pret').onclick = () => { const r = vue.rang; vue.rang = null; coup({ r }); }; $('#depart').onclick = () => { vue.rang = null; vueTreize(); };
+  $('#pret').onclick = () => { const r = vue.rang; if (!r || !aToi() || !CHI.correct(r)) return; vue.rang = null; coup({ r }); }; $('#depart').onclick = () => { vue.rang = null; vueTreize(); };
 }
 function revele() {
   vue.revele = 1; const e = P.e, r = e.resu, t = $('#tapis'), od = [0, ...placeGens()]; agir('');
@@ -1649,7 +1842,7 @@ function finDonne() {
     const qq = a === 0 ? 'Vous' : 'Ils'; h = `<h2>${r.capot >= 0 ? (r.capot ? 'Capot pour eux' : 'Capot !') : r.etat === 'fait' ? (a ? 'Ils ont fait leur contrat' : 'Contrat rempli') : r.etat === 'litige' ? 'Litige' : a ? 'Ils sont dedans !' : 'Vous êtes dedans'}</h2><table class="tab"><tr><th></th><th>Nous</th><th>Eux</th></tr><tr><td>Points des plis</td><td>${e.pts[0]}</td><td>${e.pts[1]}</td></tr>${r.bel[0] + r.bel[1] ? `<tr><td>Belote et rebelote</td><td>${r.bel[0]}</td><td>${r.bel[1]}</td></tr>` : ''}${r.an[0] + r.an[1] ? `<tr><td>Annonces</td><td>${r.an[0]}</td><td>${r.an[1]}</td></tr>` : ''}<tr><td><b>Marqué</b></td><td><b>${s[0]}</b></td><td>${s[1]}</td></tr><tr><td><b>Total</b></td><td><b>${e.scores[0]}</b></td><td>${e.scores[1]}</td></tr></table>${resteBelote(e)}${r.etat === 'litige' ? `<p>${qq} avez fait égalité : ces points vont à l'équipe qui gagne la donne suivante.</p>`.replace('Ils avez', 'Les équipes ont') : ''}`;
   } else if (P.jeu === 'domino') {
     delai = 1100; const mien = r.membres?.includes(0); gagne = !!mien; if (r.nulle) h = `<h2>Bloqué, égalité</h2><p>Plus personne ne peut jouer et les restes sont égaux. La manche est nulle.</p>`; else { if (!mien) f.perdues++; else if (r.bloque) { f.bloques++; stat('bloques', 5, 'bloque5'); } h = `<h2>${r.bloque ? 'Jeu bloqué' : 'Domino !'}</h2><p>${r.j ? qui(r.j).nom + ' gagne' : 'Tu gagnes'} la manche${r.bloque ? ' avec le plus petit reste' : ''}.</p>`; }
-    h += `<table class="tab"><tr><th></th><th>Reste</th><th>${e.o.points ? 'Points' : 'Manches'}</th></tr>${suite(e.n).map(j => `<tr><td>${j ? qui(j).nom : 'Toi'}${e.o.equipes && j === 2 ? ' (avec toi)' : ''}</td><td>${r.s[j]}</td><td>${e.o.points ? e.totaux[j] : (r.avant || e.victoires)[j]}</td></tr>`).join('')}</table>`;
+    h += `<table class="tab"><tr><th></th><th>Reste</th><th>${e.o.points ? 'Points' : 'Manches'}</th></tr>${suite(e.n).map(j => `<tr><td>${j ? qui(j).nom : 'Toi'}${e.o.equipes && j === 2 ? ' (avec toi)' : ''}</td><td>${r.s[j]}<span class="restes">${e.mains[j].map(t => dominoSVG(...DOM.TUILES[t], S.r.bois)).join('')}</span></td><td>${e.o.points ? e.totaux[j] : (r.avant || e.victoires)[j]}</td></tr>`).join('')}</table>`;
     if (r.chire) { grave('chire'); h += '<p><b>Chiré !</b> Tout le monde a gagné au moins une manche : plus de cochon possible, on repart à zéro.</p>'; tampon('Chiré !'); } else if (r.bloque) tampon('Bloqué !');
     if (fin) { vue.cochon = e.cochons; const c = e.cochons.filter(j => j && !(e.o.equipes && j === 2)); if (e.cochons.length) { SON.joue('groin'); tampon('Cochon !'); delai = 1700; const g = suite(e.n).find(j => j && !e.cochons.includes(j)); if (g) plus(() => parle(g, 'cochon'), 500); } if (mien) { f.cochons = c.length; if (c.length) { grave('cochon1'); S.st.cochons = (S.st.cochons || 0) + c.length; if (S.st.cochons >= 10) grave('cochon10'); if (c.length > 1 && !e.o.equipes) grave('doublecochon'); } } else if (e.cochons.includes(0)) { grave('cochonmoi'); S.st.cochonMoi = (S.st.cochonMoi || 0) + 1; } }
   } else if (e.o.variante === 'treize') { delai = 700 + 3300 * RY(); gagne = r.s[0] > 0; const t = r.duels.filter(d => (d.a === 0 && d.l.every(x => x > 0)) || (d.b === 0 && d.l.every(x => x < 0))).length; f.triples += t; if (t === e.n - 1 && e.n > 2) grave('grandchelem'); h = `<h2>${r.s[0] > 0 ? 'Bien rangé' : r.s[0] < 0 ? 'Mal servi' : 'Match nul'}</h2>${tabScores(e, r)}`; }
@@ -1658,10 +1851,21 @@ function finDonne() {
   const reagit = () => { if (gagne) { SON.joue('gagne'); placeGens().forEach(j => humeur(j, estEquipe(e) && j === 2 ? 'rire' : 'triste', 3500)); if (Math.random() < .8) plus(() => estEquipe(e) && kr() && Math.random() < .5 ? parle(2, 'nous') : parle(placeGens()[0], 'perd'), 400); } else if (!r.nulle) { SON.joue('perd'); const g = r.j || (P.jeu === 'belote' ? 1 : 0); if (g) { humeur(g, 'rire', 3500); plus(() => parle(g, 'gagne', .8), 400); } if (estEquipe(e)) plus(() => parle(2, 'reproche', .5), 1100); } };
   if (P.jeu === 'chinois' && e.o.variante === 'treize') plus(reagit, delai - 500); else reagit();
   gardePartie(); dessine();
-  plus(() => { if (fin) return bilan(h); feuille(`${h}<div class="actions"><button class="btn" id="suivante">Donne suivante</button></div>`); $('#suivante').onclick = () => { fermeFeuille(); J.continuer(e); vue.cochon = null; vue.hum = {}; P.avant = null; gardePartie(); debutDonne(); }; $('#suivante').focus({ preventScroll: true }); }, delai);
+  plus(() => { if (fin) return bilan(h); feuille(`${h}${gesteHTML(e)}`); const va = moi => { if (P?.e !== e || e.phase !== 'finDonne') return; fermeFeuille(); clearTimeout(vue.seul); if (P.graine === undefined) secoueHasard(e); J.continuer(e, moi); vue.cochon = null; vue.hum = {}; vue.sel = []; P.avant = null; gardePartie(); debutDonne(); }; $('#suivante').onclick = () => va(); $('#suivante').focus({ preventScroll: true }); brancheGeste(va); if (S.r.suite && !$('#coupe')) { $('#suivante').classList.add('remplit'); vue.seul = plus(va, 5000); } }, delai);
+}
+/* ----- Battre et couper soi-même ----- */
+function gesteHTML(e) { // qui bat, qui coupe : quand c'est à toi, le geste lance la donne suivante
+  const g = J.gestes(e), dom = P.jeu === 'domino', parfait = e.o.melange === 'parfait', moi = S.r.couper && !parfait, b = (x, q = 'btn') => `<div class="actions"><button class="${q}" id="suivante">${x}</button></div>`;
+  if (moi && g.coupeur === 0) return `<div class="geste"><p>${kr() ? '<b lang="gcr">Koupé !</b> ' : ''}${qui(g.donneur).nom} te tend le paquet. Touche l'endroit où couper.</p><button id="coupe" aria-label="Couper le paquet"><span>${suite(26).map(i => `<i style="left:${i / 25 * 100}%">${dosSVG(S.r.dos)}</i>`).join('')}</span></button></div>${b(bi('Koupé !', 'Couper au milieu'), 'btn blanc')}`;
+  if (moi && g.donneur === 0 && (dom || e.o.melange === 'table')) return `<div class="geste"><p>${dom ? 'À toi de brasser les dominos.' : 'À toi de battre et de donner.'} ${dom ? 'Peu brassés, ceux qui se touchaient restent proches.' : 'Peu battues, les cartes du même pli restent ensemble.'}</p></div><div class="actions trois"><button class="btn blanc" data-bat="peu">Un peu</button><button class="btn" id="suivante">${dom ? 'Brasser' : 'Battre'}</button><button class="btn blanc" data-bat="longtemps">Longtemps</button></div>`;
+  return b(bi('Séparé !', 'Donne suivante'));
+}
+function brancheGeste(va) {
+  document.querySelectorAll('[data-bat]').forEach(b => b.onclick = () => va({ bat: b.dataset.bat })); const c = $('#coupe'); if (!c) return; const l = [...c.querySelectorAll('i')], ou = ev => { const r = c.firstChild.getBoundingClientRect(); return ev.clientX ? Math.max(.08, Math.min(.92, (ev.clientX - r.x) / r.width)) : .5; }, leve = x => l.forEach((k, i) => k.classList.toggle('leve', i / 25 < x));
+  c.onpointermove = ev => leve(ou(ev)); c.onpointerleave = () => leve(0); c.onclick = ev => { if (c.dataset.fait) return; c.dataset.fait = 1; const x = ou(ev); leve(x); SON.joue('prend'); vibre(10); plus(() => va({ coupe: x }), calme() ? 0 : 260); };
 }
 const stat = (k, n, g) => { S.st[k] = (S.st[k] || 0) + 1; if (S.st[k] >= n) grave(g); };
-const tabScores = (e, r) => `<table class="tab"><tr><th></th><th>Donne</th><th>Total</th></tr>${suite(e.n).sort((a, b) => e.o.variante === 'course' ? e.scores[a] - e.scores[b] : e.scores[b] - e.scores[a]).map(j => `<tr><td>${j ? qui(j).nom : '<b>Toi</b>'}</td><td>${e.o.variante === 'treize' && r.s[j] > 0 ? '+' : ''}${r.s[j]}</td><td>${e.scores[j]}</td></tr>`).join('')}</table>`;
+const tabScores = (e, r) => `<table class="tab"><tr><th></th><th>Donne</th><th>Total</th></tr>${suite(e.n).sort((a, b) => e.o.variante === 'course' ? e.scores[a] - e.scores[b] : e.scores[b] - e.scores[a]).map(j => `<tr><td>${j ? qui(j).nom : '<b>Toi</b>'}</td><td>${e.o.variante === 'treize' && r.s[j] > 0 ? '+' : ''}${r.s[j]}${r.restes ? `<span class="restes ct">${r.restes[j].map(face).join('')}</span>` : ''}</td><td>${e.scores[j]}</td></tr>`).join('')}</table>`;
 function noteDe() { // la note sur 20, avec son détail
   const e = P.e, f = P.f, d = []; let place = 1, marge = 0;
   if (P.jeu === 'belote') { f.gagne = e.gagnant === 0; const c = Math.max(...e.scores, 1); marge = Math.abs(e.scores[0] - e.scores[1]) / c; place = f.gagne ? 1 : 9; }
@@ -1675,7 +1879,7 @@ function noteDe() { // la note sur 20, avec son détail
   return { n: Math.max(0, Math.min(20, n)), d };
 }
 function bilan(h) {
-  const e = P.e, { n, d } = noteDe(), f = P.f, ap = APPRE.find(a => n >= a[0])[1], neuves = []; vue.neuves = neuves; const ctx = P; S.partie = null;
+  P.fini = 1; const e = P.e, { n, d } = noteDe(), f = P.f, ap = APPRE.find(a => n >= a[0])[1], neuves = []; vue.neuves = neuves; const ctx = P; S.partie = null;
   const st = S.st[P.jeu] ||= { j: 0, g: 0 }; st.j++; if (f.gagne) { st.g++; grave('premier'); } S.st.temps = (S.st.temps || 0) + Math.min(3600e3, Date.now() - P.debut);
   P.gens.forEach((g, j) => { if (!g) return; const q = S.gens[g] ||= { v: 0, j: 0 }; q.j++; if (f.gagne) q.v++; if (f.gagne && g === 'touloulou') grave('touloulou'); if (q.v >= 3 && !q.s) { q.s = 1; neuves.push(['signe', g]); } });
   if (ELEVES.every(g => S.gens[g]?.s)) grave('copains'); if (n === 20) grave('vingt');
@@ -1684,7 +1888,7 @@ function bilan(h) {
   if (P.type === 'jour') { if (S.jours[P.date] === undefined) { S.jours[P.date] = n; if (Object.keys(S.jours).length >= 7) grave('jour7'); } extra = `Note officielle du jour : ${S.jours[P.date]} sur 20.`; suite1 = '<button class="btn" id="copie">Copier ma note</button>'; }
   if (P.type === 'tournoi') { const t = S.tournoi, passe = f.gagne || (P.jeu === 'chinois' && t.tour < 2 && n >= 10); if (passe) { t.tour++; if (t.tour === 3) { grave('tournoi'); S.st.tournois = (S.st.tournois || 0) + 1; extra = 'Le tournoi est à toi. La coupe reste au foyer, c\'est le règlement.'; } else extra = 'Qualifié pour le tour suivant.'; } else { t.perdu = 1; extra = 'Éliminé. La feuille au mur garde ton nom, avec la même faute.'; } suite1 = '<button class="btn" id="tournoi">Voir le tableau</button>'; }
   const dolo = doloDuJour(); neuves.push(...(vue.gravees || []).map(g => ['grav', g])); vue.gravees = []; garde();
-  feuille(`<div style="text-align:center;margin:4px 0"><span class="note">${n}/20</span></div><p class="prof" style="text-align:center">${ap[P.coups % ap.length]}</p><ul class="detail">${d.map(x => `<li><span>${x[0]}</span><b class="${x[1] < 0 ? 'prof' : ''}">${x[1] > 0 ? '+' : ''}${x[1]}</b></li>`).join('')}${P.but && !P.butOk ? `<li><span>À tenter : ${BUTS[P.but][0].toLowerCase()}</span><b>+2</b></li>` : ''}</ul>${extra ? `<p><b>${extra}</b></p>` : ''}${neuves.map(([t, g]) => t === 'grav' ? `<div class="gagnee">${gravure(g, 1)}<span><b>Gravé sur la table : ${GRAVURES.find(x => x[0] === g)[1]}</b><br>${GRAVURES.find(x => x[0] === g)[2]}</span></div>` : `<div class="gagnee"><span style="width:54px;flex:none">${portrait(GENS[g].av, 'content')}</span><span><b>${GENS[g].nom} signe ton agenda</b><br>À lire dans ton carnet.</span></div>`).join('')}${dolo}<div class="actions" style="margin:14px 0">${suite1}<button class="btn blanc" id="rejoue">Rejouer</button><button class="btn blanc" id="sort">${P.type === 'niveau' ? 'Agenda' : 'Accueil'}</button></div>${h.replace(/<h2>(.*?)<\/h2>/, '<h3>Dernière donne</h3><p>$1</p>')}`, true);
+  feuille(`<div style="text-align:center;margin:4px 0"><span class="note">${n}/20</span></div><p class="prof" style="text-align:center">${ap[P.coups % ap.length]}</p><ul class="detail">${d.map(x => `<li><span>${x[0]}</span><b class="${x[1] < 0 ? 'prof' : ''}">${x[1] > 0 ? '+' : ''}${x[1]}</b></li>`).join('')}${P.but && !P.butOk ? `<li><span>À tenter : ${BUTS[P.but][0].toLowerCase()}</span><b>+2</b></li>` : ''}</ul>${extra ? `<p><b>${extra}</b></p>` : ''}${neuves.map(([t, g]) => t === 'grav' ? `<div class="gagnee">${gravure(g, 1)}<span><b>Gravé sur la table : ${GRAVURES.find(x => x[0] === g)[1]}</b><br>${GRAVURES.find(x => x[0] === g)[2]}</span></div>` : `<div class="gagnee"><span style="width:54px;flex:none">${portrait(GENS[g].av, 'content')}</span><span><b>${GENS[g].nom} signe ton agenda</b><br>À lire dans ton carnet.</span></div>`).join('')}${dolo}<div class="actions" style="margin:14px 0">${suite1}<button class="btn ${n < 10 && P.type === 'niveau' ? '' : 'blanc'}" id="rejoue">Rejouer</button><button class="btn blanc" id="sort">${P.type === 'niveau' ? 'Agenda' : 'Accueil'}</button></div>${h.replace(/<h2>(.*?)<\/h2>/, '<h3>Dernière donne</h3><p>$1</p>')}`, true);
   if (f.gagne) confettis(); SON.joue(n >= 10 ? 'cloche' : 'clic'); const R = { ...ctx, gens: ctx.gens.slice(1), graine: ctx.type === 'jour' ? ctx.graine : undefined, butOk: undefined };
   $('#rejoue').onclick = () => { if (ctx.type === 'tournoi') return vers('tournoi'); lancePartie(R); }; $('#sort').onclick = () => vers(ctx.type === 'niveau' ? 'agenda' : 'accueil');
   if ($('#suite')) $('#suite').onclick = () => vers('niveau', ctx.id + 1); if ($('#tournoi')) $('#tournoi').onclick = () => vers('tournoi'); if ($('#epilogue')) $('#epilogue').onclick = () => vers('epilogue'); if ($('#copie')) $('#copie').onclick = () => copieTexte(`Heure de perm, partie du jour du ${dateFr(ctx.date)} (${NOMJ[ctx.jeu].toLowerCase()}) : ${S.jours[ctx.date]}/20`);
@@ -1697,28 +1901,30 @@ function scores() { // le détail, donne par donne
   if (P.but) h += `<p style="margin-top:10px"><b>Le petit plus :</b> ${BUTS[P.but][0].toLowerCase()}.</p>`; feuille(h + '<div class="actions"><button class="btn" data-ferme>Fermer</button></div>');
 }
 const resteBelote = e => e.o.donnes || e.phase === 'fin' ? '' : `<p>Il vous manque <b>${Math.max(0, e.o.cible - e.scores[0])}</b> points, il leur en manque <b>${Math.max(0, e.o.cible - e.scores[1])}</b>.</p>`;
-function suspend() { if (vue.pause) return; if (vue.distr) { stoppe(); vue.distr = vue.cache = vue.nb = null; $('.pile')?.remove(); vue.sig = ''; dessine(); } vue.pause = true; stoppe(); vue.suite = null; }
+function suspend() { if (vue.pause) return; lachePrise(); if (vue.finChr) P.reste = Math.max(2, (vue.finChr - Date.now()) / 1000); if ($('.surge')) { P.dernierSurge = P.coups - 14; $('.surge').remove(); } document.querySelectorAll('.cahiers').forEach(x => x.remove()); if (vue.distr) { stoppe(); vue.distr = vue.cache = vue.nb = null; $('.pile')?.remove(); vue.sig = ''; dessine(); } vue.pause = true; stoppe(); vue.suite = null; }
 function reprise() { fermeFeuille(); vue.pause = false; stoppeChrono(); vue.pli = null; vue.compte = 0; vue.revele = vue.montre = 0; dessine(); avance(); }
 const peutReprendre = () => P.avant && !P.sansConseil && !['jour', 'tournoi'].includes(P.type);
 function pause() {
-  suspend(); feuille(`<h2>Pause</h2><p>${P.titre || NOMJ[P.jeu]}. La partie est gardée, tu peux partir et revenir.</p><div class="actions"><button class="btn" id="reprend">Continuer</button>${peutReprendre() ? '<button class="btn blanc" id="annule">Rejouer mon dernier coup<br><small>compte comme un conseil</small></button>' : ''}<button class="btn blanc" id="ryt">Rythme et son</button><button class="btn blanc" id="rgl">Règles du jeu</button><button class="btn blanc" id="part">Quitter la table</button></div>`, true);
+  suspend(); feuille(`<h2>${kr() === 3 ? 'Antann roun tibi !' : 'Pause'}</h2><p>${P.titre || NOMJ[P.jeu]}. La partie est gardée, tu peux partir et revenir.</p><div class="actions"><button class="btn" id="reprend">Continuer</button>${peutReprendre() ? '<button class="btn blanc" id="annule">Rejouer mon dernier coup<br><small>compte comme un conseil</small></button>' : ''}<button class="btn blanc" id="ryt">Rythme et son</button><button class="btn blanc" id="rgl">Règles du jeu</button><button class="btn blanc" id="part">Quitter la table</button></div>`, true);
   $('#reprend').onclick = reprise; $('#part').onclick = () => { gardePartie(); vers('accueil'); }; $('#rgl').onclick = () => bref(P.jeu, P.o, true); $('#ryt').onclick = feuilleRythme;
   if ($('#annule')) $('#annule').onclick = () => { const a = P.avant; P.e = a.e; P.f = a.f; P.coups = a.coups; P.f.conseils++; P.avant = null; vue = { gravees: vue.gravees, lus: vue.lus }; gardePartie(); reprise(); };
 }
 function feuilleRythme() {
   suspend(); const f = () => { feuille(`<h2>Rythme et son</h2>${reglesRythme()}${inter('Son', '', 'son', !S.r.muet)}<div class="actions"><button class="btn" id="reprend">Continuer</button></div>`, true); brancheRythme(f); $('[data-i=son]').onclick = () => { S.r.muet = !S.r.muet; SON.regle(); garde(); f(); }; $('#reprend').onclick = reprise; }; f();
 }
-function bref(jeu, o, depuisPause) { const k = jeu === 'chinois' ? (o?.variante === 'treize' ? 'treize' : 'course') : jeu === 'belote' && o?.contree ? 'contree' : jeu; fermeFeuille(); feuille(`<h2>${BREF[k][0]}</h2><ul class="puces">${BREF[k][1].map(x => `<li>${x}</li>`).join('')}</ul><div class="actions"><button class="btn" id="vu">${depuisPause ? 'Retour' : 'On joue'}</button></div>`, true); $('#vu').onclick = () => { fermeFeuille(); if (depuisPause) pause(); else debutDonne(); }; }
+function bref(jeu, o, depuisPause) { const k = jeu === 'chinois' ? (o?.variante === 'treize' ? 'treize' : 'course') : jeu === 'belote' && o?.contree ? 'contree' : jeu; fermeFeuille(); feuille(`<h2>${BREF[k][0]}</h2><ul class="puces">${BREF[k][1].map(x => `<li>${x}</li>`).join('')}</ul><div class="actions"><button class="btn" id="vu">${depuisPause ? 'Retour' : bi('Annou jwé !', 'On joue')}</button></div>`, true); $('#vu').onclick = () => { fermeFeuille(); if (depuisPause) pause(); else debutDonne(); }; }
 function feuille(h, ferme) { fermeFeuille(); const v = document.createElement('div'); v.className = 'voile'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.innerHTML = `<div class="feuille">${h}</div>`; ($('#jeu') || $('#app')).append(v); v.onclick = ev => { if (ev.target.closest('[data-ferme]') || (!ferme && ev.target === v && !$('#suivante'))) fermeFeuille(); }; tiroir = v; v.querySelector('.btn')?.focus({ preventScroll: true }); }
 const fermeFeuille = () => { tiroir?.remove(); tiroir = null; };
 function confettis() { if (calme()) return; const d = document.createElement('div'); d.className = 'confetti'; d.innerHTML = suite(70).map(i => `<i style="left:${Math.random() * 100}%;background:${['#ffb321', '#e0302a', '#17908e', '#fff3d6', '#c46bd1'][i % 5]};--x:${Math.random() * 160 - 80}px;--r:${Math.random() * 1400 - 700}deg;animation-duration:${1.6 + Math.random() * 2}s;animation-delay:${Math.random() * .7}s"></i>`).join(''); ($('#jeu') || $('#app')).append(d); setTimeout(() => d.remove(), 4800); }
-document.addEventListener('visibilitychange', () => { if (document.hidden && ecranActuel === 'table' && P && !vue.pause && !tiroir && ['jeu', 'range', 'prise1', 'prise2', 'encheres'].includes(P.e.phase)) { document.querySelectorAll('.surge,.cahiers').forEach(x => x.remove()); pause(); } });
-let largeur = 0; addEventListener('resize', () => { if (ecranActuel === 'table' && P) { clearTimeout(largeur); largeur = setTimeout(() => { cale(); vue.sig = ''; dessine(); cale(); if (aToi() && P.jeu === 'chinois') boutonsCourse(); }, 120); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && ecranActuel === 'table' && P && !vue.pause && !tiroir && ['jeu', 'range', 'prise1', 'prise2', 'encheres'].includes(P.e.phase)) pause(); });
+let largeur = 0; addEventListener('resize', () => { if (ecranActuel === 'table' && P) { clearTimeout(largeur); largeur = setTimeout(() => { if (!P) return; lachePrise(); if (vue.distr) finDistr(true); cale(); vue.sig = ''; dessine(); cale(); if (aToi() && P.jeu === 'chinois' && P.e.phase === 'jeu') boutonsCourse(); if (aToi() && P.jeu === 'domino' && vue.sel?.length) cibles(vue.sel[0]); }, 120); } });
+// Un garde-fou : si plus rien n'est prévu alors que ce n'est pas au joueur, la partie repart
+setInterval(() => { if (ecranActuel === 'table' && P && !P.fini && !vue.pause && !tiroir && !document.hidden && !minuteries.length && !aToi() && !$('.surge') && !(vue.pli && S.r.pli === 3)) { vue.arret = (vue.arret || 0) + 1; if (vue.arret > 1) { vue.arret = 0; vue.pli = vue.distr = null; vue.compte = 0; dessine(); avance(); } } else if (vue) vue.arret = 0; }, 1500);
 
 /* ---------- Mémoire, écrans, réglages ---------- */
 const $ = s => document.querySelector(s), ech = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' })[c]);
 const CLE = 'heure-de-perm', NOMJ = { belote: 'Belote', domino: 'Domino', chinois: 'Poker chinois' };
-const REGL = { vitesse: 1, geste: 1, donne: 1, pli: 1, memoire: false, muet: false, musique: 35, effets: 80, vibre: true, anim: 'auto', texte: 'normal', dos: 0, bois: 0, nappe: 0, couleurs: 'deux', ciel: 'auto', repliques: 'normal', creole: 'souvent', trad: true, surge: 'niveau', reflexe: 'normal', aide: true, direct: false, tri: 'force', claque: 'normale', rangs: 'auto', sens: 'anti', auto: false };
+const REGL = { vitesse: 1, geste: 1, donne: 1, pli: 1, memoire: false, muet: false, musique: 35, effets: 80, vibre: true, anim: 'auto', texte: 'normal', dos: 0, bois: 0, nappe: 0, couleurs: 'deux', ciel: 'auto', repliques: 'normal', creole: 'souvent', trad: true, surge: 'niveau', reflexe: 'normal', aide: true, direct: false, tri: 'force', claque: 'normale', rangs: 'auto', sens: 'anti', auto: false, melange: 'table', couper: true, suite: false };
 const LIBRE = { jeu: 'domino', force: 2, chrono: 0, surge: 0, ciel: 'auto', gens: ['', '', ''],
   belote: { mode: 'classique', cible: 501, donnes: 0, annonces: true, sansTout: true, pisser: false, defausseLibre: true },
   domino: { table: '3', manches: 3, points: 0, chire: true, depart: 'gagnant', egalite: 'nulle' },
@@ -1772,6 +1978,13 @@ const BREF = {
   treize: ['Le treize, l\'autre poker chinois', ['Treize cartes à ranger en trois mains de poker : trois devant, cinq au milieu, cinq au fond.', 'Le fond doit battre le milieu, et le milieu battre le devant.', 'Chaque rangée se compare à celle de chaque adversaire : un point gagné ou perdu.', 'Gagner les trois rangées contre quelqu\'un compte double.', 'Mal rangé, tu perds contre tout le monde.', 'Touche deux cartes pour les échanger, ou fais-les glisser.']]
 };
 
+const paquet = x => `<h3>Le paquet a de la mémoire</h3><p>${x} Le mélange se choisit dans les réglages, partie Table.</p>`;
+const PAQUET = {
+  belote: paquet('Les plis sont ramassés tels quels. Après trois tours de carreau, les carreaux se suivent dans le paquet. Battre et couper en sépare une partie, le reste retombe ensemble : attends-toi à des mains plus longues dans une couleur. Quand c\'est ton tour, tu bats ou tu coupes toi-même.'),
+  chinois: paquet('Les cartes sont ramassées dans l\'ordre où elles ont été jouées. Comme on les donne une par une, une paire mal battue se retrouve partagée entre deux voisins. Celui qui a le plus perdu bat et donne.'),
+  domino: paquet('Les dominos tournent sous les mains, faces cachées. Peu brassés, ceux qui se touchaient dans la chaîne restent proches et finissent souvent chez le même joueur. Celui qui a le plus gros reste brasse.')
+};
+
 /* ----- Écrans ----- */
 const seg = (l, v, a) => `<div class="seg">${l.map(([k, n]) => `<button ${a} data-v="${k}" aria-pressed="${String(k) === String(v)}">${n}</button>`).join('')}</div>`;
 const champ = (t, s, h) => `<div class="champ"><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${h}</div>`;
@@ -1822,7 +2035,7 @@ ${A.periodes.map((p, j) => `<div class="per">${p[0]}</div>${NIVEAUX.filter(n => 
     if (j === 'domino') h = champ('Autour de la table', '', K('table', [['2', 'Face à face'], ['3', 'À trois'], ['4', 'À quatre'], ['e', 'Deux contre deux']], 'data-t="s"')) + champ('Manches pour gagner', '', K('manches', [[1, '1'], [3, '3'], [5, '5'], [6, '6'], [10, '10']])) + champ('Ou en points', 'Le gagnant marque les restes des autres', K('points', [[0, 'Non'], [50, '50'], [100, '100'], [200, '200']])) + (['3', '4'].includes(o.table) && !o.points ? inter('Partie chirée', 'Si tout le monde a marqué, on repart à zéro', 'chire', o.chire) : '') + champ('Qui ouvre la manche suivante', '', K('depart', [['gagnant', 'Le gagnant'], ['double', 'Le plus fort double']])) + champ('Bloqué avec égalité', '', K('egalite', [['nulle', 'Manche nulle'], ['premier', 'Le premier à jouer']]));
     if (j === 'chinois') { const c = o.variante === 'course'; h = champ('Version', c ? 'Se débarrasser de ses cartes, le 2 est la plus forte' : 'Ranger treize cartes en trois mains de poker', K('variante', [['course', 'La course'], ['treize', 'Le treize, trois rangées']])) + champ('Joueurs', '', K('joueurs', [[2, '2'], [3, '3'], [4, '4']])) + champ('Longueur', '', K('fin', [['d3', '3 donnes'], ['d5', '5 donnes'], ['d10', '10 donnes'], ['p50', '50 points'], ['p100', '100 points']])) + (c ? (o.joueurs === 3 ? inter('Distribuer 17 cartes', 'Au lieu de treize', 'toutes', o.toutes) : '') + inter('Revenir après avoir passé', 'Sinon, passer te sort du tour', 'retour', o.retour) + inter('Brelans seuls autorisés', '', 'brelan', o.brelan) + inter('Petites suites avec as et 2', 'As-2-3-4-5 et 2-3-4-5-6', 'basses', o.basses) + champ('Entre deux couleurs', '', K('couleurHaut', [['true', 'La plus haute carte'], ['false', 'La plus forte enseigne']])) + inter('Dernière carte annoncée', 'Le voisin joue alors sa plus haute carte seule', 'derniere', o.derniere) + inter('Dix cartes et plus comptent double', 'Et triple si la main est intacte', 'double', o.double) + inter('Un 2 en main double la perte', '', 'deuxCher', o.deuxCher) + inter('Le gagnant commence la donne suivante', 'Sinon, c\'est le 3 de carreau', 'gagnantCommence', o.gagnantCommence) : inter('Primes', 'Full au milieu, brelan devant, carré... et trois rangées qui comptent double', 'bonus', o.bonus)); }
     const noms = [['', 'Au hasard'], ...Object.keys(GENS).map(g => [g, GENS[g].nom])];
-    page('Partie libre', `<div class="onglets" role="tablist">${['belote', 'domino', 'chinois'].map(x => `<button role="tab" aria-selected="${x === j}" data-j="${x}">${NOMJ[x]}</button>`).join('')}</div><div class="feuille" style="border-top-left-radius:0"><div class="actions" style="margin:0 0 6px"><button class="btn" id="go">Lancer la partie</button></div>${champ('Force des adversaires', '', seg(FORCES.map((f, i) => [i, f.nom]), L.force, 'data-l="force"'))}${h}
+    page('Partie libre', `<div class="onglets" role="tablist">${['belote', 'domino', 'chinois'].map(x => `<button role="tab" aria-selected="${x === j}" data-j="${x}">${NOMJ[x]}</button>`).join('')}</div><div class="feuille" style="border-top-left-radius:0"><div class="actions" style="margin:0 0 6px"><button class="btn" id="go">${bi('Annou jwé !', 'Lancer la partie')}</button></div>${champ('Force des adversaires', '', seg(FORCES.map((f, i) => [i, f.nom]), L.force, 'data-l="force"'))}${h}
 ${champ('Qui s\'assoit ?', eq ? 'La deuxième place est celle de ton partenaire' : '', `<div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${suite(nbA).map(i => `<select id="g${i}" data-g="${i}" aria-label="${eq && i === 1 ? 'Partenaire' : 'Adversaire'}" style="min-height:46px;border-radius:11px;border:2px solid #b9ad99;padding:0 8px;font-size:16px;background:#fff">${noms.map(([k, n]) => `<option value="${k}" ${L.gens[i] === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`).join('')}</div>`)}${champ('Temps par coup', '', seg([[0, 'Libre'], [30, '30 s'], [15, '15 s'], [8, '8 s']], L.chrono, 'data-l="chrono"'))}${champ('Rondes du surgé', 'Il faut cacher le jeu quand il arrive', seg([[0, 'Jamais'], [1, 'Rares'], [2, 'Souvent'], [3, 'Partout']], L.surge, 'data-l="surge"'))}${champ('Décor', '', seg(CIELN, L.ciel, 'data-l="ciel"'))}<div class="actions"><button class="btn blanc petit" id="def">Règles d'origine</button></div></div>`);
     document.querySelectorAll('[data-j]').forEach(b => b.onclick = () => { L.jeu = b.dataset.j; garde(); VUES.libre(); }); document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const v = b.dataset.v; L[b.dataset.l] = isNaN(v) ? v : +v; SON.joue('clic'); garde(); garder(VUES.libre); }); document.querySelectorAll('[data-g]').forEach(b => b.onchange = () => { L.gens[+b.dataset.g] = b.value; garde(); }); brancheChamps(o, () => garder(VUES.libre));
     $('#def').onclick = () => { L[j] = copie(LIBRE[j]); garde(); garder(VUES.libre); toast('Règles d\'origine remises.'); };
@@ -1857,8 +2070,8 @@ ${champ('Qui s\'assoit ?', eq ? 'La deuxième place est celle de ton partenaire'
   },
   reglages() {
     const r = S.r, K = (k, l, t = '') => seg(l, r[k], `data-k="${k}" ${t}`);
-    page('Réglages', `<div class="feuille"><h2>Rythme et confort</h2>${reglesRythme()}${inter('Griser ce qui ne se joue pas', '', 'aide', r.aide)}${inter('Jouer en un seul toucher', 'Sinon, on touche une fois pour choisir, une fois pour jouer', 'direct', r.direct)}${inter('Passer tout seul quand rien ne va', '', 'auto', r.auto)}${inter('Compter pour moi', 'Atouts encore dehors, chiffres déjà posés, 2 qui restent', 'memoire', r.memoire)}${champ('Texte', '', K('texte', [['normal', 'Normal'], ['grand', 'Grand']]))}${champ('Animations', '', K('anim', [['auto', 'Comme l\'appareil'], ['oui', 'Toujours'], ['non', 'Aucune']]))}</div>
-<div class="feuille"><h2>Table</h2>${champ('Couleurs des cartes', '', K('couleurs', [['deux', 'Deux couleurs'], ['quatre', 'Quatre couleurs']]))}${champ('Grande main sur téléphone', 'Au poker chinois', K('rangs', [['auto', 'Selon l\'écran'], ['une', 'Une rangée'], ['deux', 'Deux rangées']]))}${champ('Sens du jeu', '', K('sens', [['anti', 'Vers la droite'], ['horaire', 'Vers la gauche']]))}${champ('Force des claques', 'Quand un domino arrive sur la table', K('claque', [['douce', 'Douce'], ['normale', 'Normale'], ['forte', 'À fendre la table']]))}${champ('Décor', '', K('ciel', CIELN))}<div class="actions"><button class="btn mer petit" id="perso">Cartes, dominos, nappe et visage</button></div></div>
+    page('Réglages', `<div class="feuille"><h2>Rythme et confort</h2>${reglesRythme()}${inter('Griser ce qui ne se joue pas', '', 'aide', r.aide)}${inter('Jouer en un seul toucher', 'Sinon, on touche une fois pour choisir, une fois pour jouer', 'direct', r.direct)}${inter('Jouer seul quand il n\'y a pas le choix', 'Passer quand rien ne va, poser la dernière carte', 'auto', r.auto)}${inter('Enchaîner les donnes', 'La suivante part seule après cinq secondes', 'suite', r.suite)}${inter('Compter pour moi', 'Atouts encore dehors, chiffres déjà posés, 2 qui restent', 'memoire', r.memoire)}${champ('Texte', '', K('texte', [['normal', 'Normal'], ['grand', 'Grand']]))}${champ('Animations', '', K('anim', [['auto', 'Comme l\'appareil'], ['oui', 'Toujours'], ['non', 'Aucune']]))}</div>
+<div class="feuille"><h2>Table</h2>${champ('Couleurs des cartes', '', K('couleurs', [['deux', 'Deux couleurs'], ['quatre', 'Quatre couleurs']]))}${champ('Grande main sur téléphone', 'Au poker chinois', K('rangs', [['auto', 'Selon l\'écran'], ['une', 'Une rangée'], ['deux', 'Deux rangées']]))}${champ('Sens du jeu', '', K('sens', [['anti', 'Vers la droite'], ['horaire', 'Vers la gauche']]))}${champ('Force des claques', 'Quand un domino arrive sur la table', K('claque', [['douce', 'Douce'], ['normale', 'Normale'], ['forte', 'À fendre la table']]))}${champ('Mélange entre deux donnes', { table: 'Chacun bat à sa façon. Des cartes rangées ensemble restent ensemble', coupe: 'On coupe sans battre : les plis restent presque entiers', battu: 'Longtemps battu, les plis laissent très peu de traces', parfait: 'Chaque donne repart de zéro' }[r.melange], K('melange', [['table', 'Comme à table'], ['coupe', 'Juste coupé'], ['battu', 'Bien battu'], ['parfait', 'Hasard pur']]))}${inter('Battre et couper à mon tour', 'Entre deux donnes', 'couper', r.couper)}${champ('Décor', '', K('ciel', CIELN))}<div class="actions"><button class="btn mer petit" id="perso">Cartes, dominos, nappe et visage</button></div></div>
 <div class="feuille"><h2>Son</h2>${champ('Musique', '', `<input type="range" id="mus" min="0" max="100" value="${r.musique}" aria-label="Volume de la musique">`)}${champ('Bruits de table', '', `<input type="range" id="eff" min="0" max="100" value="${r.effets}" aria-label="Volume des bruits">`)}${inter('Tout couper', '', 'muet', r.muet)}${inter('Vibrations', 'Sur les téléphones qui le permettent', 'vibre', r.vibre)}</div>
 <div class="feuille"><h2>Ambiance</h2>${champ('Bavardages', '', K('repliques', [['normal', 'Bavards'], ['rare', 'Discrets'], ['aucune', 'Silence']]))}${champ('Créole à table', 'Le créole guyanais, dans la bouche de tes camarades', K('creole', [['non', 'Aucun'], ['peu', 'Un peu'], ['souvent', 'Souvent'], ['partout', 'Presque tout']]))}${inter('Traduire le créole', 'En petit, sous chaque phrase', 'trad', r.trad)}${champ('Le surgé', '', K('surge', [['niveau', 'Fait ses rondes'], ['absent', 'En réunion']]))}${champ('Temps pour cacher le jeu', '', K('reflexe', [['normal', 'Normal'], ['long', 'Long']]))}</div>
 <div class="feuille"><h2>Sauvegarde</h2><p>${memoire ? 'Ta progression reste sur cet appareil. Copie ce texte pour la garder ailleurs ou changer de téléphone.' : 'Ce navigateur ne garde rien en mémoire. Copie ta progression avant de fermer.'}</p><div class="actions"><button class="btn blanc petit" id="exp">Copier ma progression</button></div>${champ('Reprendre une progression', '', '<textarea id="imp" rows="2" placeholder="Colle ici le texte copié"></textarea><button class="btn blanc petit" id="impb">Reprendre</button>')}<div class="actions"><button class="btn rouge petit" id="zero">Tout effacer</button></div></div><p style="color:#fff;text-align:center">Heure de perm, version du 24/12/2026. Aucune donnée ne quitte l'appareil.</p>`);
@@ -1868,9 +2081,9 @@ ${champ('Qui s\'assoit ?', eq ? 'La deuxième place est celle de ton partenaire'
   },
   regles(t = 'domino') {
     const O = [['domino', 'Domino'], ['belote', 'Belote'], ['contree', 'Contrée'], ['course', 'Poker chinois'], ['treize', 'Le treize']], C = (l, j) => `<div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0">${l.map(([r, c]) => `<div style="width:52px">${carteSVG(r, c, S.r.couleurs)}</div>`).join('')}</div>`; let x = '';
-    if (t === 'domino') x = `<h3>Les mots de la table</h3><table class="tab">${[['Boudé', 'Rien à poser, tu passes'], ['Cochon', 'Zéro manche à la fin'], ['Chiré', 'Tout le monde a marqué : plus de cochon possible, on repart à zéro'], ['Bloqué', 'Plus aucun domino ne passe']].map(([a, b]) => `<tr><td><b>${a}</b></td><td style="white-space:normal;font-weight:500">${b}</td></tr>`).join('')}</table><h3>Pour mieux jouer</h3><ul class="puces"><li>Pose tes doubles tôt, ils ont moins de chances de passer.</li><li>Retiens les chiffres sur lesquels chacun a boudé, puis remets-les au bout.</li><li>Garde un domino de chaque chiffre le plus longtemps possible.</li></ul>`;
-    if (t === 'belote' || t === 'contree') x = `<h3>Ordre à l'atout</h3>${C([['V', 2], ['9', 2], ['A', 2], ['10', 2], ['R', 2], ['D', 2], ['8', 2], ['7', 2]])}<h3>Ordre hors atout</h3>${C([['A', 3], ['10', 3], ['R', 3], ['D', 3], ['V', 3], ['9', 3], ['8', 3], ['7', 3]])}<h3>Annonces</h3><table class="tab">${[['Belote et rebelote, roi et dame d\'atout', 20], ['Tierce, trois cartes qui se suivent', 20], ['Cinquante, quatre cartes', 50], ['Cent, cinq cartes', 100], ['Carré d\'as, de dix, de rois ou de dames', 100], ['Carré de neufs', 150], ['Carré de valets', 200], ['Capot, les huit plis', 252]].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`;
-    if (t === 'course') x = `<h3>De la plus forte à la plus faible</h3>${C([['2', 3], ['2', 2], ['2', 1], ['2', 0], ['A', 3], ['R', 3], ['D', 3], ['3', 0]])}<h3>Cinq cartes, de la plus faible à la plus forte</h3>${[['Suite', [['5', 0], ['6', 3], ['7', 2], ['8', 1], ['9', 3]]], ['Couleur', [['4', 2], ['7', 2], ['9', 2], ['V', 2], ['R', 2]]], ['Full', [['8', 0], ['8', 2], ['8', 3], ['D', 1], ['D', 3]]], ['Carré, avec une carte', [['6', 0], ['6', 1], ['6', 2], ['6', 3], ['3', 1]]], ['Quinte flush', [['7', 3], ['8', 3], ['9', 3], ['10', 3], ['V', 3]]]].map(([a, b]) => `<p><b>${a}</b></p>${C(b)}`).join('')}`;
+    if (t === 'domino') x = `<h3>Les mots de la table</h3><table class="tab">${[['Boudé', 'Rien à poser, tu passes'], ['Cochon', 'Zéro manche à la fin'], ['Chiré', 'Tout le monde a marqué : plus de cochon possible, on repart à zéro'], ['Bloqué', 'Plus aucun domino ne passe']].map(([a, b]) => `<tr><td><b>${a}</b></td><td style="white-space:normal;font-weight:500">${b}</td></tr>`).join('')}</table><h3>Pour mieux jouer</h3><ul class="puces"><li>Pose tes doubles tôt, ils ont moins de chances de passer.</li><li>Retiens les chiffres sur lesquels chacun a boudé, puis remets-les au bout.</li><li>Garde un domino de chaque chiffre le plus longtemps possible.</li><li>Compte les chiffres : il y a sept dominos de chacun. Quand ils sont presque tous sortis, celui qui a le dernier tient le bout.</li></ul>${PAQUET.domino}`;
+    if (t === 'belote' || t === 'contree') x = `<h3>Ordre à l'atout</h3>${C([['V', 2], ['9', 2], ['A', 2], ['10', 2], ['R', 2], ['D', 2], ['8', 2], ['7', 2]])}<h3>Ordre hors atout</h3>${C([['A', 3], ['10', 3], ['R', 3], ['D', 3], ['V', 3], ['9', 3], ['8', 3], ['7', 3]])}<h3>Annonces</h3><table class="tab">${[['Belote et rebelote, roi et dame d\'atout', 20], ['Tierce, trois cartes qui se suivent', 20], ['Cinquante, quatre cartes', 50], ['Cent, cinq cartes', 100], ['Carré d\'as, de dix, de rois ou de dames', 100], ['Carré de neufs', 150], ['Carré de valets', 200], ['Capot, les huit plis', 252]].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table><h3>Pour mieux jouer</h3><ul class="puces"><li>Ton équipe a pris : fais tomber les atouts, puis encaisse tes as.</li><li>Ton partenaire tient le pli : donne-lui des points.</li><li>Appelle ton partenaire : quand il tient le pli et que tu te défausses, jette un 7, un 8 ou un 9 de la couleur où tu as l'as. Il comprend, et il fait pareil.</li><li>Garde un petit à côté de ton dix, sinon l'as l'emporte.</li></ul>${PAQUET.belote}`;
+    if (t === 'course') x = `<h3>De la plus forte à la plus faible</h3>${C([['2', 3], ['2', 2], ['2', 1], ['2', 0], ['A', 3], ['R', 3], ['D', 3], ['3', 0]])}<h3>Cinq cartes, de la plus faible à la plus forte</h3>${[['Suite', [['5', 0], ['6', 3], ['7', 2], ['8', 1], ['9', 3]]], ['Couleur', [['4', 2], ['7', 2], ['9', 2], ['V', 2], ['R', 2]]], ['Full', [['8', 0], ['8', 2], ['8', 3], ['D', 1], ['D', 3]]], ['Carré, avec une carte', [['6', 0], ['6', 1], ['6', 2], ['6', 3], ['3', 1]]], ['Quinte flush', [['7', 3], ['8', 3], ['9', 3], ['10', 3], ['V', 3]]]].map(([a, b]) => `<p><b>${a}</b></p>${C(b)}`).join('')}<h3>Pour mieux jouer</h3><ul class="puces"><li>Garde tes 2 pour reprendre la main, puis sors tes petites cartes.</li><li>Regarde qui passe : passer sur une petite paire veut souvent dire qu'il n'en a pas.</li><li>Quand un adversaire n'a plus que trois cartes, vide ta main sans attendre.</li></ul>${PAQUET.chinois}`;
     if (t === 'treize') x = `<h3>Un rangement correct</h3><p><b>Devant : paire</b></p>${C([['D', 0], ['D', 3], ['9', 1]])}<p><b>Milieu : suite</b></p>${C([['5', 0], ['6', 3], ['7', 2], ['8', 1], ['9', 3]])}<p><b>Fond : full</b></p>${C([['R', 0], ['R', 2], ['R', 3], ['4', 1], ['4', 3]])}<h3>Primes, si elles sont activées</h3><table class="tab">${[['Trois rangées gagnées', 'x2'], ['Brelan devant', '+2'], ['Full au milieu', '+1'], ['Carré au milieu', '+7'], ['Carré au fond', '+3'], ['Quinte flush au milieu', '+9'], ['Quinte flush au fond', '+4'], ['Dragon, treize rangs différents', '13']].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`;
     page('Règles', `<div class="onglets cinq" role="tablist">${O.map(([k, n]) => `<button role="tab" aria-selected="${k === t}" data-o="${k}">${n}</button>`).join('')}</div><div class="feuille" style="border-top-left-radius:0"><h2>${BREF[t][0]}</h2><ul class="puces">${BREF[t][1].map(y => `<li>${y}</li>`).join('')}</ul>${x}<p style="margin-top:16px">Chaque table a ses habitudes : presque tout se règle dans "Partie libre".</p></div>`); document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => VUES.regles(b.dataset.o));
   },
@@ -1908,7 +2121,8 @@ function brancheTable(f) { document.querySelectorAll('[data-t]').forEach(b => b.
 /* ----- Départ ----- */
 addEventListener('pointerdown', () => { SON.demarre(); SON.climat(ecranActuel === 'table' && P ? P.ciel : 'matin'); }, { capture: true });
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (ecranActuel === 'table' && !tiroir) pause(); else if (tiroir && tiroir.querySelector('[data-ferme]')) fermeFeuille(); } });
-addEventListener('error', () => { try { if (!S.partie) return; S.partie = null; garde(); } catch (x) {} });
+let secours = 0; // une erreur : la table se redessine et la partie repart. Si ça recommence aussitôt, on la laisse et on revient à l'accueil
+addEventListener('error', ev => { if (!ev.error || ecranActuel !== 'table' || !P) return; const t = Date.now(), grave2 = t - secours < 6000; secours = t; stoppe(); setTimeout(() => { try { if (grave2) { S.partie = null; garde(); vers('accueil'); toast('Cette partie s\'est emmêlée. Le reste est gardé.'); } else { vue = { gravees: vue.gravees }; ouvreTable(); tour(avance, 300); } } catch (x) {} }, 60); });
 document.addEventListener('contextmenu', e => { if (e.target.closest('.jeu')) e.preventDefault(); });
 try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 { const h = self.claude?.hot; h?.snapshot?.(() => ({ s: JSON.stringify(S) })); const go = d => { const x = d?.s && lit(d.s); if (x) S = x; vers('accueil'); }; h?.ready ? h.ready(go) : go(h?.data); }

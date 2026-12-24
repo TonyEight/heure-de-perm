@@ -24,6 +24,9 @@ La suite complète prend plusieurs minutes. Chaque fichier peut aussi se lancer 
 | Fichier | Contrôle |
 |---|---|
 | `moteurs.js` | des milliers de parties simulées : règles tenues, points justes, parties qui se terminent, durée de réflexion. Le nombre de parties se règle : `node moteurs.js 40` |
+| `hasard.js` | équilibre des donnes entre joueurs, mélanges sans doublon, trace des plis selon le mélange choisi |
+| `robustesse.js` | des centaines d'appuis, glissers coupés, rotations, pauses, retours et rechargements au hasard, sur six formules : aucune erreur, aucune carte perdue, partie terminée. Se règle : `node robustesse.js 260 7` |
+| `gestes.js` | battre, couper, préparer son coup, clavier, donnes enchaînées, reprise après une erreur |
 | `parcours.js` | des parties entières, par appuis et glissers, dans six formules : `domino`, `equipes`, `belote`, `contree`, `course`, `treize` |
 | `modes.js` | tournoi entier, partie du jour, copie et reprise de la progression |
 | `confort.js` | ancienne sauvegarde, quatre vitesses, accélération au toucher, pause, points affichés, reprise d'un coup, choix guidé des combinaisons |

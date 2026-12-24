@@ -4,6 +4,18 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-24
 
+### Le paquet a de la mémoire
+
+- **Mélange** : les cartes sont ramassées, battues, coupées et données comme à une vraie table. Des cartes d'un même pli retombent plus souvent ensemble. Quatre mélanges au choix.
+- **Battre et couper** : à ton tour, tu choisis où couper et combien battre. Le geste se voit sur la table.
+- **Hasard** : tirage fourni par l'appareil, sur 128 bits, renouvelé à chaque donne.
+- **Partie du jour** : mêmes donnes pour tout le monde, quelle que soit la façon de jouer.
+- **Adversaires** : erreurs de vrais débutants, mémoire et audace selon le personnage, appels à la belote, soutien aux annonces, chiffres comptés au domino, passes interprétées au poker chinois. Le temps de réflexion suit la difficulté du coup.
+- **Contrôles** : appuis en double ou en retard sans effet, carte tenue suivie jusqu'au bout, clavier, coup préparé à l'avance.
+- **Fiabilité** : une erreur ou un arrêt imprévu relance la partie. "Rejouer" compte bien les statistiques de la première donne.
+- **Fin de donne** : les cartes et dominos restants sont montrés, et les donnes peuvent s'enchaîner seules.
+- **Créole** : 128 phrases et proverbes, le battage, les chiffres au domino, le surgé, et les boutons avec le réglage "Presque tout".
+
 ### Le créole prend sa place à table
 
 - **Répliques** : 75 phrases de créole guyanais, contre sept, pour tous les moments du jeu. La traduction s'affiche en petit.

@@ -4,7 +4,7 @@ const CHI = (() => {
   const R = ['3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A', '2'];
   const rg = c => c >> 2, cc = c => c & 3, tri = l => l.slice().sort((a, b) => a - b);
   const NOMS = { 1: 'Carte seule', 2: 'Paire', 3: 'Brelan', s: 'Suite', c: 'Couleur', f: 'Full', q: 'Carré', x: 'Quinte flush' };
-  const DEF = { variante: 'course', joueurs: 4, limite: 50, donnes: 0, retour: true, brelan: true, basses: false, couleurHaut: true, derniere: true, double: true, bonus: true };
+  const DEF = { variante: 'course', joueurs: 4, limite: 50, donnes: 0, retour: true, brelan: true, basses: false, couleurHaut: true, derniere: true, double: true, bonus: true, melange: 'table' };
   // Reconnaît une combinaison. Retourne { n: nombre de cartes, k: genre, f: force } ou null.
   function lit(l, o) {
     const n = l.length; l = tri(l); const r = l.map(rg);
@@ -39,13 +39,21 @@ const CHI = (() => {
     return r;
   }
   function nouvelle(o, graine) {
-    const e = { jeu: 'chinois', o: { ...DEF, ...o }, g: graine | 0, donne: 0, histo: [] };
+    const e = { jeu: 'chinois', o: { ...DEF, ...o }, g: semence(graine), donne: 0, histo: [] };
     e.n = e.o.joueurs; e.scores = Array(e.n).fill(0); if (o.avance) e.scores = o.avance.slice(0, e.n); e.prec = -1; distribue(e); return e;
   }
-  function distribue(e) {
-    const p = melange(suite(52), e); e.donne++; e.resu = null;
+  function gestes(e) { // à la course, celui qui a perdu bat et donne. Au treize, chacun son tour. Son voisin coupe
+    const s = e.resu?.s, d = !s ? entier(e, e.n) : e.o.variante === 'course' && e.o.melange !== 'parfait' ? s.indexOf(Math.max(...s)) : ((e.donneur ?? 0) + 1) % e.n; return { donneur: d, coupeur: (d + e.n - 1) % e.n };
+  }
+  function ramasseTout(e) { // le tas du milieu dans l'ordre où il a été joué, les mains restantes posées dessus
+    const l = e.o.variante === 'treize' ? melange(suite(e.n), e).flatMap(j => (e.rangs[j] || [e.mains[j]]).flat()).concat(e.talon || []) : [...melange(suite(e.n), e).flatMap(j => e.mains[j]), ...e.vus.slice().reverse(), ...(e.talon || [])];
+    return new Set(l).size === 52 && l.length === 52 ? l : melange(suite(52), e);
+  }
+  function distribue(e, moi = {}) {
+    const d = gestes(e), neuf = !e.donne, r = neuf ? rebat(suite(52), e, 'parfait') : rebat(e.o.melange === 'parfait' ? suite(52) : ramasseTout(e), e, e.o.melange, moi.bat || e.o.mains?.[d.donneur], moi.coupe), p = r.p;
+    e.geste = { ...d, fois: r.fois, riffle: r.riffle, neuf }; e.donneur = d.donneur; e.brume = tire32(e); e.refus = suite(e.n).map(() => []); e.donne++; e.resu = null;
     const nb = e.o.variante === 'course' && e.n === 3 && e.o.toutes ? 17 : 13;
-    e.mains = suite(e.n).map(i => tri(p.slice(i * nb, i * nb + nb))); e.vus = [];
+    const x = donne(p, e.n, (e.donneur + 1) % e.n, Array(nb).fill(1)); e.mains = x.mains.map(tri); e.talon = x.reste; e.vus = []; // une carte à la fois
     if (e.o.variante === 'treize') { e.phase = 'range'; e.rangs = Array(e.n).fill(null); e.tour = 0; return; }
     e.phase = 'jeu'; e.table = null; e.passe = Array(e.n).fill(0); e.pli = []; e.dernier = -1;
     let b = 99; e.mains.forEach((m, j) => { if (m[0] < b) { b = m[0]; e.tour = j; } }); e.oblige = b;
@@ -72,7 +80,7 @@ const CHI = (() => {
     const j = e.tour, ev = [];
     if (e.phase === 'range') { e.rangs[j] = m.r; ev.push({ t: 'range', j }); e.tour = j + 1; if (e.tour >= e.n) { compteTreize(e); ev.push({ t: 'fin' }); } return ev; }
     if (m.passe) {
-      e.passe[j] = 1; e.pli.push({ j, passe: 1 }); ev.push({ t: 'passe', j }); let q = suivant(e, j);
+      e.passe[j] = 1; (e.refus ||= suite(e.n).map(() => []))[j].push({ n: e.table.q.n, f: e.table.q.f }); e.pli.push({ j, passe: 1 }); ev.push({ t: 'passe', j }); let q = suivant(e, j);
       const muets = suite(e.n).filter(i => i !== e.table.j).every(i => e.passe[i]);
       if (muets) { q = e.table.j; e.table = null; e.passe.fill(0); e.pli = []; ev.push({ t: 'libre', j: q }); }
       e.tour = q; return ev;
@@ -92,7 +100,7 @@ const CHI = (() => {
     const b = basGagne ? Math.min(...e.scores) : Math.max(...e.scores), l = suite(e.n).filter(j => e.scores[j] === b);
     if (e.o.donnes ? e.donne >= e.o.donnes : Math.max(...e.scores.map(Math.abs)) >= e.o.limite) if (l.length === 1) { e.phase = 'fin'; e.gagnant = l[0]; }
   }
-  const continuer = e => { if (e.phase === 'finDonne') distribue(e); };
+  const continuer = (e, moi) => { if (e.phase === 'finDonne') distribue(e, moi); };
 
   /* ----- La course : les adversaires ----- */
   // Découpe une main en paquets à jouer, du plus faible au plus fort
@@ -132,27 +140,39 @@ const CHI = (() => {
     }
     const c = m.map(z => { const q = z.length; return e.o.double && q >= 10 ? q * 2 : q; }); return somme(c) - c[moi] * n + (m[moi].length ? 0 : 6);
   }
-  function imagine(e, j) { const v = new Set([...e.vus, ...e.mains[j]]), l = melange(suite(52).filter(c => !v.has(c)), e); return e.mains.map((m, q) => q === j ? m.slice() : tri(l.splice(0, m.length))); }
-  function evalue(e, m, main) { // note rapide d'un coup : combien de paquets restent, et ce qu'on dépense
+  function doute(e, m) { // à quel point une répartition contredit ce qu'on a vu : passer sur un petit coup laisse penser qu'on n'avait rien au-dessus
+    let x = 0; e.refus?.forEach((l, q) => { for (const r of l) { if (r.n > 2 || !m[q].length) continue; const o = m[q].some((c, i) => rg(c) < 11 && (r.n === 1 ? c > r.f && rg(m[q][i - 1] ?? -9) !== rg(c) && rg(m[q][i + 1] ?? -9) !== rg(c) : c > r.f && i && rg(m[q][i - 1]) === rg(c))); if (o) x++; } }); return x;
+  }
+  function imagine(e, j, fin) { // une répartition possible. Un bon joueur écarte les moins crédibles
+    const v = new Set([...e.vus, ...e.mains[j]]), cach = suite(52).filter(c => !v.has(c)); let best = null, bv = 99;
+    for (let k = 0; k < (fin ? 4 : 1); k++) { const l = melange(cach.slice(), e), m = e.mains.map((z, q) => q === j ? z.slice() : tri(l.splice(0, z.length))), d = fin ? doute(e, m) : 0; if (d < bv) { bv = d; best = m; } if (!d) break; } return best;
+  }
+  function evalue(e, m, main, audace = 0) { // note rapide d'un coup : combien de paquets restent, et ce qu'on dépense
     if (m.passe) return -decoupe(main, e.o).length * 10 - 4;
     const r = main.filter(c => !m.l.includes(c)); if (!r.length) return 1e4;
     const dep = m.l.reduce((a, c) => a + Math.max(0, rg(c) - 9) * 2.2, 0), menace = Math.min(...e.mains.filter((_, i) => i !== e.tour).map(x => x.length));
-    return -decoupe(r, e.o).length * 10 + m.l.length * 1.5 - dep * (menace < 4 ? .2 : 1) - (e.table ? 0 : m.l[0] * .12) - rg(m.l[m.l.length - 1]) * .25;
+    return -decoupe(r, e.o).length * 10 + m.l.length * 1.5 - dep * (menace < 4 ? .2 : 1 - audace * .35) - (e.table ? 0 : m.l[0] * .12) - rg(m.l[m.l.length - 1]) * .25;
   }
-  function ia(e, n) {
+  function naif(e, l) { // un débutant joue sa plus petite carte qui passe, casse ses paires, ou claque un 2 trop tôt
+    const x = hasard(e), s = l.filter(m => m.l); if (!s.length) return l[l.length - 1]; const f = m => lit(m.l, e.o).f, n1 = s.filter(m => m.l.length === s[0].l.length).sort((a, b) => f(a) - f(b));
+    if (!e.table) { const p = s.filter(m => m.l.length < 5).sort((a, b) => a.l[0] - b.l[0] || b.l.length - a.l.length); return x < .7 ? p[0] : p[entier(e, Math.min(p.length, 6))]; }
+    return x < .65 ? n1[0] : x < .8 ? n1[n1.length - 1] : l[l.length - 1];
+  }
+  function ia(e, n, trait) {
     if (e.phase === 'range') return { r: rangeIA(e.mains[e.tour], n, e) };
-    const f = FORCES[n], j = e.tour, main = e.mains[j], l = coups(e); if (l.length === 1) return l[0];
-    if (hasard(e) < f.flou) { const s = l.filter(m => m.l && m.l.length < 5); if (s.length && hasard(e) < .75) return s[Math.floor(hasard(e) * Math.min(s.length, 4))]; return l[l.length - 1]; }
-    const h = l.map(m => ({ m, v: evalue(e, m, main) + (n < 2 ? hasard(e) * 9 : 0) })).sort((a, b) => b.v - a.v);
+    const f = esprit(n, trait), j = e.tour, main = e.mains[j], l = coups(e); if (l.length === 1) return l[0];
+    const fin = l.find(m => m.l?.length === main.length); if (fin) return fin; // finir, personne ne l'oublie
+    if (hasard(e) < f.flou) return naif(e, l);
+    const h = l.map(m => ({ m, v: evalue(e, m, main, f.audace) + (n < 2 ? hasard(e) * 9 : 0) })).sort((a, b) => b.v - a.v);
     if (!f.essais || h[0].v > 9e3) return h[0].m;
     const c = h.slice(0, n > 3 ? 7 : 5); if (e.table && !c.some(x => x.m.passe)) c.push(h.find(x => x.m.passe));
-    const tot = c.map(() => 0), N = Math.round(f.essais * .8);
-    for (let k = 0; k < N; k++) { const w = imagine(e, j); c.forEach((x, i) => tot[i] += deroule(e, w, x.m, j)); }
-    let b = 0; tot.forEach((v, i) => { if (v / N + c[i].v * .08 > tot[b] / N + c[b].v * .08) b = i; }); return c[b].m;
+    const tot = c.map(() => 0), N = Math.round(f.essais * .8), t0 = montre(); let k = 0;
+    for (; k < N && montre() - t0 < BUDGET; k++) { const w = imagine(e, j, n > 2); c.forEach((x, i) => tot[i] += deroule(e, w, x.m, j)); }
+    let b = 0; tot.forEach((v, i) => { if (v / k + c[i].v * .08 > tot[b] / k + c[b].v * .08) b = i; }); return c[b].m;
   }
   function conseil(e) {
-    if (e.phase === 'range') return { m: { r: rangeIA(e.mains[0], 4, { ...copie(e) }) }, x: 'Voilà comment je les rangerais.' };
-    const m = ia({ ...copie(e), g: e.g ^ 77 }, 4), main = e.mains[e.tour];
+    if (e.phase === 'range') return { m: { r: rangeIA(e.mains[0], 4, copie(e)) }, x: 'Voilà comment je les rangerais.' };
+    const m = aPart(ia)({ ...copie(e), g: derive(e.g, 77) }, 4), main = e.mains[e.tour];
     if (m.passe) return { m, x: 'Garde tes grosses cartes, laisse passer.' }; const n = m.l.length;
     return { m, x: n === main.length ? 'Tu peux finir maintenant !' : !e.table && n === 5 ? 'Cinq cartes d\'un coup, ça vide la main.' : !e.table ? 'Sors tes petites cartes pendant que tu as la main.' : rg(m.l[n - 1]) >= 11 ? 'Reprends la main, c\'est le moment.' : 'Ça passe et ça coûte peu.' };
   }
@@ -204,6 +224,6 @@ const CHI = (() => {
     s.forEach((v, i) => e.scores[i] += v); const m = Math.max(...s);
     e.resu = { s, ok, duels, noms: pk.map(x => x.map(y => NP[y.g])), j: s.indexOf(m), dragon: suite(n).filter(j => dragon(e.mains[j])) }; fini(e, false);
   }
-  return { R, NOMS, NP, rg, cc, lit, bat, combis, nouvelle, coups, joue, ia, conseil, continuer, valide, nomC, poker, correct, prime, vp, rangeIA, decoupe, alerte, dragon };
+  return { gestes, R, NOMS, NP, rg, cc, lit, bat, combis, nouvelle, coups, joue, ia: aPart(ia), conseil, continuer, valide, nomC, poker, correct, prime, vp, rangeIA, decoupe, alerte, dragon };
 })();
 const JEUX = { belote: BEL, domino: DOM, chinois: CHI };

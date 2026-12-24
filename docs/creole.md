@@ -26,9 +26,13 @@ Les formules propres à la Guadeloupe ou à la Martinique restent dehors. Les mo
 | Sous chaque phrase | la traduction, en petit |
 | Au moment de jouer | "A to pou jwé !", c'est à toi de jouer |
 | À l'accueil | "Bonjou" le matin, "Bonswè" dès midi, comme en Guyane |
-| Le soir | "Krik !" lance parfois la partie, "Krak !" répond |
+| Le soir | "Krik !" lance parfois la partie, "Krak !" répond. "Mésyékrik !" et "Aboubou !" ont aussi leur réponse |
+| Au battage | "Koupé !", "Séparé !", "Antann roun tibi !" |
+| Au domino | celui qui boude dit ce qui lui manque : "Gnanpwen trwa, gnanpwen sis !" |
+| Quand le surgé arrive | "Panga !", "Véyé !" ou "Arété !" |
+| Sur les boutons | avec le réglage "Presque tout" : "Annou jwé !" pour lancer, "Séparé !" pour la donne suivante, "Koupé !" pour couper, "Antann roun tibi !" en pause |
 | En fin de partie | un dolo, c'est-à-dire un proverbe guyanais, avec sa traduction et son sens |
-| Dans le carnet | l'onglet "Créole" garde les dolos reçus, les phrases entendues et une courte aide de grammaire |
+| Dans le carnet | l'onglet "Créole" garde les dolos reçus, les phrases entendues, les chiffres d'un domino et une courte aide de grammaire |
 | Sur la table | deux gravures : "Dòkò" pour trente phrases entendues, "Potomitan" pour tous les dolos |
 
 Deux réglages existent dans "Ambiance" : "Créole à table" (aucun, un peu, souvent, presque tout) et "Traduire le créole".
@@ -43,7 +47,7 @@ Deux réglages existent dans "Ambiance" : "Créole à table" (aucun, un peu, sou
 | N | [Petit lexique du créole guyanais](https://neferee.wordpress.com/2007/03/04/petit-lexique-du-creole-guyanais/), blog neferee |
 | W | [Créole guyanais](https://fr.wikipedia.org/wiki/Cr%C3%A9ole_guyanais), Wikipédia, liste des dolos |
 | C | "La Guyane des proverbes", Auxence Contout, cité par [Kaseko](https://kaseko.fr/Creole/Dolo/Dolo-kreol_Tanbou.html) |
-| L | [Proverbes et histoires créoles](https://www.ctguyane.fr/www/wp-content/uploads/2020/04/ppite-2-2019-octobre-lidois-dolos-croles.pdf), Jean-Paul Lidois. L'orthographe d'origine, "Dilo tombé pa gain ramassé", a été modernisée |
+| L | [Proverbes et histoires créoles](https://www.ctguyane.fr/www/wp-content/uploads/2020/04/ppite-2-2019-octobre-lidois-dolos-croles.pdf), Jean-Paul Lidois. L'orthographe d'origine, par exemple "Dilo tombé pa gain ramassé", a été modernisée |
 | G | [Dolos ou proverbes créoles](http://laguyane.unblog.fr/2009/02/14/dolos-ou-proverbes-creole/), blog guyancaravel, lu dans un extrait de moteur de recherche seulement |
 | J | phrase composée pour le jeu |
 
@@ -59,6 +63,17 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 | En s'asseyant | Vini ! | Viens ! | P |
 | En s'asseyant | Annou jwé ! | Allons-y, on joue ! | J |
 | En s'asseyant | Mo la pyanm-pyanm ! | Je suis en pleine forme ! | P |
+| Quand un joueur bat les cartes | Koupé ! | Coupe ! (aux cartes) | K |
+| Quand un joueur bat les cartes | Séparé ! | Partage, distribue ! (aux cartes) | K |
+| Quand un joueur bat les cartes | Antann roun tibi ! | Attends un peu ! | P |
+| Quand un joueur bat les cartes | Véyé ! | Surveille ! | P |
+| Quand un joueur bat les cartes | Pa kouri ! Rété trankil ! | Ne cours pas ! Reste tranquille ! | B |
+| Quand un joueur bat les cartes | Mo ka fè vit ! | Je fais vite ! | B |
+| Beau coup | A tchika ! | C'est facile ! | N |
+| Beau coup | A poko dilo pou mouyé mo ! | Ce n'est rien du tout ! | N |
+| Beau coup | I ka fè cho ! | Il fait chaud ! | N |
+| Beau coup | Bidjoul ! | Joli ! | K |
+| Beau coup | Mo ké renté to ! | Je vais te battre à plate couture ! (chacun pour soi) | J |
 | Beau coup | Tandé ! | Tu vois ! | K |
 | Beau coup | Gadé sa ! | Regarde ça ! | J |
 | Beau coup | Chwit ! | Délicieux ! | K |
@@ -78,30 +93,39 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 | Quand un joueur boude | Dévenn ! | La malchance ! | K |
 | Quand un joueur boude | Mo pa gen ! | Je n'ai pas ! | J |
 | Quand un joueur boude | Zen ké kròk... | C'est difficile... | K |
+| Quand un joueur boude | Awa, sa pa posib ! | Non, ce n'est pas possible ! | P |
 | Quand tu boudes | Zafè kò ! | Tant pis ! | K |
 | Quand tu boudes | Ki nòv ? | Quoi de neuf ? | K |
 | Quand tu boudes | To pa gen ? | Tu n'as pas ? | J |
 | Quand tu boudes | Sa pa ka fè anyen. | Tant pis, ce n'est rien. | K |
 | Quand tu boudes | Kouraj ! | Courage ! | B |
+| Quand tu boudes | Pa kòlè ! | Ne te fâche pas ! | P |
 | Quand un joueur passe | Awa ! | Non ! | P |
 | Quand un joueur passe | Pa mo ! | Pas moi ! | P |
 | Quand un joueur passe | Mo pa pouvé ! | Je ne peux pas ! | P |
 | Quand un joueur passe | Défann ! | Pas question ! | K |
 | Quand un joueur passe | Pòkò... | Pas encore... | K |
 | Quand un joueur passe | N'a wè ! | On verra bien ! | K |
+| Quand un joueur passe | Janmen ! | Jamais ! | B |
+| Quand un joueur passe | Mo non pli ! | Moi non plus ! | P |
 | Il ne reste qu'une carte ou un domino | Panga ! | Attention ! | P |
 | Il ne reste qu'une carte ou un domino | Talò ! | Bientôt ! | K |
 | Il ne reste qu'une carte ou un domino | Nou ké wè ! | On verra bien ! | K |
+| Il ne reste qu'une carte ou un domino | Antann mo ! | Attends-moi ! | B |
+| Il ne reste qu'une carte ou un domino | Pi ta ! | À bientôt ! | N |
 | Il gagne | Mo gannyen ! | J'ai gagné ! (chacun pour soi) | J |
 | Il gagne | Nou gannyen ! | On a gagné ! (en équipe) | B |
 | Il gagne | Nou bay yé oun plich ! | On leur a mis une raclée ! (en équipe) | B |
 | Il gagne | Kawka ! | Terminé, plus de discussion ! | K |
+| Il gagne | Mo renté zòt ! | Je vous ai battus à plate couture ! (chacun pour soi) | J |
 | Il gagne | Mo tchò kontan ! | J'ai le cœur content ! | P |
 | Il gagne | Grémési ! | Grand merci ! | P |
 | Il perd | A pa vrè ! | C'est pas vrai ! | P |
 | Il perd | Mo pa dakò ! | Je ne suis pas d'accord ! | P |
 | Il perd | Koté sa ! | Tu parles ! | K |
 | Il perd | A ten ! | Bien sûr, c'est ça ! | K |
+| Il perd | Atchen ! | Bien sûr, c'est ça ! | K |
+| Il perd | Sa pa bon ! | Ce n'est pas bien ! | B |
 | Il perd | Mo las ! | Je n'en peux plus ! | P |
 | Il perd | Kò-a krazé ! | Je suis à plat ! | P |
 | Il perd | A lavi-a ki konsa ! | C'est la vie ! | B |
@@ -114,6 +138,9 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 | Ton partenaire est content | To byen travay ! | Tu as bien travaillé ! | B |
 | Ton partenaire est content | Nou divan ! | On est devant ! (en équipe) | B |
 | Ton partenaire est content | To gen rézon ! | Tu as raison ! | J |
+| Ton partenaire est content | Enren ! | Oui ! | P |
+| Ton partenaire est content | Mo osi ! | Moi aussi ! | P |
+| Ton partenaire est content | Pa gen problenm ! | Pas de problème ! | P |
 | Ton équipe gagne | Nou gannyen ! | On a gagné ! | B |
 | Ton équipe gagne | Yé pédi ! | Ils ont perdu ! | B |
 | Ton équipe gagne | Félisitasyon ! | Félicitations ! | B |
@@ -121,6 +148,11 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 | Ton équipe perd | A to ki fè nou pédi ! | C'est toi qui nous as fait perdre ! | B |
 | Ton équipe perd | Kouraj ! | Courage ! | B |
 | Ton équipe perd | A pa anyen ! | Ce n'est rien ! | B |
+| Le surgé arrive | Panga ! | Attention ! | P |
+| Le surgé arrive | Véyé ! | Surveille ! | P |
+| Le surgé arrive | Arété ! | Arrêtez ! | P |
+| Tu prends ton temps | Atchwèlman ! | Maintenant ! | K |
+| Tu prends ton temps | Pitché ! | Accélère ! | K |
 | Tu prends ton temps | A to pou jwé ! | C'est à toi de jouer ! | P |
 | Tu prends ton temps | Pézé ! | Accélère ! | K |
 | Tu prends ton temps | Koumansé ! | Commence ! | P |
@@ -132,8 +164,13 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 | En fin de partie | Maché byen ! | Porte-toi bien ! | N |
 | En fin de partie | Nou wa wè ! | On se reverra ! | P |
 | En fin de partie | A tanto ! | À tout à l'heure ! | P |
+| En fin de partie | Nou ké wè dimen bonmanten ! | On se voit demain matin ! | P |
 | Le soir, l'appel du conteur | Krik ! | Le conteur appelle. | P |
 | Le soir, l'appel du conteur | Krak ! | Le public répond. | P |
+| Le soir, l'appel du conteur | Mésyékrik ! | Le conteur appelle plus fort. | P |
+| Le soir, l'appel du conteur | Mésyékrak ! | Le public répond plus fort. | P |
+| Le soir, l'appel du conteur | Aboubou ! | Le conteur relance. | P |
+| Le soir, l'appel du conteur | Bya ! | Le public est toujours là. | P |
 
 ## Les dolos
 
@@ -156,6 +193,10 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 | Ti poul swiv ti kanna épi i néyé. | Le poussin a suivi le caneton et il s'est noyé. | Suivre les autres peut coûter cher. | P |
 | Béf douvan bwè bon dilo. | Le bœuf de devant boit la bonne eau. | Les premiers arrivés sont les mieux servis. | G |
 | Tro présé pa fè jou louvri. | Être trop pressé ne fait pas lever le jour. | Rien ne sert de se précipiter. | G |
+| Gro gogo, a pa tanbou. | Un gros derrière n'est pas un tambour. | Il ne faut pas se fier aux apparences. | C |
+| Ou pa ka lésé djòl tanbou pou bat la so gogo. | On ne laisse pas la peau du tambour pour frapper sur son derrière. | Il faut s'adresser à la bonne personne. | C |
+| Sa ki andan tchò gnanm, a kouto oun so ki savé. | Ce qu'il y a dans le cœur de l'igname, seul le couteau le sait. | On ne connaît vraiment que ce qu'on ouvre. | L |
+| Mo sa féy tayòv, larozé pa ka touché mo. | Je suis une feuille de taro, la rosée ne me mouille pas. | Les moqueries glissent sur moi. | L |
 | Dilo tombé pa gen ranmasé. | L'eau renversée ne se ramasse pas. | Ce qui est fait est fait. | L |
 
 ## Dans les niveaux
@@ -185,5 +226,7 @@ Ces phrases figurent dans le texte des niveaux et des dédicaces, avec leur sens
 ## À relire
 
 - **Les phrases notées J** : la grammaire est juste d'après les sources, l'usage à table reste à confirmer par quelqu'un qui le parle.
-- **Les deux dolos notés G et celui noté L** : leur orthographe mérite un contrôle.
+- **Les deux dolos notés G et les trois notés L** : leur orthographe mérite un contrôle, comme le sens donné à celui de la feuille de taro.
+- **"Séparé !" pour distribuer** : le lexique donne "couper en plusieurs parties égales". L'emploi aux cartes est supposé.
+- **"Gnanpwen" suivi d'un chiffre** : les deux mots sont attestés, la formule est composée.
 - **Les expressions de ta table** : aucune source écrite ne rapporte ce qui se criait vraiment dans les cours de lycée. C'est la meilleure contribution possible.

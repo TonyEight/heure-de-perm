@@ -36,9 +36,10 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 | Poker chinois | la course, de deux à quatre joueurs. Le treize, l'autre jeu du même nom, se joue en partie libre |
 | Niveaux | 60, sur trois années, avec coefficients et petit plus à tenter |
 | Autres modes | partie libre réglable, tournoi du foyer, partie du jour |
-| Adversaires | 14 personnages, 5 forces. Ils ne voient jamais les cartes cachées |
-| Créole guyanais | 93 phrases et proverbes, avec leurs sources |
-| À collectionner | 30 gravures sur la table, 14 dédicaces, 18 dolos |
+| Adversaires | 14 personnages avec leur caractère, 5 forces. Ils ne voient jamais les cartes cachées |
+| Mélange | cartes ramassées, battues et coupées comme à une vraie table, ou hasard pur |
+| Créole guyanais | 128 phrases et proverbes, avec leurs sources |
+| À collectionner | 30 gravures sur la table, 14 dédicaces, 22 dolos |
 | À personnaliser | visage, dos des cartes, bois des dominos, nappe, décor, sons, quatre vitesses, taille du texte |
 
 ## Jouer

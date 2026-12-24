@@ -16,6 +16,12 @@ const GENS = {
   blaise: { nom: 'M. Blaise', av: { g: 'm', v: 1, p: '#8a5838', c: 'chauve', k: '#241612', t: 'chemise', h: '#dfe5ea', a: ['lunettes', 'cravate', 'bouc'] }, bio: 'Le surgé. Confisque les jeux depuis vingt ans. Range tout dans une armoire, sauf un.', mot: 'Je te rends tes trois jeux confisqués. Je garde le quatrième, il porte chance.' },
   touloulou: { nom: 'Le touloulou', av: { g: 'f', p: '#e8372c', c: 'masque', k: '#e8372c', t: 'tee', h: '#e0302a', a: [] }, bio: 'Robe, gants, masque, voix changée. Personne ne sait qui c\'est. Tout le monde a une théorie.', mot: 'Tu ne sauras jamais. Mais j\'étais dans ta classe.' }
 };
+// Le caractère à table : mémoire et audace de -1 à 1, allure (1 : normale), façon de battre les cartes
+const TEMPER = {
+  naomie: { memoire: 1, audace: -.3, pose: 1.15, bat: 'soigneux' }, wesley: { memoire: -.4, audace: 1, pose: .65, bat: 'frime' }, meilin: { memoire: .7, audace: .2, pose: .85, bat: 'bien' }, jordan: { memoire: -.8, audace: .6, pose: .85, bat: 'brouillon' }, fabrice: { memoire: -.4, audace: -.4, pose: 1.25, bat: 'normal' },
+  rosangela: { memoire: .1, audace: .7, pose: .85, bat: 'bien' }, tou: { memoire: .6, audace: -.1, pose: 1.1, bat: 'normal' }, sergino: { memoire: .3, audace: -.5, pose: 1.45, bat: 'lent' }, kadi: { memoire: .8, audace: 0, pose: 1.05, bat: 'normal' }, stacy: { memoire: .4, audace: -.6, pose: 1, bat: 'soigneux' },
+  edmond: { memoire: .9, audace: .1, pose: 1.5, bat: 'lent' }, georgette: { memoire: .5, audace: .3, pose: .7, bat: 'presse' }, blaise: { memoire: .5, audace: -.2, pose: .9, bat: 'soigneux' }, touloulou: { memoire: 0, audace: .8, pose: 1, bat: 'brouillon' }
+};
 const ELEVES = ['naomie', 'wesley', 'meilin', 'jordan', 'fabrice', 'rosangela', 'tou', 'sergino', 'kadi', 'stacy'];
 
 // Un niveau : titre, lieu, moment, jeu, force des adversaires (0 à 4), gens (le deuxième est le partenaire en équipe), règles, contexte, texte
@@ -134,6 +140,7 @@ const GRAVURES = [ // id, nom, condition écrite
 
 // Répliques. Une phrase ne revient qu'une fois les autres passées.
 const DIT = {
+  bat: ['Coupe bien, hein.', 'Je bats, tu surveilles.', 'Qui a rangé ce paquet ?', 'Regarde mes mains, rien dans les manches.', 'Encore un tour et je donne.'],
   bon: ['Et voilà.', 'Prends ça.', 'Range ça dans ton sac.', 'Tu l\'avais pas vue venir.', 'Note-le dans ton agenda.', 'Ça, c\'est du travail.', 'Doucement, mais sûrement.', 'Il faut réviser, hein.', 'C\'est cadeau.'],
   claque: ['La table a tremblé !', 'Paf !', 'Écoute le bruit que ça fait.', 'Celui-là, on l\'a entendu au CDI.', 'Même le surgé a sursauté.'],
   boude: ['Boudé...', 'Rien. Le désert.', 'Je passe, regarde ailleurs.', 'J\'ai que des regrets.', 'Boudé, et fier.'],

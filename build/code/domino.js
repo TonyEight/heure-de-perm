@@ -3,18 +3,32 @@
 const DOM = (() => {
   const TUILES = []; for (let a = 0; a <= 6; a++) for (let b = a; b <= 6; b++) TUILES.push([a, b]);
   const poids = t => TUILES[t][0] + TUILES[t][1], dbl = t => TUILES[t][0] === TUILES[t][1];
-  const DEF = { joueurs: 3, equipes: false, manches: 3, chire: true, points: 0, pioche: false, depart: 'gagnant', egalite: 'nulle' };
+  const DEF = { joueurs: 3, equipes: false, manches: 3, chire: true, points: 0, pioche: false, depart: 'gagnant', egalite: 'nulle', melange: 'table' };
   const NUL = 0b1111111;
   function nouvelle(o, graine) {
-    const e = { jeu: 'domino', o: { ...DEF, ...o }, g: graine | 0, donne: 0, histo: [], chires: 0 };
+    const e = { jeu: 'domino', o: { ...DEF, ...o }, g: semence(graine), donne: 0, histo: [], chires: 0 };
     e.n = e.o.joueurs; if (e.n !== 4) e.o.equipes = false;
     e.victoires = Array(e.n).fill(0); e.totaux = Array(e.n).fill(0); if (o.avance) e.victoires = o.avance.slice(0, e.n);
     e.main = -1; distribue(e); return e;
   }
   const camp = (e, j) => e.o.equipes ? j % 2 : j;
-  function distribue(e) {
-    const p = melange(suite(28), e); e.donne++;
-    e.mains = suite(e.n).map(i => p.slice(i * 7, i * 7 + 7)); e.talon = p.slice(e.n * 7);
+  const gestes = e => { const s = e.resu?.s; return { donneur: s ? s.indexOf(Math.max(...s)) : entier(e, e.n), coupeur: -1 }; }; // le plus gros reste brasse
+  function brassage(e, bat) { // les dominos retournés tournent sous les mains, puis chacun prend les sept plus proches
+    const S = Array(28).fill(null), met = (t, x, y) => S[t] = { t, x, y }, ch = [...e.gauche].reverse().concat(e.pose ? [e.pose] : [], e.droite);
+    ch.forEach((q, i) => { const r = Math.floor(i / 7), k = i % 7; met(q.t, (r % 2 ? 6 - k : k) / 3.5 - .86, r * .36 - .54); }); // la chaîne, encore en place
+    e.mains.forEach((m, j) => m.forEach((t, i) => met(t, Math.cos(j / e.n * 6.283) * .8 + i * .06, Math.sin(j / e.n * 6.283) * .8))); e.talon.forEach((t, i) => met(t, .75 + i * .04, .75));
+    if (S.includes(null)) return null; const nb = { peu: 4, longtemps: 16 }[bat] || 6 + entier(e, 4);
+    for (let k = 0; k < nb; k++) { // un tour de mains : tout tourne autour d'un point, plus fort au centre
+      const cx = cloche(e) * .5, cy = cloche(e) * .5, a = (hasard(e) < .5 ? -1 : 1) * (.8 + hasard(e) * 2.2), R = .7 + hasard(e) * .7;
+      for (const q of S) { const x = q.x - cx, y = q.y - cy, d = Math.hypot(x, y), w = d < R ? a * (1 - d / R) : 0, c = Math.cos(w), s = Math.sin(w); q.x = cx + x * c - y * s + cloche(e) * .22; q.y = cy + x * s + y * c + cloche(e) * .22; }
+    }
+    const m = suite(e.n).map(() => []), ordre = melange(suite(e.n), e), tourne = hasard(e) * 6.283, reste = S.slice(); // personne ne prend toujours au même endroit
+    for (let i = 0; i < 7; i++) for (const j of ordre) { const px = Math.cos(j / e.n * 6.283 + tourne), py = Math.sin(j / e.n * 6.283 + tourne); let b = 0, bd = 9; reste.forEach((q, z) => { const d = Math.hypot(q.x - px, q.y - py); if (d < bd) { bd = d; b = z; } }); m[j].push(reste.splice(b, 1)[0].t); }
+    return { mains: m, talon: reste.map(q => q.t), nb };
+  }
+  function distribue(e, moi = {}) {
+    const d = gestes(e), neuf = !e.donne, b = !neuf && e.o.melange !== 'parfait' ? brassage(e, e.o.melange === 'battu' ? 'longtemps' : moi.bat || e.o.mains?.[d.donneur]) : null; e.donne++; e.brume = tire32(e); e.geste = { ...d, fois: b?.nb || 0, riffle: 0, neuf };
+    if (b) { e.mains = b.mains; e.talon = b.talon; } else { const p = melange(suite(28), e); e.mains = suite(e.n).map(i => p.slice(i * 7, i * 7 + 7)); e.talon = p.slice(e.n * 7); }
     e.gauche = []; e.droite = []; e.pose = null; e.bouts = [-1, -1]; e.boude = Array(e.n).fill(0); e.suitePasse = 0; e.vus = []; e.resu = null; e.pioches = Array(e.n).fill(0);
     e.phase = 'jeu'; e.force = -1;
     if (e.main < 0 || e.o.depart === 'double') {
@@ -64,15 +78,18 @@ const DOM = (() => {
     if (fini) { e.phase = 'fin'; e.gagnant = j; e.cochons = suite(e.n).filter(i => !e.victoires[i]); e.resu.cochons = e.cochons; return; }
     if (e.o.chire && !e.o.points && !e.o.equipes && e.n > 2 && e.victoires.every(v => v > 0)) { e.resu.chire = true; e.chires++; e.resu.avant = e.victoires.slice(); e.victoires = e.victoires.map(() => 0); }
   }
-  const continuer = e => { if (e.phase === 'finDonne') distribue(e); };
+  const continuer = (e, moi) => { if (e.phase === 'finDonne') distribue(e, moi); };
 
   /* ----- Les adversaires ----- */
-  function note(main, m, bouts, vus, boude, moi, n, eq) { // intérêt d'un coup, sans imaginer les mains
+  function note(main, m, bouts, vus, boude, moi, n, eq, chez) { // intérêt d'un coup, sans imaginer les mains
     const [a, b] = TUILES[m.t]; let v = poids(m.t) * .9 + (a === b ? 9 + a * .6 : 0);
     const r = main.filter(t => t !== m.t); let nb = bouts.slice();
-    if (bouts[0] < 0) nb = [a, b]; else { const k = m.c === 'g' ? 0 : 1; nb[k] = a === bouts[k] ? b : a; }
+    const k = m.c === 'g' ? 0 : 1; if (bouts[0] < 0) nb = [a, b]; else nb[k] = a === bouts[k] ? b : a;
     const a2 = x => r.filter(t => TUILES[t].includes(x)).length; v += a2(nb[0]) * 2.6 + a2(nb[1]) * 2.6;
     for (let i = 1; i < n; i++) { const q = (moi + i) % n, ami = eq && q % 2 === moi % 2, bl = (boude[q] >> nb[0] & 1) + (boude[q] >> nb[1] & 1); v += (ami ? -1 : 1) * bl * (i === 1 ? 5 : 3); }
+    const dehors = x => { let t = 0; for (let i = 0; i <= 6; i++) { const d = TUILES.findIndex(z => z[0] === Math.min(x, i) && z[1] === Math.max(x, i)); if (!vus.includes(d) && !main.includes(d)) t++; } return t; }, u = dehors(nb[0]), w = dehors(nb[1]), sR = somme(r.map(poids)); // compter ce qui reste dehors sur chaque chiffre
+    if (!u && !w) v += a2(nb[0]) + a2(nb[1]) ? 9 : sR < 5 * r.length ? 6 : -9; else v += (3 - Math.min(3, u)) * (a2(nb[0]) ? 1.4 : -1) + (3 - Math.min(3, w)) * (a2(nb[1]) ? 1.4 : -1); // tenir un bout, ou se faire bloquer
+    if (chez && bouts[0] >= 0) { const q = chez[k]; if (eq && q === (moi + 2) % n) v -= 3; else if (q === (moi + 1) % n) v += 1.5; } // ne pas couvrir son partenaire, gêner le suivant
     return v;
   }
   function imagine(e, j) {
@@ -91,7 +108,7 @@ const DOM = (() => {
     const m = w.m.map(x => x.slice()), tal = w.talon.slice(), b = e.bouts.slice(), n = e.n; let t = e.tour, p = 0, x = premier, k = 0;
     while (k++ < 200) {
       if (!x) {
-        let bv = -1; for (const d of m[t]) { const [u, v] = TUILES[d]; for (let c = 0; c < 2; c++) if (u === b[c] || v === b[c]) { const z = poids(d) + (u === v ? 7 : 0) + hasard(e) * 5; if (z > bv) { bv = z; x = { t: d, c: c ? 'd' : 'g' }; } } }
+        let bv = -1; for (const d of m[t]) { const [u, v] = TUILES[d]; for (let c = 0; c < 2; c++) if (u === b[c] || v === b[c]) { const z = poids(d) + (u === v ? 7 : 0) + hasard(e) * 7; if (z > bv) { bv = z; x = { t: d, c: c ? 'd' : 'g' }; } } }
         if (!x) { if (e.o.pioche && tal.length) { m[t].push(tal.pop()); continue; } if (++p >= n) break; t = (t + 1) % n; continue; }
       }
       p = 0; const [u, v] = TUILES[x.t]; if (b[0] < 0) { b[0] = u; b[1] = v; } else { const c = x.c === 'g' ? 0 : 1; b[c] = u === b[c] ? v : u; }
@@ -99,23 +116,34 @@ const DOM = (() => {
     }
     const s = m.map(z => somme(z.map(poids))), min = Math.min(...s); return { j: s.filter(v => v === min).length > 1 ? -1 : s.indexOf(min), s: m };
   }
-  function ia(e, n) {
-    const f = FORCES[n], j = e.tour, l = coups(e); if (l.length === 1) return l[0];
-    if (hasard(e) < f.flou) return l[Math.floor(hasard(e) * l.length)];
-    const h = l.map(m => note(e.mains[j], m, e.bouts, e.vus, n > 1 ? e.boude : Array(e.n).fill(0), j, e.n, e.o.equipes));
+  const chez = e => [e.gauche.length ? e.gauche[e.gauche.length - 1].j : e.pose?.j ?? -1, e.droite.length ? e.droite[e.droite.length - 1].j : e.pose?.j ?? -1]; // qui a posé chaque bout
+  function valeur(e, j, r) { // ce que vaut cette fin de manche pour le joueur, partie en cours comprise
+    if (r.j < 0) return 0; const q = camp(e, r.j), moi = camp(e, j), V = e.victoires, M = e.o.manches, pts = e.o.points;
+    if (q === moi) return 1 + (!pts && V[j] === M - 1 ? .4 + (e.o.equipes ? 0 : .2 * V.filter((v, i) => i !== j && !v).length) : 0); // la gagne, et les cochons avec
+    let v = -1 / (e.n - 1) - somme(r.s[j].map(poids)) / (pts ? 120 : 400); if (!pts && V[r.j] === M - 1) v -= .8 + (V[j] ? 0 : .4); // tout le monde se ligue contre celui qui va finir
+    if (e.o.chire && !pts && !V[r.j] && V.every((x, i) => i === r.j || x > 0)) v += V[j] === Math.max(...V) ? -.15 : .2; return v; // être chiré arrange celui qui est derrière
+  }
+  function naif(e, l) { // un débutant pose le plus gros, le premier qui va, ou garde ses doubles trop longtemps
+    const x = hasard(e), t = l.slice().sort((a, b) => poids(b.t) - poids(a.t)); if (x < .45) return t[0]; if (x < .75) return l[0]; const s = l.filter(m => !dbl(m.t)); return s.length ? s[entier(e, s.length)] : l[entier(e, l.length)];
+  }
+  function ia(e, n, trait) {
+    const f = esprit(n, trait), j = e.tour, l = coups(e); if (l.length === 1) return l[0];
+    if (hasard(e) < f.flou) return naif(e, l);
+    const B = e.boude.map((b, q) => { let x = 0; for (let k = 0; k < 7; k++) if (b >> k & 1 && retient(e, j, q * 7 + k, f.oubli)) x |= 1 << k; return x; }), vus = f.oubli ? e.vus.filter((t, i) => i > e.vus.length - 6 || retient(e, j, 60 + t, f.oubli * .7)) : e.vus; // les dominos restent visibles, mais on ne recompte pas toujours
+    const h = l.map(m => note(e.mains[j], m, e.bouts, vus, B, j, e.n, e.o.equipes, chez(e)) + (dbl(m.t) || poids(m.t) > 8 ? f.audace * 2 : 0));
     if (!f.essais) return l[h.indexOf(Math.max(...h))];
-    const tot = l.map(() => 0), N = f.essais * 3; let k = 0;
-    for (; k < N; k++) { const w = imagine(e, j); if (!w) break; l.forEach((m, i) => { const r = deroule(e, w, m); tot[i] += r.j < 0 ? 0 : camp(e, r.j) === camp(e, j) ? 1 : -(1 / (e.n - 1)) - somme(r.s[j].map(poids)) / 400; }); }
+    const tot = l.map(() => 0), N = f.essais * 3, t0 = montre(); let k = 0;
+    for (; k < N && montre() - t0 < BUDGET; k++) { const w = imagine(e, j); if (!w) break; l.forEach((m, i) => { tot[i] += valeur(e, j, deroule(e, w, m)); }); }
     if (!k) return l[h.indexOf(Math.max(...h))];
     const s = l.map((_, i) => tot[i] / k + h[i] * .006); return l[s.indexOf(Math.max(...s))];
   }
   function conseil(e) {
-    const m = ia({ ...copie(e), g: e.g ^ 77 }, 4), j = e.tour;
+    const m = aPart(ia)({ ...copie(e), g: derive(e.g, 77) }, 4), j = e.tour;
     if (m.passe) return { m, x: 'Rien ne passe : tu es boudé.' }; if (m.pioche) return { m, x: 'Rien ne passe, pioche.' };
     const [a, b] = TUILES[m.t], k = m.c === 'g' ? 0 : 1, s = e.pose ? (a === e.bouts[k] ? b : a) : b, q = (j + 1) % e.n;
     let x = 'Tu gardes de quoi répondre au tour suivant.';
     if (a === b) x = 'Un double se pose tôt, après il reste coincé.'; else if (e.pose && e.boude[q] >> s & 1) x = 'Le joueur suivant a déjà boudé sur ce chiffre.'; else if (poids(m.t) >= 9) x = 'Débarrasse-toi des gros points.'; else if (e.mains[j].filter(t => t !== m.t && TUILES[t].includes(s)).length > 1) x = 'Tu as d\'autres dominos avec ce chiffre, tu tiens ce bout.';
     return { m, x };
   }
-  return { TUILES, poids, dbl, camp, nouvelle, coups, joue, ia, conseil, continuer, restes };
+  return { gestes, TUILES, poids, dbl, camp, nouvelle, coups, joue, ia: aPart(ia), conseil, continuer, restes };
 })();

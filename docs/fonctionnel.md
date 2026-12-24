@@ -8,6 +8,7 @@
 - [La belote](#la-belote)
 - [Le poker chinois](#le-poker-chinois)
 - [Le treize](#le-treize)
+- [Battre, couper, donner](#battre-couper-donner)
 - [Pendant une partie](#pendant-une-partie)
 - [Le surgé](#le-surgé)
 - [Les adversaires](#les-adversaires)
@@ -110,6 +111,31 @@ Réglables en partie libre : de deux à quatre joueurs, longueur, retour après 
 
 L'autre jeu appelé poker chinois se trouve en partie libre. On range treize cartes en trois rangées de force croissante, trois devant, cinq au milieu et cinq au fond, puis on compare avec chaque adversaire.
 
+## Battre, couper, donner
+
+Entre deux donnes, le paquet garde la trace de ce qui vient d'être joué. C'est ce qui se passe à une vraie table : après plusieurs tours de carreau, les carreaux se suivent dans le tas. Battre et couper les sépare en partie, et certains retombent ensemble.
+
+| Étape | Belote | Poker chinois | Domino |
+|---|---|---|---|
+| Ramasser | chaque équipe empile ses plis, puis les deux tas sont réunis | le tas du milieu dans l'ordre joué, les mains restantes dessus | la chaîne et les mains, retournées sur place |
+| Mélanger | le donneur bat à sa façon | celui qui a le plus perdu bat | celui qui a le plus gros reste brasse |
+| Couper | le voisin, trois cartes au moins de chaque côté | le voisin | sans objet |
+| Donner | par 3 puis 2 à la belote classique, par 3, 2 et 3 à la contrée | une par une | chacun prend sept dominos près de lui |
+
+- La première donne d'une partie est toujours un tirage parfait.
+- Chacun a sa façon de battre : Wesley fait le spectacle en deux passages, Naomie et Stacy s'appliquent, M. Edmond et Sergino prennent leur temps, Jordan mélange mal.
+- Quand c'est le tour du joueur, il coupe où il veut dans le paquet, ou choisit de battre un peu, normalement ou longtemps. Ce geste lance la donne suivante.
+- Au poker chinois, donner une par une disperse les cartes voisines : les paires mal battues se partagent entre deux joueurs.
+
+| Mélange | Deux cartes d'un même pli retombent dans la même main, à la belote |
+|---|---|
+| Juste coupé | 40 fois sur 100 |
+| Comme à table | 28 fois sur 100 |
+| Bien battu | 23 fois sur 100 |
+| Hasard pur | 23 fois sur 100 |
+
+La partie du jour utilise le hasard pur : les donnes sont les mêmes pour tout le monde, quelle que soit la façon de jouer.
+
 ## Pendant une partie
 
 | Zone | Ce qu'elle montre |
@@ -123,6 +149,11 @@ L'autre jeu appelé poker chinois se trouve en partie libre. On range treize car
 
 Un premier toucher choisit, un second joue. Un domino ou une carte peut aussi se lancer vers la table. Une partie quittée reprend où elle en était.
 
+- **Préparer son coup** : toucher une carte ou un domino pendant que les autres jouent le garde prêt.
+- **Au clavier** : flèches pour parcourir la main, Entrée pour choisir puis jouer, C pour un conseil, Espace pour accélérer, Échap pour la pause.
+- **En fin de donne** : les cartes et dominos restés en main sont montrés.
+- **En pause** : le temps par coup s'arrête, et reprend là où il en était.
+
 ## Le surgé
 
 Dans certains niveaux, M. Blaise fait sa ronde. Ses clés tintent, puis il reste trois à quatre secondes pour toucher "Planque le jeu", ou sept avec le réglage "Long". Se faire prendre coûte deux points sur la note. "En réunion" le retire du jeu.
@@ -131,7 +162,7 @@ Dans certains niveaux, M. Blaise fait sa ronde. Ses clés tintent, puis il reste
 
 | Force | Comportement |
 |---|---|
-| Débutant | joue souvent au feeling |
+| Débutant | joue près d'un coup sur deux comme quelqu'un qui découvre : il encaisse ses as trop vite, coupe son partenaire, oublie les cartes tombées |
 | Tranquille | suit les principes de base, avec des oublis |
 | Sérieux | compte les cartes et imagine quelques distributions possibles |
 | Redoutable | en imagine davantage |
@@ -139,11 +170,19 @@ Dans certains niveaux, M. Blaise fait sa ronde. Ses clés tintent, puis il reste
 
 Aucun ne voit les cartes cachées. Les plus forts tirent au sort des distributions compatibles avec ce qui a été joué, puis gardent le coup qui réussit le mieux en moyenne.
 
+Ils jouent avec les habitudes d'une vraie table :
+
+- **Belote** : l'équipe qui prend fait tomber les atouts. Le partenaire charge le pli, soutient l'annonce, et comprend les appels : une petite carte défaussée signale un as dans la couleur. Une équipe au bord de la défaite prend plus de risques.
+- **Domino** : ils retiennent qui a boudé sur quoi, comptent les chiffres, évitent de couvrir le domino de leur partenaire et se liguent contre celui qui va gagner.
+- **Poker chinois** : ils gardent leurs 2 et déduisent d'une passe ce que l'autre n'a pas.
+
+Chaque personnage ajoute son caractère. Naomie a la meilleure mémoire, Jordan oublie, Wesley ose tout, Stacy reste prudente. Fabrice retient de mieux en mieux au fil des parties. L'allure change aussi : Sergino et M. Edmond prennent leur temps, Wesley répond aussitôt. Un coup évident se joue plus vite qu'un vrai choix.
+
 ## Les autres modes
 
 - **Partie libre** : choix du jeu, des règles, de la force, des joueurs assis, du temps par coup, des rondes du surgé et du décor.
 - **Tournoi du foyer** : huit équipes, trois tours, dans le jeu de ton choix. Une défaite élimine, sauf au poker chinois, où 10 sur 20 suffit avant la finale.
-- **Partie du jour** : la même pour tout le monde à une date donnée. La première note compte, et peut se copier.
+- **Partie du jour** : mêmes joueurs et mêmes donnes pour tout le monde à une date donnée. La première note compte, et peut se copier.
 
 ## Les gravures
 
@@ -193,7 +232,8 @@ Trente récompenses se gravent sur la table du fond.
 | Pli laissé sur la table | sa durée, ou attendre un appui |
 | Griser ce qui ne se joue pas | oui ou non |
 | Jouer en un seul toucher | oui ou non |
-| Passer tout seul quand rien ne va | oui ou non |
+| Jouer seul quand il n'y a pas le choix | oui ou non : passer quand rien ne va, poser la dernière carte |
+| Enchaîner les donnes | oui ou non : la suivante part après cinq secondes |
 | Compter pour moi | atouts encore dehors, chiffres déjà posés, 2 qui restent |
 | Texte | normal ou grand |
 | Animations | comme l'appareil, toujours, aucune |
@@ -201,6 +241,8 @@ Trente récompenses se gravent sur la table du fond.
 | Grande main sur téléphone | selon l'écran, une rangée, deux rangées |
 | Sens du jeu | vers la droite ou vers la gauche |
 | Force des claques | douce, normale, à fendre la table |
+| Mélange entre deux donnes | comme à table, juste coupé, bien battu, hasard pur |
+| Battre et couper à mon tour | oui ou non |
 | Décor | automatique ou l'une des sept ambiances |
 | Musique | volume |
 | Bruits de table | volume |
