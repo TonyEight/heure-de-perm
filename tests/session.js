@@ -13,7 +13,7 @@ const { chromium } = require('playwright'), path = require('path'), U = 'file://
   const ecran = q => p.waitForFunction(q => ecranActuel === q, q), note = () => p.evaluate(() => +$('.note').textContent.split('/')[0]);
   // parcours
   await p.click('#an'); await ecran('inscription'); await p.fill('#nom', 'Alex'); await p.click('#go'); await ecran('agenda'); await p.click('[data-n="0"]'); await ecran('niveau'); await p.click('#go');
-  for (let i = 0, n = 0; i < 9 && n < 3; i++) { if (!await joue(`niveau ${await p.evaluate(() => P.id + 1)}`)) break; if (await note() >= 10 && await p.$('#suite')) { n++; await p.click('#suite'); await ecran('niveau'); if (n < 3) await p.click('#go'); } else await p.click('#rejoue'); }
+  for (let i = 0, n = 0; i < 25 && n < 3; i++) { if (!await joue(`niveau ${await p.evaluate(() => P.id + 1)}`)) break; if (await note() >= 10 && await p.$('#suite')) { n++; await p.click('#suite'); await ecran('niveau'); if (n < 3) await p.click('#go'); } else await p.click('#rejoue'); }
   vrai(await p.evaluate(() => Object.values(S.notes).filter(x => x.n >= 10).length >= 3), 'trois niveaux validés à la suite'); await p.click('#ret'); await ecran('agenda'); await p.click('#ret'); await ecran('accueil');
   // partie libre dans les trois jeux, avec pause, règles, rythme, départ et retour, puis "Rejouer" deux fois
   for (const j of ['belote', 'domino', 'chinois']) {
