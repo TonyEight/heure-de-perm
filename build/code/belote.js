@@ -125,7 +125,7 @@ const BEL = (() => {
     if (e.pli.length) {
       const fm = force(e.pli[maitre(e.pli, e.atout)].c, e.atout, d), pm = e.pli[maitre(e.pli, e.atout)].j;
       if (cc(c) !== d) { e.vides[j][d] = 1; if (e.atout < 4 && cc(c) !== e.atout && !(e.o.pisser || (pm % 2 === j % 2 && e.o.defausseLibre))) e.vides[j][e.atout] = 1; }
-      if (cc(c) !== d && cc(c) !== e.atout && rg(c) < 3 && pm % 2 === j % 2 && e.mains[j].length > 2 && e.appel && e.appel[j] < 0) e.appel[j] = cc(c); // un appel : petite carte défaussée quand le partenaire tient le pli
+      if (cc(c) !== d && cc(c) !== e.atout && (rg(c) < 3 || rg(c) === 7) && pm % 2 === j % 2 && e.mains[j].length > 2 && e.appel && e.appel[j] < 0) e.appel[j] = cc(c); // un appel : petite carte défaussée quand le partenaire tient le pli, elle montre l'as. L'as défaussé montre le dix
       if (estA(c, e.atout) && force(c, e.atout, d) < fm && e.atout < 4) e.plafond[j] = Math.min(e.plafond[j], fm - 100);
     }
     e.mains[j].splice(e.mains[j].indexOf(c), 1); e.pli.push({ j, c }); e.vus.push(c); ev.push({ t: 'carte', j, c });
@@ -150,7 +150,7 @@ const BEL = (() => {
       else if (ok) { s[a] = tot[a] + k.v; s[d] = tot[d]; }
       else { s[d] = 160 + k.v + an[0] + an[1] + b[d]; s[a] = b[a]; }
     } else if (tot[a] > tot[d]) { s[a] = tot[a]; s[d] = tot[d]; etat = 'fait'; s[a] += e.reserve; e.reserve = 0; }
-    else if (tot[a] === tot[d] && e.o.litige) { s[d] = tot[d]; e.reserve += tot[a]; etat = 'litige'; }
+    else if (tot[a] === tot[d] && e.o.litige) { s[d] = tot[d]; s[a] = b[a]; e.reserve += tot[a] - b[a]; etat = 'litige'; } // la belote-rebelote reste acquise
     else { s[d] = (capot === d ? 252 : 162) + an[0] + an[1] + b[d] + e.reserve; s[a] = b[a]; e.reserve = 0; etat = 'dedans'; }
     e.scores[0] += s[0]; e.scores[1] += s[1];
     e.resu = { etat, capot, s, pts: tot, a, bel: b, an }; e.histo.push({ s, etat, capot, a }); e.phase = 'finDonne';
@@ -168,6 +168,7 @@ const BEL = (() => {
     const at = main.filter(c => cc(c) === a);
     for (const c of at) v += [6, 6, 17, 9, 24, 7, 7, 11][rg(c)];
     if (at.some(c => rg(c) === 5) && at.some(c => rg(c) === 6)) v += 14;
+    if (at.some(c => rg(c) === 4) && at.some(c => rg(c) === 2)) v += 8; // valet et neuf : on prend presque toujours
     for (let c = 0; c < 4; c++) if (c !== a) {
       const l = main.filter(x => cc(x) === c).map(rg);
       if (l.includes(7)) v += 13; if (l.includes(3)) v += l.includes(7) ? 10 : l.length > 1 ? 4 : 0;
@@ -188,7 +189,7 @@ const BEL = (() => {
       }
       const coupe = c => a < 4 && eux && ((V[g1][cc(c)] && !V[g1][a]) || (V[g2][cc(c)] && !V[g2][a])); // cette couleur va se faire couper
       const m = l.filter(c => (a >= SA || cc(c) !== a) && reste(c) && !coupe(c)); if (m.length) return m.sort((x, y) => p(y) - p(x))[0];
-      const ap = k.appel ? k.appel[ami] : -1; if (ap >= 0 && !vus.includes(ap * 8 + 7) && !main.includes(ap * 8 + 7)) { const r = l.filter(c => cc(c) === ap); if (r.length) return r.sort((x, y) => p(x) - p(y))[0]; } // répondre à l'appel
+      const ap = k.appel ? k.appel[ami] : -1; const ch = ap < 0 ? -1 : ap * 8 + (vus.includes(ap * 8 + 7) ? 3 : 7); if (ch >= 0 && !vus.includes(ch) && !main.includes(ch)) { const r = l.filter(c => cc(c) === ap); if (r.length) return r.sort((x, y) => p(x) - p(y))[0]; } // répondre à l'appel
       const h = l.filter(c => a >= SA || cc(c) !== a), q = h.length ? h : l, note = c => p(c) + (rg(c) === 3 ? 5 : 0) + (coupe(c) ? 3 : 0);
       return q.sort((x, y) => note(x) - note(y) || main.filter(z => cc(z) === cc(x)).length - main.filter(z => cc(z) === cc(y)).length)[0];
     }
@@ -196,7 +197,7 @@ const BEL = (() => {
     const cout = x => p(x) + (estA(x, a) && a < 4 ? 6 : 0) + (rg(x) !== 3 && main.includes(cc(x) * 8 + 3) && cc(x) !== a && main.filter(z => cc(z) === cc(x)).length === 2 ? 4 : 0); // ne pas laisser un dix tout seul
     const bas = () => l.slice().sort((x, y) => cout(x) - cout(y))[0];
     const haut = () => { // charger le pli de son équipe, en gardant un as qui fera son pli tout seul
-      const h = l.filter(c => a >= SA || cc(c) !== a), v = x => p(x) - (cc(x) !== d && rg(x) === 7 && main.length > 3 ? 8 : 0), t = (h.length ? h : l).slice().sort((x, y) => v(y) - v(x) || FN[rg(x)] - FN[rg(y)])[0];
+      const h = l.filter(c => a >= SA || cc(c) !== a), longue = x => main.includes(cc(x) * 8 + 7) && main.includes(cc(x) * 8 + 3), v = x => cc(x) !== d && longue(x) && main.length > 3 ? (main.filter(z => cc(z) === cc(x)).length > 2 && rg(x) === 7 ? 12 : rg(x) === 3 ? 2 : p(x)) : p(x) - (cc(x) !== d && rg(x) === 7 && main.length > 3 ? 8 : 0), t = (h.length ? h : l).slice().sort((x, y) => v(y) - v(x) || FN[rg(x)] - FN[rg(y)])[0];
       if (v(t) < 5 && cc(t) !== d && main.length > 3) { const s = h.find(c => rg(c) < 3 && main.includes(cc(c) * 8 + 7)); if (s !== undefined) return s; } return t; // rien à donner : il appelle dans la couleur de son as
     };
     if (notre && (der || reste(m.c) || fm >= 104)) { const x = haut(); return estA(x, a) && a < 4 && cc(x) !== d ? bas() : x; }
@@ -224,7 +225,7 @@ const BEL = (() => {
     if (e.atout < 4 && s === e.atout && q === e.preneur) w *= k === 4 ? 3.5 : k === 2 ? 2.6 : 1.8;
     if (e.o.contree) { for (const d of e.dits || []) if (d.j === q && d.c === s && q !== e.preneur) w *= gros ? 2 : 1.4; }
     else if (e.atout === cc(e.retourne ?? 0) && s === e.atout && q !== e.preneur && (e.dits || []).some(d => d.j === q && d.passe) && gros) w *= .6; // il a passé sur cette couleur
-    if (e.appel && e.appel[q] === s && k === 7) w *= 4; return w; // il a appelé dans la couleur
+    if (e.appel && e.appel[q] === s && k === (e.vus.includes(s * 8 + 7) ? 3 : 7)) w *= 4; return w; // il a appelé dans la couleur
   }
   function imagine(e, j) { // une répartition possible des cartes cachées
     const cach = []; for (let c = 0; c < 32; c++) if (!e.vus.includes(c) && !e.mains[j].includes(c)) cach.push(c);
@@ -250,7 +251,7 @@ const BEL = (() => {
     }
     if (pl[0] === 8) p[0] = 252; if (pl[1] === 8) p[1] = 252; return p;
   }
-  const seuil = e => e.phase === 'prise1' ? 62 : 58;
+  const SEUIL = 52; // calé par duels : prendre plus rapporte moins, prendre moins aussi (tests/realisme.js)
   // Points espérés avec cet atout, pour les enchères
   const espere = (main, a) => a >= SA ? 38 + vaut(main, a) * .98 : 34 + vaut(main, a) * .95;
   const elan = (e, j) => { // au bord de la défaite on tente, tout près de gagner on assure
@@ -258,8 +259,8 @@ const BEL = (() => {
   };
   function ia(e, n, trait) {
     const f = esprit(n, trait), j = e.tour, l = coups(e), main = e.mains[j], cran = f.audace * 5 + elan(e, j), doute = () => (hasard(e) - .5) * (30 - n * 6);
-    if (e.phase === 'prise1') { const x = main.concat(e.retourne), v = vaut(x, cc(e.retourne)) + doute(); return v > seuil(e) - cran ? l[1] : l[0]; }
-    if (e.phase === 'prise2') { let b = l[0], bv = seuil(e) - cran; for (const m of l.slice(1)) { const v = vaut(main.concat(e.retourne), m.prend) + doute(); if (v > bv) { bv = v; b = m; } } return b; }
+    if (e.phase === 'prise1') { const x = main.concat(e.retourne), v = vaut(x, cc(e.retourne)) + doute(); return v > SEUIL - cran ? l[1] : l[0]; }
+    if (e.phase === 'prise2') { let b = l[0], bv = SEUIL - cran; for (const m of l.slice(1)) { const v = vaut(main.concat(e.retourne), m.prend) + doute(); if (v > bv) { bv = v; b = m; } } return b; }
     if (e.phase === 'encheres') return iaEnchere(e, n, l, cran);
     if (l.length === 1) return l[0];
     if (hasard(e) < f.flou) return { c: naif(main, e.pli, e.atout, j, e.o, e) };
@@ -286,16 +287,25 @@ const BEL = (() => {
     if (c === TA) return main.filter(x => rg(x) === 4).length * 13 + main.filter(x => rg(x) === 2 && main.some(y => cc(y) === cc(x) && y !== x)).length * 7;
     for (const x of main) if (cc(x) === c) v += rg(x) === 4 ? 18 : rg(x) === 2 ? 13 : rg(x) === 7 ? 8 : 4; v += as.filter(x => cc(x) !== c).length * 10; if (main.filter(x => cc(x) === c).length > 1) for (let s = 0; s < 4; s++) if (s !== c && !main.some(x => cc(x) === s)) v += 8; return v;
   }
+  function chute(e, essais) { // chance que le contrat d'en face tombe, d'après sa main et ce qui a été dit
+    const j = e.tour, k = e.contrat, a = k.j % 2, z = { ...e, atout: k.c, preneur: k.j, tour: suivant(e.donneur), pli: [] }, ind = indices(z), t0 = montre(); let n = 0, t = 0;
+    for (; n < essais && montre() - t0 < BUDGET; n++) {
+      let m = null, bv = 1e9; for (let i = 0; i < 4; i++) { const x = imagine(z, j); if (!x) continue; const v = Math.max(0, k.v - 4 - espere(x[k.j], k.c) - Math.min(20, soutien(x[(k.j + 2) % 4], k.c) * .4)); if (v < bv) { bv = v; m = x; } if (!v) break; } // une main qui explique l'annonce
+      if (!m) return 0; e.g = z.g; const p = deroule(z, m, null, ind), b = [0, 0]; if (k.c < 4) for (let q = 0; q < 4; q++) if (m[q].includes(k.c * 8 + 5) && m[q].includes(k.c * 8 + 6)) b[q % 2] = 20;
+      if (p[a] + b[a] < k.v || p[a] + b[a] <= p[1 - a] + b[1 - a]) t++;
+    }
+    return n ? t / n : 0;
+  }
   function iaEnchere(e, n, l, cran = 0) {
     const j = e.tour, main = e.mains[j], k = e.contrat, ami = k && k.j === (j + 2) % 4, br = (hasard(e) - .5) * (34 - n * 7) + cran, a = e.dits.find(d => d.j === (j + 2) % 4 && d.v);
     if (e.mult > 1) return { passe: 1 };
-    if (k && !ami && k.j !== j && l.some(x => x.coinche)) { const def = 162 - espere(main, k.c) * .55 - 20 - (a ? 10 : 0); if (k.v > def + 34 - cran + hasard(e) * 20 && k.v >= 100) return { coinche: 1 }; }
+    if (k && !ami && k.j !== j && l.some(x => x.coinche)) { const p = chute(e, [6, 8, 14, 26, 40][n]); if (p > .72 - cran * .006 + (hasard(e) - .5) * (.24 - n * .06)) return { coinche: 1 }; }
     const dit = (v, c) => l.some(x => x.v === v && x.c === c) ? { v, c } : { passe: 1 };
     if (a && (ami || k.v < 150)) { // soutenir son partenaire : dix de plus par bonne aide
       const deja = e.dits.some(d => d.j === j && d.c === a.c), x = soutien(main, a.c) + br * .5 - 17, monte = Math.max(0, Math.min(4, Math.floor(x / 10))); if (!deja && monte && a.v + monte * 10 > k.v) return dit(ami ? a.v + monte * 10 : k.v + 10, a.c);
     }
     let best = -1, bv = 0; for (let c = 0; c < (e.o.sansTout ? 6 : 4); c++) { const v = espere(main, c); if (v > bv) { bv = v; best = c; } }
-    bv += br; const max = Math.floor((bv - 6) / 10) * 10; if (max < 80 || (ami && (k.c === best || max < k.v + 20))) return { passe: 1 };
+    bv += br; const max = Math.floor((bv + 6) / 10) * 10; if (max < 80 || (ami && (k.c === best || max < k.v + 20))) return { passe: 1 };
     const v = !k ? Math.min(max, 80 + (max >= 110 ? 20 : max >= 100 ? 10 : 0)) : k.v + 10;
     return v <= Math.min(max, 160) ? dit(v, best) : { passe: 1 };
   }

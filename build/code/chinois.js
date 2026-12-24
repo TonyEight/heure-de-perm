@@ -150,7 +150,7 @@ const CHI = (() => {
   function evalue(e, m, main, audace = 0) { // note rapide d'un coup : combien de paquets restent, et ce qu'on dépense
     if (m.passe) return -decoupe(main, e.o).length * 10 - 4;
     const r = main.filter(c => !m.l.includes(c)); if (!r.length) return 1e4;
-    const dep = m.l.reduce((a, c) => a + Math.max(0, rg(c) - 9) * 2.2, 0), menace = Math.min(...e.mains.filter((_, i) => i !== e.tour).map(x => x.length));
+    const dep = m.l.reduce((a, c) => a + (rg(c) === 12 ? (main.length > 7 ? 14 : 6) : Math.max(0, rg(c) - 9) * 2.2), 0), menace = Math.min(...e.mains.filter((_, i) => i !== e.tour).map(x => x.length));
     return -decoupe(r, e.o).length * 10 + m.l.length * 1.5 - dep * (menace < 4 ? .2 : 1 - audace * .35) - (e.table ? 0 : m.l[0] * .12) - rg(m.l[m.l.length - 1]) * .25;
   }
   function naif(e, l) { // un débutant joue sa plus petite carte qui passe, casse ses paires, ou claque un 2 trop tôt
@@ -163,7 +163,8 @@ const CHI = (() => {
     const f = esprit(n, trait), j = e.tour, main = e.mains[j], l = coups(e); if (l.length === 1) return l[0];
     const fin = l.find(m => m.l?.length === main.length); if (fin) return fin; // finir, personne ne l'oublie
     if (hasard(e) < f.flou) return naif(e, l);
-    const h = l.map(m => ({ m, v: evalue(e, m, main, f.audace) + (n < 2 ? hasard(e) * 9 : 0) })).sort((a, b) => b.v - a.v);
+    const menace = Math.min(...e.mains.filter((_, i) => i !== j).map(x => x.length)), garde2 = e.table?.q.n === 1 && main.length > 5 && menace > 3 && l.some(m => m.l && rg(m.l[0]) < 12); // pas de 2 gâché quand une carte plus petite suffit
+    const h = l.filter(m => !(garde2 && m.l && rg(m.l[0]) === 12)).map(m => ({ m, v: evalue(e, m, main, f.audace) + (n < 2 ? hasard(e) * 9 : 0) })).sort((a, b) => b.v - a.v);
     if (!f.essais || h[0].v > 9e3) return h[0].m;
     const c = h.slice(0, n > 3 ? 7 : 5); if (e.table && !c.some(x => x.m.passe)) c.push(h.find(x => x.m.passe));
     const tot = c.map(() => 0), N = Math.round(f.essais * .8), t0 = montre(); let k = 0;

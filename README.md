@@ -61,6 +61,7 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 | [Le créole du jeu](docs/creole.md) | chaque phrase, sa traduction et sa source |
 | [Documentation fonctionnelle](docs/fonctionnel.md) | ce que fait le jeu : écrans, règles, notes, réglages |
 | [Documentation technique](docs/technique.md) | comment il est construit, et comment le modifier |
+| [Réalisme](docs/realisme.md) | règles vérifiées, habitudes des adversaires et difficulté mesurées |
 | [Tests](docs/tests.md) | ce qui est vérifié, et comment lancer les tests |
 | [Sources et licences](docs/licences.md) | d'où viennent les règles et les textes, et ce que l'on peut en faire |
 | [Journal des changements](CHANGELOG.md) | ce qui a changé, et quand |

@@ -11,6 +11,9 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 - **Hasard** : tirage fourni par l'appareil, sur 128 bits, renouvelé à chaque donne.
 - **Partie du jour** : mêmes donnes pour tout le monde, quelle que soit la façon de jouer.
 - **Adversaires** : erreurs de vrais débutants, mémoire et audace selon le personnage, appels à la belote, soutien aux annonces, chiffres comptés au domino, passes interprétées au poker chinois. Le temps de réflexion suit la difficulté du coup.
+- **Prises et annonces** : les adversaires prennent aussi souvent qu'il est rentable de le faire, montent leurs annonces à la contrée et coinchent, ce qu'ils ne faisaient jamais.
+- **Litige à la belote** : la belote-rebelote reste acquise à l'équipe qui a pris.
+- **Note** : un domino perdu d'une seule manche vaut 10 sur 20.
 - **Contrôles** : appuis en double ou en retard sans effet, carte tenue suivie jusqu'au bout, clavier, coup préparé à l'avance.
 - **Fiabilité** : une erreur ou un arrêt imprévu relance la partie. "Rejouer" compte bien les statistiques de la première donne.
 - **Fin de donne** : les cartes et dominos restants sont montrés, et les donnes peuvent s'enchaîner seules.

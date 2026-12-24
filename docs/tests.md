@@ -25,6 +25,7 @@ La suite complète prend plusieurs minutes. Chaque fichier peut aussi se lancer 
 |---|---|
 | `moteurs.js` | des milliers de parties simulées : règles tenues, points justes, parties qui se terminent, durée de réflexion. Le nombre de parties se règle : `node moteurs.js 40` |
 | `hasard.js` | équilibre des donnes entre joueurs, mélanges sans doublon, trace des plis selon le mélange choisi |
+| `realisme.js` | habitudes des adversaires face aux cibles de [Réalisme](realisme.md) : prises, contrats tenus, coinches, dominos gardés, 2 gâchés. `node realisme.js parcours 20` joue les 60 niveaux et mesure la difficulté, à part car il dure plusieurs dizaines de minutes |
 | `robustesse.js` | des centaines d'appuis, glissers coupés, rotations, pauses, retours et rechargements au hasard, sur six formules : aucune erreur, aucune carte perdue, partie terminée. Se règle : `node robustesse.js 260 7` |
 | `gestes.js` | battre, couper, préparer son coup, clavier, donnes enchaînées, reprise après une erreur |
 | `parcours.js` | des parties entières, par appuis et glissers, dans six formules : `domino`, `equipes`, `belote`, `contree`, `course`, `treize` |

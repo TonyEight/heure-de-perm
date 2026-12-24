@@ -4,7 +4,7 @@
   "license": "GPL-3.0-only",
   "description": "Tests automatiques d'Heure de perm, joués dans un vrai navigateur",
   "scripts": {
-    "test": "node moteurs.js 40 && node hasard.js && node parcours.js && node modes.js && node confort.js && node gestes.js && node robustesse.js && node creole.js && node horsligne.js && node documentation.js",
+    "test": "node moteurs.js 40 && node hasard.js && node realisme.js && node parcours.js && node modes.js && node confort.js && node gestes.js && node robustesse.js && node creole.js && node horsligne.js && node documentation.js",
     "images": "node images.js"
   },
   "devDependencies": {

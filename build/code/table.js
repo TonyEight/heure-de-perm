@@ -432,7 +432,7 @@ function noteDe() { // la note sur 20, avec son détail
   else { const bas = e.o.variante === 'course', v = e.scores.map(x => bas ? -x : x), s = v.slice().sort((a, b) => b - a); place = s.indexOf(v[0]) + 1; f.gagne = e.gagnant === 0; const amp = Math.max(1, s[0] - s[s.length - 1]); marge = f.gagne ? (s[0] - s[1]) / amp : (s[0] - v[0]) / amp; }
   f.ecart = f.gagne ? marge : 0; let n;
   if (f.gagne) { n = 12; d.push(['Partie gagnée', 12]); const b = Math.min(4, Math.round(marge * 5)); if (b) { n += b; d.push(['Belle avance', b]); } }
-  else if (place === 2 && e.n === 4 || place === 2 && P.jeu === 'chinois' && e.n > 2) { n = marge < .3 ? 11 : 10; d.push(['Deuxième place', n]); } else { n = Math.max(3, Math.round(9 - marge * 6)); d.push([place < 9 ? `Place ${place}` : 'Partie perdue', n]); }
+  else if (place === 2 && e.n === 4 || place === 2 && P.jeu === 'chinois' && e.n > 2) { n = marge < .3 ? 11 : 10; d.push(['Deuxième place', n]); } else if (P.jeu === 'domino' && !e.o.points && e.o.manches > 1 && e.victoires[0] === e.o.manches - 1) { n = 10; d.push(['Perdu d\'une seule manche', 10]); } else { n = Math.max(3, Math.round(9 - marge * 6)); d.push([place < 9 ? `Place ${place}` : 'Partie perdue', n]); }
   if (P.but && BUTS[P.but][1](f)) { n += 2; d.push([BUTS[P.but][0], 2]); P.butOk = true; } if (!f.conseils && !P.sansConseil && f.gagne && P.but !== 'seul') { n += 1; d.push(['Sans aucun conseil', 1]); } if (P.sansConseil && f.gagne) { n += 1; d.push(['Conditions d\'examen', 1]); }
   if (f.pris) { n -= 2 * f.pris; d.push([f.pris > 1 ? `Pris ${f.pris} fois par le surgé` : 'Pris par le surgé', -2 * f.pris]); }
   return { n: Math.max(0, Math.min(20, n)), d };

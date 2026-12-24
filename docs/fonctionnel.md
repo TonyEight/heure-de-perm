@@ -51,6 +51,7 @@ Chaque année compte 20 niveaux répartis sur cinq périodes. Le jeu en contient
 | Partie gagnée | 12 |
 | Belle avance | jusqu'à 4 de plus, selon l'écart |
 | Deuxième place, à quatre joueurs ou au poker chinois à trois et plus | 10 ou 11 |
+| Domino perdu d'une seule manche | 10 |
 | Partie perdue | de 3 à 9, selon l'écart |
 | Petit plus réussi | 2 de plus |
 | Partie gagnée sans aucun conseil | 1 de plus |
@@ -172,9 +173,10 @@ Aucun ne voit les cartes cachées. Les plus forts tirent au sort des distributio
 
 Ils jouent avec les habitudes d'une vraie table :
 
-- **Belote** : l'équipe qui prend fait tomber les atouts. Le partenaire charge le pli, soutient l'annonce, et comprend les appels : une petite carte défaussée signale un as dans la couleur. Une équipe au bord de la défaite prend plus de risques.
+- **Belote** : l'équipe qui prend fait tomber les atouts. Le partenaire charge le pli, soutient l'annonce, et comprend les appels : une petite carte défaussée signale un as dans la couleur, un as défaussé signale le dix. Une équipe au bord de la défaite prend plus de risques.
 - **Domino** : ils retiennent qui a boudé sur quoi, comptent les chiffres, évitent de couvrir le domino de leur partenaire et se liguent contre celui qui va gagner.
-- **Poker chinois** : ils gardent leurs 2 et déduisent d'une passe ce que l'autre n'a pas.
+- **Contrée** : ils soutiennent l'annonce de leur partenaire et coinchent quand le contrat d'en face leur semble trop haut.
+- **Poker chinois** : ils gardent leurs 2 quand une carte plus petite suffit et déduisent d'une passe ce que l'autre n'a pas.
 
 Chaque personnage ajoute son caractère. Naomie a la meilleure mémoire, Jordan oublie, Wesley ose tout, Stacy reste prudente. Fabrice retient de mieux en mieux au fil des parties. L'allure change aussi : Sergino et M. Edmond prennent leur temps, Wesley répond aussitôt. Un coup évident se joue plus vite qu'un vrai choix.
 
