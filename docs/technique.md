@@ -1,0 +1,198 @@
+# Documentation technique
+
+- [En bref](#en-bref)
+- [Architecture](#architecture)
+- [Les fichiers](#les-fichiers)
+- [Construire le jeu](#construire-le-jeu)
+- [Les moteurs de jeu](#les-moteurs-de-jeu)
+- [Les adversaires](#les-adversaires)
+- [La table](#la-table)
+- [Le créole](#le-créole)
+- [La mémoire locale](#la-mémoire-locale)
+- [Le son](#le-son)
+- [Le hors réseau](#le-hors-réseau)
+- [Sécurité et vie privée](#sécurité-et-vie-privée)
+- [Mettre en ligne](#mettre-en-ligne)
+- [Recettes de modification](#recettes-de-modification)
+- [Choix assumés et dette](#choix-assumés-et-dette)
+
+## En bref
+
+| Sujet | Choix |
+|---|---|
+| Livrable | un fichier `index.html` d'environ 370 Ko, polices comprises |
+| Langage | HTML, CSS et JavaScript sans bibliothèque ni étape de compilation |
+| Dessins | SVG écrits par le code : cartes, dominos, visages, décors, pictogrammes |
+| Sons | créés par le navigateur (Web Audio), sans fichier |
+| Construction | un script Python 3, bibliothèque standard seule |
+| Mémoire | `localStorage`, clé `heure-de-perm` |
+| Réseau | aucune requête pendant le jeu, sauf la mise en cache de la page en ligne |
+| Navigateurs | versions récentes. Testé avec Chromium |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  G[build/gabarit.html] --> C[build/construire.py]
+  S[build/style.css] --> C
+  J[build/code] --> C
+  P[build/polices] --> C
+  C --> I[index.html]
+  I --> N[Navigateur]
+  W[sw.js] --> N
+  N <--> L[(localStorage)]
+```
+
+Pendant une partie, tout passe par le même circuit :
+
+```mermaid
+flowchart LR
+  E[État de la partie<br>JSON] --> K[coups possibles]
+  K --> H[toucher du joueur]
+  K --> A[choix de l'adversaire]
+  H --> Q[joue]
+  A --> Q
+  Q --> E
+  Q --> V[événements]
+  V --> T[table : dessin, sons, répliques]
+```
+
+## Les fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `build/construire.py` | assemble la page |
+| `build/gabarit.html` | squelette de la page |
+| `build/style.css` | tout l'habillage |
+| `build/polices/` | trois polices et leur licence |
+| `build/code/base.js` | hasard rejouable, forces des adversaires |
+| `build/code/belote.js` | règles et adversaires de la belote et de la contrée |
+| `build/code/domino.js` | règles et adversaires du domino |
+| `build/code/chinois.js` | règles et adversaires de la course et du treize |
+| `build/code/creole.js` | répliques et dolos, avec traduction et source, et leur affichage |
+| `build/code/donnees.js` | personnages, niveaux, petits plus, gravures, répliques en français |
+| `build/code/art.js` | cartes, dominos, décors, gravures, pictogrammes |
+| `build/code/visages.js` | têtes, coiffures, hauts, accessoires |
+| `build/code/son.js` | bruits et musique |
+| `build/code/table.js` | la table de jeu, le surgé, la note |
+| `build/code/ui.js` | écrans, mémoire, réglages |
+| `index.html` | la page produite |
+| `sw.js` | jeu hors réseau |
+| `perm.webmanifest` | installation sur l'écran d'accueil |
+| `icone-192.png`, `icone-512.png`, `icone-ronde.png` | icônes, produites par `tests/images.js` |
+
+## Construire le jeu
+
+```bash
+python3 -I build/construire.py              # date du jour
+python3 -I build/construire.py 2026-12-24   # date choisie
+```
+
+Le script réunit les fichiers de `build/code/` dans un ordre fixe, au sein d'une seule balise `script` : les moteurs d'abord, puis le créole, les données, les dessins, le son, la table et les écrans. Il inclut le style et les polices, inscrit la date de version, et refuse un code qui contiendrait une balise fermante.
+
+## Les moteurs de jeu
+
+Chaque jeu est un objet de `JEUX`, sans lien avec l'affichage. Il peut donc tourner seul, dans un test.
+
+| Fonction | Rôle |
+|---|---|
+| `nouvelle(options, graine)` | crée l'état d'une partie |
+| `coups(état)` | liste les coups permis au joueur dont c'est le tour |
+| `joue(état, coup)` | applique le coup et renvoie les événements à montrer |
+| `ia(état, force)` | choisit un coup pour un adversaire |
+| `conseil(état)` | propose un coup au joueur, avec une raison |
+| `continuer(état)` | lance la donne suivante |
+
+L'état est du JSON simple. Il contient sa propre graine de hasard : une partie peut être sauvegardée, reprise ou rejouée à l'identique.
+
+## Les adversaires
+
+`FORCES`, dans `base.js`, règle deux valeurs par niveau : `flou`, la part de hasard dans le jugement, et `essais`, le nombre de distributions imaginées.
+
+1. Une note rapide classe les coups possibles.
+2. À partir de "Sérieux", l'adversaire tire au sort des mains compatibles avec les cartes déjà vues, joue la suite en accéléré, et garde le coup qui réussit le mieux.
+
+Il ne lit jamais les mains réelles. Le [test des moteurs](tests.md) mesure la durée du coup le plus long.
+
+## La table
+
+`table.js` affiche l'état et enchaîne les tours.
+
+- `coup()` applique un coup, joue les sons et lance les répliques.
+- `tour()` programme le prochain tour. Un seul attend à la fois, même en jouant très vite.
+- `presse()` avance ce qui est en cours quand on touche la table.
+- `RD`, `RY`, `RG` et `RP` donnent les durées de distribution, de réflexion, de mouvement et de lecture du pli.
+- `parle()` choisit une réplique, `dit()` l'affiche dans une bulle.
+- `noteDe()` calcule la note sur 20 et son détail.
+
+## Le créole
+
+- `PALO` range les répliques par moment de jeu, `DOLOS` contient les proverbes.
+- `kr()` donne le niveau du réglage, de 0 à 3. `BAGOU` ajuste la fréquence selon le personnage.
+- `sortPalo()` tire une phrase sans répétition et écarte celles qui ne vont pas, par exemple "nous" quand on joue chacun pour soi.
+- `creoleHTML()` marque la langue avec `lang="gcr"`, le code du créole guyanais, pour que les lecteurs d'écran la distinguent.
+
+La liste complète et la façon d'ajouter une phrase se trouvent dans [Le créole du jeu](creole.md).
+
+## La mémoire locale
+
+Tout tient dans un objet `S`, enregistré sous la clé `heure-de-perm`.
+
+| Champ | Contenu |
+|---|---|
+| `v` | version du format |
+| `nom`, `av` | prénom et visage |
+| `r` | réglages |
+| `libre` | derniers choix de partie libre |
+| `notes` | note et petit plus par niveau |
+| `st` | compteurs du bulletin |
+| `gens` | parties jouées et gagnées avec chaque personnage |
+| `grav` | gravures obtenues, avec leur date |
+| `palo`, `dolos` | phrases entendues et dolos reçus |
+| `jours`, `tournoi` | partie du jour et tournoi |
+| `partie` | partie en cours |
+| `lu`, `inscrit` | règles déjà montrées, fiche remplie |
+
+`lit()` contrôle une sauvegarde, `rajeunit()` convertit les anciennes et `complete()` ajoute les champs qui manquent. Une nouvelle version garde donc la progression.
+
+## Le son
+
+`son.js` fabrique chaque bruit avec des oscillateurs et du bruit filtré. La musique se programme par petits morceaux d'avance, ce qui évite les trous. Le son démarre au premier toucher, comme les navigateurs le demandent.
+
+## Le hors réseau
+
+- Ouvert comme un fichier, le jeu n'a besoin de rien.
+- Mis en ligne, `sw.js` garde une copie de la page, du manifeste et des icônes. Le réseau passe en premier, et la copie prend le relais après 2,5 secondes ou en cas d'échec.
+- Une page reçue coupée ne remplace jamais la copie.
+
+## Sécurité et vie privée
+
+- Aucun appel à un service, aucune bibliothèque distante, aucune mesure d'audience.
+- Le prénom est limité à 14 signes. Les signes spéciaux sont retirés à la saisie, puis neutralisés à l'affichage.
+- Une progression collée est contrôlée avant d'être acceptée. Mieux vaut coller seulement la sienne.
+- Le dépôt ne contient ni adresse, ni clé, ni chemin personnel. Le test `documentation.js` le vérifie.
+
+## Mettre en ligne
+
+N'importe quel hébergement de fichiers en HTTPS convient. Il faut `index.html`, `sw.js`, `perm.webmanifest` et les trois icônes, dans le même dossier.
+
+Avec GitHub Pages : ouvrir "Settings", "Pages", choisir la branche `main` et le dossier racine. Un compte gratuit exige pour cela un dépôt public.
+
+## Recettes de modification
+
+| Pour | Faire |
+|---|---|
+| Ajouter un niveau | une ligne `N(...)` dans `donnees.js`. Une année compte 20 niveaux et les épreuves du bac ont les numéros 56 à 58 |
+| Ajouter un personnage | une entrée dans `GENS`, puis son visage avec les pièces de `visages.js` |
+| Ajouter une réplique en français | `DIT`, dans `donnees.js` |
+| Ajouter une phrase en créole | suivre [Ajouter ou corriger une phrase](creole.md#ajouter-ou-corriger-une-phrase) |
+| Changer la force d'un niveau | le cinquième argument de `N(...)`, de 0 à 4 |
+| Ajouter une gravure | une ligne dans `GRAVURES`, un tracé dans `COUTEAU`, un appel à `grave()` |
+| Refaire les images | `node tests/images.js` |
+
+## Choix assumés et dette
+
+- **Un seul fichier livré** : il s'envoie, s'ouvre et se garde facilement. Un hébergeur le sert compressé.
+- **Pas de bibliothèque** : rien à mettre à jour, et le jeu marchera encore dans dix ans.
+- **Code dense** : les lignes sont longues, surtout dans `table.js` et `ui.js`. Découper `table.js` par jeu serait la première amélioration.
+- **Ordre des fichiers** : le code partage un même espace de noms. Un nouveau fichier doit être ajouté à la liste de `construire.py`.

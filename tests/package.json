@@ -1,0 +1,13 @@
+{
+  "name": "heure-de-perm-tests",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "Tests automatiques d'Heure de perm, joués dans un vrai navigateur",
+  "scripts": {
+    "test": "node moteurs.js 40 && node parcours.js && node modes.js && node confort.js && node creole.js && node horsligne.js && node documentation.js",
+    "images": "node images.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

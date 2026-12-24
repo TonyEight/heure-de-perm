@@ -1,0 +1,71 @@
+/* ---------- Le créole guyanais de la table ---------- */
+// Une réplique : [créole, français, source, pour]. La liste sourcée est dans docs/creole.md, un test vérifie qu'elle est à jour.
+// Sources : P projet de programme de collège 2025, B programme 2011 (colonne Guyane), K lexique Kaseko, N petit lexique de neferee, W Wikipédia, J phrase composée pour le jeu avec des mots attestés.
+// Pour : e en équipe seulement, s chacun pour soi seulement, k jeux de cartes seulement, d domino seulement.
+const PALO = {
+  salut: [['A kouman to fika ?', 'Comment tu vas ?', 'P'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['Ou a ou kaz !', 'Bienvenue !', 'N'], ['Vini !', 'Viens !', 'P'], ['Annou jwé !', 'Allons-y, on joue !', 'J'], ['Mo la pyanm-pyanm !', 'Je suis en pleine forme !', 'P']],
+  bon: [['Tandé !', 'Tu vois !', 'K'], ['Gadé sa !', 'Regarde ça !', 'J'], ['Chwit !', 'Délicieux !', 'K'], ['Pran sa !', 'Prends ça !', 'J'], ['To pè ?', 'Tu as peur ?', 'J'], ['Pa gadé mo kart !', 'Ne regarde pas mes cartes !', 'J', 'k'], ['Mo sa roun dòkò !', 'Je suis très fort !', 'J'], ['Mo ké gannyen !', 'Je vais gagner !', 'J', 's'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['A sa menm !', 'C\'est exactement ça !', 'B']],
+  claque: [['Kouté sa !', 'Écoute ça !', 'P'], ['Panga !', 'Attention !', 'P'], ['Fout !', 'Oh là là !', 'K'], ['Mo manman !', 'Oh mon Dieu !', 'K'], ['Tchouboum !', 'Boum !', 'P']],
+  boude: [['Gnanpwen !', 'Il n\'y en a pas !', 'K'], ['Dévenn !', 'La malchance !', 'K'], ['Mo pa gen !', 'Je n\'ai pas !', 'J'], ['Zen ké kròk...', 'C\'est difficile...', 'K']],
+  boudeToi: [['Zafè kò !', 'Tant pis !', 'K'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['To pa gen ?', 'Tu n\'as pas ?', 'J'], ['Sa pa ka fè anyen.', 'Tant pis, ce n\'est rien.', 'K'], ['Kouraj !', 'Courage !', 'B']],
+  passe: [['Awa !', 'Non !', 'P'], ['Pa mo !', 'Pas moi !', 'P'], ['Mo pa pouvé !', 'Je ne peux pas !', 'P'], ['Défann !', 'Pas question !', 'K'], ['Pòkò...', 'Pas encore...', 'K'], ['N\'a wè !', 'On verra bien !', 'K']],
+  dernier: [['Panga !', 'Attention !', 'P'], ['Talò !', 'Bientôt !', 'K'], ['Nou ké wè !', 'On verra bien !', 'K']],
+  gagne: [['Mo gannyen !', 'J\'ai gagné !', 'J', 's'], ['Nou gannyen !', 'On a gagné !', 'B', 'e'], ['Nou bay yé oun plich !', 'On leur a mis une raclée !', 'B', 'e'], ['Kawka !', 'Terminé, plus de discussion !', 'K'], ['Mo tchò kontan !', 'J\'ai le cœur content !', 'P'], ['Grémési !', 'Grand merci !', 'P']],
+  perd: [['A pa vrè !', 'C\'est pas vrai !', 'P'], ['Mo pa dakò !', 'Je ne suis pas d\'accord !', 'P'], ['Koté sa !', 'Tu parles !', 'K'], ['A ten !', 'Bien sûr, c\'est ça !', 'K'], ['Mo las !', 'Je n\'en peux plus !', 'P'], ['Kò-a krazé !', 'Je suis à plat !', 'P'], ['A lavi-a ki konsa !', 'C\'est la vie !', 'B'], ['Vayan !', 'Fortiche !', 'B']],
+  cochon: [['Kochon ! Kochon !', 'Cochon ! Cochon !', 'J', 'd'], ['Kochon boukannen !', 'Cochon boucané !', 'J', 'd']],
+  ami: [['Dakò !', 'D\'accord !', 'P'], ['Joli !', 'Joli !', 'B'], ['Mé li !', 'Le voilà !', 'B'], ['To byen travay !', 'Tu as bien travaillé !', 'B'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['To gen rézon !', 'Tu as raison !', 'J']],
+  nous: [['Nou gannyen !', 'On a gagné !', 'B'], ['Yé pédi !', 'Ils ont perdu !', 'B'], ['Félisitasyon !', 'Félicitations !', 'B'], ['Nou bay yé oun plich !', 'On leur a mis une raclée !', 'B']],
+  reproche: [['A to ki fè nou pédi !', 'C\'est toi qui nous as fait perdre !', 'B'], ['Kouraj !', 'Courage !', 'B'], ['A pa anyen !', 'Ce n\'est rien !', 'B']],
+  attente: [['A to pou jwé !', 'C\'est à toi de jouer !', 'P'], ['Pézé !', 'Accélère !', 'K'], ['Koumansé !', 'Commence !', 'P'], ['Kalkilé !', 'Calcule !', 'P'], ['To ka dronmi ?', 'Tu dors ?', 'J'], ['A kilèr i fika ?', 'Quelle heure est-il ?', 'N'], ['Parsou-mouton !', 'Gros paresseux !', 'K']]
+};
+const ADIEU = [['A ounòt solèy !', 'À la prochaine !', 'P'], ['Maché byen !', 'Porte-toi bien !', 'N'], ['Nou wa wè !', 'On se reverra !', 'P'], ['A tanto !', 'À tout à l\'heure !', 'P']];
+const KRIK = [['Krik !', 'Le conteur appelle.', 'P'], ['Krak !', 'Le public répond.', 'P']];
+
+// Les dolos, proverbes guyanais : [créole, traduction, sens, source]. C : La Guyane des proverbes, d'Auxence Contout, cité par Kaseko. G : blog guyancaravel. L : Jean-Paul Lidois, orthographe modernisée.
+const DOLOS = [
+  ['A grenn douri ka plen sak douri.', 'C\'est grain par grain que le riz remplit le sac.', 'Petit à petit, on y arrive.', 'W'],
+  ['Roun lanmen lavé ròt.', 'Une main lave l\'autre.', 'Il faut s\'entraider.', 'W'],
+  ['Roun chyen pa ka kouri dèyè dé zo.', 'Un chien ne court pas après deux os.', 'On ne court pas deux lièvres à la fois.', 'W'],
+  ['Sa ki la pou to dilo pa ka charyél.', 'Ce qui est là pour toi, l\'eau ne l\'emporte pas.', 'Ce qui doit arriver arrivera.', 'W'],
+  ['Chyen pa ka fè chat.', 'Un chien ne fait pas de chat.', 'On tient de ses parents.', 'W'],
+  ['Lò poul lévé asou dizé, a manjé i ka sasé.', 'Quand la poule a fini de couver, elle cherche à manger.', 'Tout travail mérite salaire.', 'W'],
+  ['Tanbou ka fè gran son pas so andidan vid.', 'Le tambour fait grand bruit parce qu\'il est vide.', 'Qui se vante cache un manque.', 'C'],
+  ['Divan tanbou, galman pa la.', 'Devant le tambour, pas de prétexte.', 'Au pied du mur, on montre ce qu\'on vaut.', 'C'],
+  ['Tanbou lwen gen bèl son.', 'Le tambour lointain a un joli son.', 'Ce qu\'on n\'a pas paraît toujours mieux.', 'C'],
+  ['Dansé fini, tanbou toujou tro lou.', 'La danse finie, le tambour est toujours trop lourd.', 'Après la fête, il faut ranger.', 'C'],
+  ['Tout tanbou pa gen bèl son.', 'Tous les tambours n\'ont pas un joli son.', 'Il faut se méfier des apparences.', 'C'],
+  ['Tout tanbou pouvé chanjé di tibwa.', 'Tout tambour peut changer de baguettes.', 'Personne n\'est irremplaçable.', 'C'],
+  ['To ka dansé lò tanbou ka bat.', 'Tu danses quand le tambour bat.', 'Chaque effet a sa cause.', 'C'],
+  ['A ou menm ka bat ou tanbou, a ou menm ka dansé !', 'C\'est toi qui bats le tambour, et c\'est toi qui danses !', 'Celui qui pose la question donne aussi la réponse.', 'C'],
+  ['Ti poul swiv ti kanna épi i néyé.', 'Le poussin a suivi le caneton et il s\'est noyé.', 'Suivre les autres peut coûter cher.', 'P'],
+  ['Béf douvan bwè bon dilo.', 'Le bœuf de devant boit la bonne eau.', 'Les premiers arrivés sont les mieux servis.', 'G'],
+  ['Tro présé pa fè jou louvri.', 'Être trop pressé ne fait pas lever le jour.', 'Rien ne sert de se précipiter.', 'G'],
+  ['Dilo tombé pa gen ranmasé.', 'L\'eau renversée ne se ramasse pas.', 'Ce qui est fait est fait.', 'L']
+];
+
+const kr = () => ['non', 'peu', 'souvent', 'partout'].indexOf(S.r.creole); // 0 : aucun créole, 3 : presque partout
+const BAGOU = { georgette: 1.5, edmond: 1.5, sergino: 1.3, wesley: 1.25, jordan: 1.15, stacy: 1.1, tou: .8, meilin: .8, rosangela: .7, fabrice: .45 }; // qui parle le plus créole à table
+const parleCreole = j => Math.random() < [0, .25, .55, .95][kr()] * (kr() === 3 ? 1 : BAGOU[P.gens[j]] || 1);
+const colle = t => t.replace(/ ([!?])/g, '\u00a0$1'), creoleHTML = x => `<b lang="gcr">${colle(x[0])}</b>${S.r.trad && x[0] !== x[1] ? `<small>${colle(x[1])}</small>` : ''}`; // le point d'exclamation reste avec son mot
+function sortPalo(cat) { // une réplique de la bonne famille, sans répétition, notée dans le carnet
+  const eq = estEquipe(P.e), ok = x => !x[3] || ({ e: eq, s: !eq, k: P.jeu !== 'domino', d: P.jeu === 'domino' })[x[3]], l = PALO[cat].filter(ok), v = vue.palo ||= {}; v[cat] = (v[cat] || []).filter(x => l.includes(x)); if (!v[cat].length) v[cat] = l.slice().sort(() => Math.random() - .5);
+  return v[cat].pop();
+}
+function entend(x) { if (!S.palo[x[0]]) { S.palo[x[0]] = 1; if (Object.keys(S.palo).length >= 30) grave('oreille'); } }
+function ditCreole(j, x, ms = 2300) { entend(x); dit(j, creoleHTML(x), false, S.r.trad ? ms : 1700); }
+function salue() { // en début de partie, on se dit bonjour. Le soir, un conteur lance parfois "Krik !"
+  if (!kr() || S.r.repliques === 'aucune') return; const l = placeGens().filter(j => P.gens[j] !== 'touloulou'); if (!l.length) return; const j = l[Math.random() * l.length | 0], h = P.type === 'niveau' ? parseInt(NIVEAUX[P.id].h) : new Date().getHours(), b = h >= 12 || h < 4 ? ['Bonswè !', 'Bonsoir !', 'P'] : ['Bonjou !', 'Bonjour !', 'P'];
+  if (P.ciel === 'nuit' && l.length > 1 && Math.random() < .5) { const q = l.find(x => x !== j); ditCreole(j, KRIK[0], 1500); return void plus(() => ditCreole(q, KRIK[1], 1500), 900 * Math.max(.5, RY())); }
+  ditCreole(j, b, 1500); plus(() => ditCreole(j, sortPalo('salut')), 1600 * Math.max(.5, RY()));
+}
+function doloDuJour() { // à la fin d'une partie, un proverbe de plus dans le carnet
+  if (!kr()) return ''; const neufs = DOLOS.filter(d => !S.dolos[d[0]]), l = neufs.length ? neufs : DOLOS, d = l[neufs.length ? 0 : Math.random() * l.length | 0]; S.dolos[d[0]] = 1; if (Object.keys(S.dolos).length >= DOLOS.length) grave('dolo'); const a = ADIEU[Math.random() * ADIEU.length | 0]; entend(a);
+  return `<div class="dolo"><small>${neufs.length ? 'Un dolo de plus dans ton carnet' : 'Le dolo de la table'}</small><p lang="gcr">${d[0]}</p><span>${d[1]} <i>${d[2]}</i></span><small class="adieu"><b lang="gcr">${a[0]}</b> ${a[1]}</small></div>`;
+}
+const aToiHTML = fr => kr() > 1 ? `<span class="dit kr"><b lang="gcr">A to pou jwé !</b><small>${fr}</small></span>` : `<span class="dit">${fr}</span>`;
+const bonjour = () => { const h = new Date().getHours(), soir = h >= 12 || h < 4; return `<b lang="gcr">${soir ? 'Bonswè' : 'Bonjou'}</b>`; }; // en Guyane, on dit bonsoir dès midi
+const carnetCreole = () => {
+  const toutes = [...new Map([...Object.values(PALO).flat(), ...ADIEU, ...KRIK].map(x => [x[0], x])).values()], vus = toutes.filter(x => S.palo[x[0]]), nd = DOLOS.filter(d => S.dolos[d[0]]);
+  return `<h2>Le créole de la table</h2><p>Chaque partie finie apporte un dolo, un proverbe guyanais. Les phrases entendues à table se notent ici.</p><h3>Dolos, ${nd.length} sur ${DOLOS.length}</h3>${nd.length ? nd.map(d => `<div class="dolo"><p lang="gcr">${d[0]}</p><span>${d[1]} <i>${d[2]}</i></span></div>`).join('') : '<p>Aucun pour l\'instant. Termine une partie.</p>'}<h3>Entendu à table, ${vus.length} sur ${toutes.length}</h3>${vus.length ? `<table class="tab">${vus.map(x => `<tr><td lang="gcr"><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table>` : '<p>Tends l\'oreille, ça parle.</p>'}
+<h3>Pour s'y retrouver</h3><table class="tab">${[['mo, to, li', 'je, tu, il ou elle'], ['nou, zòt, yé', 'nous, vous, ils ou elles'], ['Mo ka jwé', 'Je joue, je suis en train de jouer'], ['Mo ké jwé', 'Je jouerai'], ['Mo té ka jwé', 'Je jouais'], ['Mo pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Mo kart', 'Ma carte'], ['Kart-a, kart-ya', 'La carte, les cartes']].map(x => `<tr><td lang="gcr"><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table>`;
+};
