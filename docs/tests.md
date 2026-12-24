@@ -39,6 +39,7 @@ Chaque fichier peut aussi se lancer seul, par exemple `node creole.js` après un
 | `fluidite.js` | rien ne dépasse ni ne se cache sur six tailles d'écran, la main et les visages bougent sans être reconstruits, "Compléter", masak, la table répond après "Rejouer" |
 | `session.js` | une session entière par les seuls boutons visibles : inscription, trois niveaux, parties libres quittées, reprises et rejouées, partie du jour, tournoi |
 | `creole.js` | chaque phrase tient dans sa bulle sur quatre formats d'écran, mêmes rubriques dans les trois langues sans mot de la voisine, fréquence selon le réglage, temps de lecture, indices et explications des devinettes, traduction, chiffres chantés, collections séparées, reprise des anciennes sauvegardes, source expliquée pour chaque phrase |
+| `cru.js` | gros mots coupés au départ, deux accords pour les ouvrir, un geste pour les couper, niveau et créole respectés, rien dans une progression copiée, bulles lisibles, sources expliquées |
 | `horsligne.js` | le jeu redémarre serveur coupé, progression comprise, même après la visite d'une page de documentation. L'installation est proposée au bon moment, avec les étapes de chaque appareil, et une progression copiée se reprend |
 | `documentation.js` | liens, images et titres existants, contenu du jeu cité, typographie, absence de données privées, budget de poids |
 

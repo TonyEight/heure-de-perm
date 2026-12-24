@@ -63,7 +63,7 @@ function dit(j, x, fort = false, ms = 1700, lu = false) {
 }
 function parle(j, cat, p = 1, coupe = false) { // réplique au hasard, sans répétition. Une seule à la fois, sauf si elle peut couper la parole
   if (!coupe && $('.bulle.parole')) return; if (S.r.repliques === 'aucune' || j === 0 || !P.gens[j]) return; if (P.gens[j] === 'touloulou') return; if (Math.random() > p * (S.r.repliques === 'rare' ? .4 : 1)) return;
-  if (idiome().palo[cat] && parleCreole(j)) return ditCreole(j, sortPalo(cat)); if (!DIT[cat]) return; const l = DIT[cat], v = vue.lus ||= {}; v[cat] ||= []; if (!v[cat].length) v[cat] = l.map((_, i) => i).sort(() => Math.random() - .5); parole(j, l[v[cat].pop()]);
+  if (juron(j, cat)) return; if (idiome().palo[cat] && parleCreole(j)) return ditCreole(j, sortPalo(cat)); if (!DIT[cat]) return; const l = DIT[cat], v = vue.lus ||= {}; v[cat] ||= []; if (!v[cat].length) v[cat] = l.map((_, i) => i).sort(() => Math.random() - .5); parole(j, l[v[cat].pop()]);
 }
 function humeur(j, h, ms = 1800) { vue.hum ||= {}; vue.hum[j] = h; dessineGens(); setTimeout(() => { if (vue.hum && vue.hum[j] === h) { delete vue.hum[j]; if (ecranActuel === 'table' && P) dessineGens(); } }, ms); }
 function tampon(x) { const t = document.createElement('div'); t.className = 'tampon'; t.textContent = x; $('#tapis')?.append(t); setTimeout(() => t.remove(), 1250); }
@@ -100,7 +100,7 @@ function envole(txt, q) { // les points du pli montent vers le tableau
 }
 
 /* ----- La distribution ----- */
-function debutDonne() { enjeu(); if (!P.salue) { P.salue = 1; salue(); } distribue(null, () => tour(avance, 300 * RY() + 60)); }
+function debutDonne() { enjeu(); if (!P.salue) { P.salue = 1; salue(); rappelCru(); } distribue(null, () => tour(avance, 300 * RY() + 60)); }
 function enjeu() { // ce qui se joue dans cette donne
   const e = P.e; let x = ''; if (P.jeu === 'domino' && !e.o.points && e.o.manches > 1) { const l = suite(e.n).filter(j => e.victoires[j] === e.o.manches - 1), a = l.find(j => j && !(e.o.equipes && j === 2)); if (e.o.equipes ? l.length : l.length) x = a !== undefined && !e.victoires[0] ? `${qui(a).nom} est à une manche. Attention au cochon !` : l.includes(0) ? 'Encore une manche et c\'est gagné.' : `${qui(a).nom} est à une manche de gagner.`; }
   if (P.jeu === 'chinois' && e.o.donnes > 1 && e.donne === e.o.donnes) x = 'Dernière donne.'; if (P.jeu === 'belote' && !e.o.donnes && Math.max(...e.scores) >= e.o.cible - 110) x = e.scores[0] > e.scores[1] ? 'Encore un bon jeu et c\'est gagné.' : 'Ils sont tout près. Il faut les arrêter.'; if (x) toast(x, 2600);
@@ -228,17 +228,17 @@ function coup(m, v = .4) {
   if (j === 0 && P.jeu === 'domino' && v > .6 && m.t !== undefined) { P.f.claques++; S.st.claques = (S.st.claques || 0) + 1; if (S.st.claques >= 50) grave('claque'); }
   for (const x of ev) {
     if (x.t === 'carte') { if (v > .7) plus(() => { SON.joue('claque', 0, cote(j)); secoue(v * FORCE()); }, calme() ? 0 : 150 * RG()); else SON.joue('carte', 0, cote(j)); }
-    if (x.t === 'pose') { const w = Math.min(1, v * FORCE()); vue.choc = w; plus(() => { SON.joue('pose', w, cote(j)); secoue(w); }, calme() ? 0 : 190 * RG()); if (w > .7) { if (!(Math.random() < .7 && chante(j)) && j) parle(j, 'claque', .6); } else if (j) parle(j, 'bon', .1); }
+    if (x.t === 'pose') { const w = Math.min(1, v * FORCE()); vue.choc = w; plus(() => { SON.joue('pose', w, cote(j)); secoue(w); }, calme() ? 0 : 190 * RG()); if (w > .7) { if (!(Math.random() < .7 && chante(j)) && j) parle(j, 'claque', .6); } else if (j) parle(j, 'bon', .1); if (!j && w > .7) rage(.35, 1200); }
     if (x.t === 'boude') { SON.joue('boude', 0, cote(j)); dit(j, 'Boudé !', true); vibre([20, 60, 20]); if (j) { humeur(j, 'triste'); plus(() => annonceBoude(j), 900 * Math.max(.5, RY())); } else { const q = placeGens()[Math.random() * (e.n - 1) | 0]; plus(() => parle(q, 'boudeToi', .5), 500); } att = 500; }
     if (x.t === 'pioche') { SON.joue('tuile', 0, cote(j)); dit(j, 'Je pioche'); }
     if (x.t === 'dit') { SON.joue(x.fort ? 'fort' : 'clic'); const s = x.atout === undefined ? '' : ' ' + (x.atout < 4 ? enseigne(x.atout) : x.atout === 4 ? 'sans-atout' : 'tout-atout'); if (j) dit(j, x.x + s, x.fort); else if (x.fort) tampon(x.x); att = 620; }
     if (x.t === 'annonce') { const t = x.l.map(a => a.nom).join(' et '); plus(() => { dit(j, t, true, 2200); }, 500); if (x.l.some(a => a.t === 'carre') && j === 0) grave('carre'); att = 900; }
     if (x.t === 'redonne') { toast('Personne ne prend, on redistribue.'); P.avant = null; }
-    if (x.t === 'cartes') { const w = Math.min(1, Math.max(x.l.length > 3 ? .7 : .3, v > .7 ? v : 0) * FORCE()); SON.joue(w > .6 ? 'claque' : 'carte', 0, cote(j)); secoue(w); if (x.l.length === 5) dit(j, CHI.NOMS[x.q.k], j !== 0, 1500); else if (j) parle(j, 'bon', .08); if (j === 0) { if (['f', 'q', 'x'].includes(x.q.k)) P.f.gros++; if (x.q.k === 'x') grave('quinte'); if (e.phase !== 'jeu' && x.l.includes(51)) grave('pique2'); } att = 420; }
+    if (x.t === 'cartes') { const w = Math.min(1, Math.max(x.l.length > 3 ? .7 : .3, v > .7 ? v : 0) * FORCE()); SON.joue(w > .6 ? 'claque' : 'carte', 0, cote(j)); secoue(w); if (x.l.length === 5) dit(j, CHI.NOMS[x.q.k], j !== 0, 1500); else if (j) parle(j, 'bon', .08); if (j === 0) { if (x.l.length === 5) rage(.5, 900); if (['f', 'q', 'x'].includes(x.q.k)) P.f.gros++; if (x.q.k === 'x') grave('quinte'); if (e.phase !== 'jeu' && x.l.includes(51)) grave('pique2'); } att = 420; }
     if (x.t === 'passe') { SON.joue('clic'); att = 90; if (j) { if (Math.random() < .3) parle(j, 'passe'); else if (!$(`.jr[data-j="${j}"] .parole`)) dit(j, 'Passe', false, 900); } }
     if (x.t === 'libre') { vue.ancien = null; att = 700; }
-    if (x.t === 'dernier') { const q = j; plus(() => { if (q) { dit(q, P.jeu === 'domino' ? 'Plus qu\'un !' : 'Dernière carte !', true); humeur(q, 'content'); plus(() => parle(q, 'dernier', .4), 1200 * Math.max(.5, RY())); } }, 350); att = 700; }
-    if (x.t === 'pli') { vue.pli = x.l; vue.pliG = x.j; vue.pliV = x.v; const ami = x.j % 2 === 0; if (x.v >= 25 && x.j) plus(() => parle(x.j, ami ? 'ami' : 'bon', .5), 400); }
+    if (x.t === 'dernier') { const q = j; plus(() => { if (q) { dit(q, P.jeu === 'domino' ? 'Plus qu\'un !' : 'Dernière carte !', true); humeur(q, 'content'); plus(() => parle(q, 'dernier', .4), 1200 * Math.max(.5, RY())); } else rage(.4, 100); }, 350); att = 700; }
+    if (x.t === 'pli') { vue.pli = x.l; vue.pliG = x.j; vue.pliV = x.v; const ami = x.j % 2 === 0; if (x.v >= 25 && x.j) plus(() => parle(x.j, ami ? 'ami' : 'bon', .5), 400); if (ami && x.v >= 18) rage(.5); }
     if (x.t === 'range') SON.joue('carte');
   }
   if (e.preneur === 0 && P.jeu === 'belote' && ev.some(x => x.t === 'atout')) SON.joue('fort');
@@ -488,8 +488,8 @@ function suspend() { if (vue.pause) return; lachePrise(); if (vue.finChr) P.rest
 function reprise() { fermeFeuille(); vue.pause = false; stoppeChrono(); vue.pli = null; vue.compte = 0; vue.revele = vue.montre = 0; dessine(); avance(); }
 const peutReprendre = () => P.avant && !P.sansConseil && !['jour', 'tournoi'].includes(P.type);
 function pause() {
-  suspend(); feuille(`<h2>${kr() === 3 ? 'Antann roun tibi !' : 'Pause'}</h2><p>${P.titre || NOMJ[P.jeu]}. La partie est gardée, tu peux partir et revenir.</p>${motsHTML(vue.mots?.slice(-4))}<div class="actions"><button class="btn" id="reprend">Continuer</button>${peutReprendre() ? '<button class="btn blanc" id="annule">Rejouer mon dernier coup<br><small>compte comme un conseil</small></button>' : ''}<button class="btn blanc" id="ryt">Rythme et son</button><button class="btn blanc" id="rgl">Règles du jeu</button><button class="btn blanc" id="part">Quitter la table</button></div>`, true);
-  $('#reprend').onclick = reprise; $('#part').onclick = () => { gardePartie(); vers('accueil'); }; $('#rgl').onclick = () => bref(P.jeu, P.o, true); $('#ryt').onclick = feuilleRythme;
+  suspend(); feuille(`<h2>${kr() === 3 ? 'Antann roun tibi !' : 'Pause'}</h2><p>${P.titre || NOMJ[P.jeu]}. La partie est gardée, tu peux partir et revenir.</p>${motsHTML(vue.mots?.slice(-4))}<div class="actions"><button class="btn" id="reprend">Continuer</button>${peutReprendre() ? '<button class="btn blanc" id="annule">Rejouer mon dernier coup<br><small>compte comme un conseil</small></button>' : ''}<button class="btn blanc" id="ryt">Rythme et son</button><button class="btn blanc" id="rgl">Règles du jeu</button>${S.cru ? '<button class="btn blanc" id="cruoff">Couper les gros mots</button>' : ''}<button class="btn blanc" id="part">Quitter la table</button></div>`, true);
+  $('#reprend').onclick = reprise; $('#part').onclick = () => { gardePartie(); vers('accueil'); }; $('#rgl').onclick = () => bref(P.jeu, P.o, true); $('#ryt').onclick = feuilleRythme; if ($('#cruoff')) $('#cruoff').onclick = () => coupeCru(() => { pause(); $('.feuille p').textContent = 'Gros mots coupés, et ta déclaration est effacée. La partie est gardée.'; });
   if ($('#annule')) $('#annule').onclick = () => { const a = P.avant; P.e = a.e; P.f = a.f; P.coups = a.coups; P.f.conseils++; P.avant = null; vue = { gravees: vue.gravees, lus: vue.lus }; gardePartie(); reprise(); };
 }
 function feuilleRythme() {

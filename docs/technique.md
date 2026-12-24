@@ -21,7 +21,7 @@
 
 | Sujet | Choix |
 |---|---|
-| Livrable | un fichier `index.html` d'environ 530 Ko, polices et sons compris, 230 Ko une fois compressé |
+| Livrable | un fichier `index.html` d'environ 540 Ko, polices et sons compris, 234 Ko une fois compressé |
 | Langage | HTML, CSS et JavaScript sans bibliothèque ni étape de compilation |
 | Dessins | SVG écrits par le code : cartes, dominos, visages, décors, pictogrammes |
 | Sons | Web Audio : cartes et musique calculées, autres bruits montés à partir de sept secondes d'enregistrements |
@@ -74,6 +74,7 @@ flowchart LR
 | `build/code/chinois.js` | règles et adversaires de la course et du treize |
 | `build/code/langues.js` | les trois créoles : répliques, chiffres chantés, proverbes, devinettes, boutons et grammaire, avec traduction et source |
 | `build/code/creole.js` | choix de la langue, tirage, affichage et collections |
+| `build/code/cru.js` | gros mots, accord et coupure |
 | `build/code/donnees.js` | personnages, niveaux, petits plus, gravures, répliques en français |
 | `build/code/art.js` | cartes, dominos, décors, gravures, pictogrammes |
 | `build/code/visages.js` | têtes, coiffures, hauts, accessoires |
@@ -179,6 +180,7 @@ Tout tient dans un objet `S`, enregistré sous la clé `heure-de-perm`.
 | `jours`, `tournoi` | partie du jour et tournoi |
 | `partie` | partie en cours |
 | `lu`, `inscrit` | règles déjà montrées, fiche remplie |
+| `cru` | gros mots : 0 coupés, 1 familier, 2 vulgaire |
 | `pasInstall` | 1 quand le jeu est installé ou que la proposition a été fermée |
 
 `lit()` contrôle une sauvegarde, `rajeunit()` convertit les anciennes et `complete()` ajoute les champs qui manquent. Une nouvelle version garde donc la progression.

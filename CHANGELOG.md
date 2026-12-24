@@ -15,6 +15,7 @@ Première version complète.
 
 ### Dernières améliorations
 
+- **Gros mots en créole** : un mode pour adultes, coupé au départ, familier ou vulgaire. Deux accords pour l'ouvrir, un geste pour le couper.
 - **Icône** : un pique au stylo bleu sur une feuille de cours, qui donne l'heure.
 - **Installation** : proposée après une première partie, en un geste quand le navigateur le permet, sinon avec les étapes de l'appareil. La progression se copie et se recolle dans le jeu installé.
 - **Sons** : les cartes sont refaites d'après le papier. Dominos, coups sur la table, clés, cloche, cochon et pluie viennent maintenant de vrais enregistrements libres. Ils viennent du côté de celui qui joue. Les cartes claquées ne font plus un bruit de domino.

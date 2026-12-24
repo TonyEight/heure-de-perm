@@ -18,7 +18,7 @@ Une phrase entre dans une langue à l'une de ces deux conditions :
 1. Une source de ce territoire la donne, telle quelle ou dans une orthographe modernisée.
 2. Elle est composée avec des mots et une grammaire présents dans ces sources. Elle porte alors la lettre J.
 
-Les expressions qui blessent restent dehors aussi.
+Les expressions qui blessent restent dehors aussi, sauf dans le mode [Gros mots](#les-gros-mots), réservé aux adultes.
 
 La grammaire suit les programmes officiels. Le possessif le montre bien : "mo kart" en Guyane, "kat an mwen" en Guadeloupe, "kat-mwen" en Martinique.
 
@@ -64,6 +64,7 @@ La langue par défaut. Elle a ses propres formes : "mo" pour je, "to" pour tu, "
 | R | [Krakemanto](http://www.krakemanto.gf/masak.html), lu dans un extrait de moteur de recherche seulement |
 | G | [Dolos ou proverbes créoles](http://laguyane.unblog.fr/2009/02/14/dolos-ou-proverbes-creole/), blog guyancaravel, lu dans un extrait de moteur de recherche seulement |
 | T | [Dictionnaire des titim et sirandanes](https://www.potomitan.info/travaux/titim2.php), Potomitan, qui indique le territoire de chaque devinette |
+| F | [Français de Guyane](https://fr.wikipedia.org/wiki/Fran%C3%A7ais_de_Guyane), Wikipédia, liste de mots |
 | J | phrase composée pour le jeu |
 
 L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes scolaires quand elle existe.
@@ -82,6 +83,8 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 | T | [Dictionnaire des titim et sirandanes](https://www.potomitan.info/travaux/titim2.php), Potomitan, qui indique le territoire de chaque devinette |
 | D | [Dominos](https://iletdechriss.over-blog.com/article-dominos-98014400.html), blog Ilet de Chriss, formules notées "pour les Antilles". Celle du double six vient de [Maisons Créoles](https://maisonscreoles.net/indoor/amenagement/les-dominos-dans-le-folklore-antillais), lu dans un extrait de moteur de recherche seulement |
 | Z | [Benzo conte le créole](https://www.journaldesaintbarth.com/en/actualites/vie-locale/quand-benzo-conte-le-creole-202604031907.html), Journal de Saint-Barth, sur un conteur guadeloupéen, lu dans un extrait de moteur de recherche seulement |
+| C | [Dictionnaire du créole martiniquais](https://www.potomitan.info/dictionnaire/), Raphaël Confiant, pour les mots qu'il signale comme guadeloupéens |
+| E | [Les ptites expressions antillaises](https://creola.net/humeur/de-mo-kat-pawol-les-ptites-expressions-antillaises), Créola, lu dans un extrait de moteur de recherche seulement |
 | J | phrase composée pour le jeu |
 
 ### La Martinique
@@ -99,7 +102,24 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 | T | [Dictionnaire des titim et sirandanes](https://www.potomitan.info/travaux/titim2.php), Potomitan, qui indique le territoire de chaque devinette |
 | D | [Dominos](https://iletdechriss.over-blog.com/article-dominos-98014400.html), blog Ilet de Chriss, formules notées "pour les Antilles". "Twa let" et "Fè zafè'w" ont été lus dans des extraits de moteur de recherche seulement ([Ma vie en Martinique](https://sandycarros.canalblog.com/archives/2012/01/11/23212494.html), [Saveurs Exotic972](https://www.saveurs-exotic972.fr/blog/martinique/domino-martinique-domino-guadeloupe-domino-guyane-domino-pays-domino-antillais-une-tradition-ancestral-dans-les-petites-antilles-et-la-caraibes.html)) |
 | Z | document de l'[académie de Martinique](https://site.ac-martinique.fr/lyc-raymondneris/wp-content/uploads/sites/40/2022/06/LE-PATRIMOINE-LITTERAIRE.pdf) sur le conte, lu dans un extrait de moteur de recherche seulement |
+| V | [Créole guadeloupéen](https://vacances-aux-antilles.com/guadeloupe/creole-guadeloupeen/), Vacances aux Antilles, qui donne l'expression comme surtout martiniquaise |
 | J | phrase composée pour le jeu |
+
+## Les gros mots
+
+Un mode à part, coupé au départ et réservé aux adultes déclarés. Les jurons sont dans [`build/code/cru.js`](../build/code/cru.js), séparés des autres phrases : ils n'entrent ni dans le carnet, ni dans les collections. Le parcours pour l'ouvrir et le fermer est décrit dans [Fonctionnement](fonctionnel.md#les-gros-mots).
+
+| Niveau | Ce qu'on entend | Exemple martiniquais |
+|---|---|---|
+| Familier | jurons légers et moqueries | "Akrétonnè !", sacré tonnerre |
+| Vulgaire | le familier, plus des mots crus et des insultes | "Isalop !", salaud |
+
+Ce qui reste dehors, même en vulgaire :
+
+- les insultes sur l'origine, la couleur de peau, le sexe, l'orientation ou le handicap, très présentes dans les listes trouvées en ligne ("makoumé", "tèbè", "kokobé", "bitak")
+- tout ce qui est sexuel, parce que plusieurs personnages sont lycéens. "Bonda manman'w" reste, pour son sens courant de "va te faire foutre". L'autre grande insulte sur la mère, plus crue, reste dehors
+
+La Martinique est la mieux documentée, grâce au dictionnaire de Raphaël Confiant. Pour la Guyane, seul le lexique de Kaseko donne des jurons, et une bonne partie des phrases vulgaires est composée. Deux livres font référence sans être lisibles en ligne : "Sé mo manman-la" d'Hector Poullet et Jude Duranty, et "Petits et gros jurons créoles" de Marlyne Dabrion.
 
 ## Ajouter ou corriger une phrase
 
@@ -115,4 +135,5 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 - **Les dolos guyanais notés G, H et L** : les sources H et L datent de 1885 et des années 1930. Leur orthographe a été modernisée. Le sens de "Piti moun ka kouri, yé pa savé séré" est une lecture du jeu.
 - **Les proverbes martiniquais notés H et S** : orthographe modernisée pour H, accents rétablis pour S. Le "ka" d'habitude a été ajouté à "Ti hach ka koupé gwo bwa" et à "Bon kok ka chanté adan tout poulayé".
 - **"Séparé !" pour distribuer**, en Guyane : le lexique donne "couper en plusieurs parties égales". L'emploi aux cartes est supposé.
+- **Les jurons composés**, notés `'J'` dans `cru.js`, surtout en Guyane. "Fokòl" vient d'une liste qui dit seulement "refus offensif" : la traduction est une interprétation. "Mach !" se dit aux chiens, l'emploi à table est supposé.
 - **Les expressions de ta table** : aucune source écrite ne rapporte ce qui se criait vraiment dans les cours de lycée. C'est la meilleure contribution possible.

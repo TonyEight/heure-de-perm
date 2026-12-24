@@ -268,10 +268,28 @@ Les récompenses se gravent sur la table du fond.
 | Créole de la table | Guyane, Guadeloupe ou Martinique : phrases, devinettes, chiffres chantés et proverbes à réunir |
 | Créole à table | aucun, un peu, souvent, presque tout |
 | Traduire le créole | oui ou non |
+| Gros mots en créole | coupés, familier, vulgaire. [Réservé aux adultes](#les-gros-mots) |
 | Le surgé | fait ses rondes ou en réunion |
 | Temps pour cacher le jeu | normal ou long |
 
 La nappe, le dos des cartes et le bois des dominos se choisissent dans le carnet, onglet "Ma table". La progression se copie en texte pour changer d'appareil.
+
+### Les gros mots
+
+Dans ce mode, les camarades jurent parfois dans le créole choisi : quand le joueur réussit un beau coup, quand ils boudent ou perdent, quand il tarde. Certains jurent plus que d'autres, et neuf secondes au moins séparent deux jurons.
+
+| Étape | Règle |
+|---|---|
+| Au départ | coupés. Le jeu n'en parle nulle part ailleurs que dans les réglages |
+| Accepter | une feuille dit ce qu'on va lire, puis demande deux accords séparés, jamais cochés d'avance : avoir 18 ans ou plus, et vouloir des gros mots. Le niveau le plus doux est proposé |
+| Refuser | "Non merci", sans conséquence ni relance |
+| Aller plus loin | passer de familier à vulgaire demande une confirmation |
+| Couper | un seul geste, dans les réglages ou dans la pause. Les jurons encore affichés disparaissent et la déclaration est effacée |
+| Se souvenir | un rappel à la première partie après chaque ouverture du jeu, pour qui reprend le téléphone d'un autre |
+
+Le jeu garde seulement le niveau choisi, sur l'appareil. Il ne demande ni âge ni date de naissance. Une progression copiée part sans cet accord.
+
+C'est une déclaration, sans vérification : elle avertit et responsabilise, elle n'arrête pas un mineur décidé. Les jurons se lisent aussi dans le code du jeu, qui est ouvert.
 
 ### Installer le jeu
 

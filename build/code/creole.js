@@ -42,7 +42,7 @@ function brancheMasak() {
   });
 }
 function annonceBoude(j) { // au domino, on dit ce qu'on n'a pas : "Gnanpwen trwa, gnanpwen sis !", ou "Pa ni twa, pa ni sis !" aux Antilles
-  const l = [...new Set(P.e.bouts)]; if (!kr() || S.r.repliques === 'aucune' || P.gens[j] === 'touloulou' || !parleCreole(j)) return parle(j, 'boude', .5); const x = l.map(n => `${idiome().pani} ${idiome().chif[n]}`).join(', ') + ' !', f = 'Pas de ' + l.join(', pas de ') + ' !'; parole(j, creoleHTML([x[0].toUpperCase() + x.slice(1), f]));
+  const l = [...new Set(P.e.bouts)]; if (!kr() || S.r.repliques === 'aucune' || P.gens[j] === 'touloulou' || !parleCreole(j)) return parle(j, 'boude', .5); if (juron(j, 'boude')) return; const x = l.map(n => `${idiome().pani} ${idiome().chif[n]}`).join(', ') + ' !', f = 'Pas de ' + l.join(', pas de ') + ' !'; parole(j, creoleHTML([x[0].toUpperCase() + x.slice(1), f]));
 }
 const bi = (cle, fr) => kr() === 3 ? `<span class="bi"><b lang="${idiome().code}">${colle(idiome()[cle])}</b><small>${fr}</small></span>` : fr; // en "Presque tout", les boutons aussi parlent créole
 const aToiHTML = fr => kr() > 1 ? `<span class="dit kr"><b lang="${idiome().code}">${colle(idiome().atoi)}</b><small>${fr}</small></span>` : `<span class="dit">${fr}</span>`;
