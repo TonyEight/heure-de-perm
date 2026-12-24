@@ -24,7 +24,7 @@ const controle = () => {
   if (minuteries.length > 60) f.push('minuteries ' + minuteries.length);
   const l = document.querySelectorAll('#main [data-c]').length; if (!vue.distr && e.o.variante !== 'treize' && l !== e.mains[0].length) f.push(`main affichée ${l}, réelle ${e.mains[0].length}`);
   if (document.querySelectorAll('.tire').length > (prise ? 1 : 0)) f.push('carte restée en l\'air');
-  const r = { f, m: minuteries.length, etat: JSON.stringify([e.donne, e.phase, e.mains.flat().length, e.tour]) };
+  const r = { f, m: minuteries.length, etat: JSON.stringify([e.donne, e.phase, e.mains.flat().length, e.tour, e.phase === 'range' && vue.rang]) /* au treize, ranger ses cartes compte comme avancer */ };
   for (const id of ['#planque', '#suivante', '#reprend', '#rejoue']) document.querySelector(id)?.click();
   return r;
 };
