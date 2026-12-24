@@ -4,6 +4,12 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-24
 
+### Le temps de lire
+
+- **Bulles** : elles restent selon leur longueur, de 2,6 à 7 secondes, même en rythme éclair. Une seule phrase à la fois. Un réglage les rend plus courtes ou plus longues.
+- **Fin de manche** : ce que disent les camarades s'affiche sur la feuille des scores, qui le cachait aussitôt. La pause garde les quatre dernières phrases.
+- **Devinettes** : un mode d'emploi, un indice à la demande, et l'explication de l'image après la réponse. Le carnet la garde.
+
 ### Prêt pour l'ouverture
 
 - **Progression collée** : un texte piégé ne peut plus faire exécuter de code au jeu.

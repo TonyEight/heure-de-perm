@@ -1,6 +1,6 @@
 /* ---------- Les trois créoles de la table : guyanais, guadeloupéen, martiniquais ---------- */
 // Chaque langue est un jeu complet, avec les mêmes rubriques. Une phrase d'une langue ne passe pas dans une autre.
-// palo, adieu, krik, chante : [créole, français, source, pour]. dolos : [créole, traduction, sens, source]. masak : [question, traduction, réponse, traduction, source]. Les lettres des sources sont expliquées dans docs/creole.md.
+// palo, adieu, krik, chante : [créole, français, source, pour]. dolos : [créole, traduction, sens, source]. masak : [question, traduction, réponse, traduction, source, indice, explication]. Les lettres des sources sont expliquées dans docs/creole.md.
 // Pour : e en équipe seulement, s chacun pour soi seulement, k jeux de cartes seulement, d domino seulement.
 // chante : ce qu'on crie en claquant un domino, de zéro à six, puis le double six. recit : les phrases glissées dans les textes du jeu, dans le même ordre pour les trois langues.
 const KREYOL = {
@@ -71,14 +71,14 @@ const KREYOL = {
       ['Gran kouté piti, piti kouté gran.', 'Les grands écoutent les petits, les petits écoutent les grands.', 'On apprend toujours des autres.', 'M']
     ],
     masak: [
-      ['Ti koulan anba pon ?', 'Un petit courant sous un pont ?', 'Lang', 'la langue', 'Q'],
-      ['Mo ka sabré divan, dèyè ka bouché ?', 'Je coupe devant, ça se referme derrière ?', 'Zégwi ké fil', 'l\'aiguille et le fil', 'R'],
-      ['Mo isi, mo laba ?', 'Je suis ici, je suis là-bas ?', 'Wéy', 'l\'œil', 'Q'],
-      ['Pou mo tchenbé dibout, fodré mo vant plen ?', 'Pour tenir debout, il me faut le ventre plein ?', 'Sak', 'le sac', 'R'],
-      ['Dilo monté morn ?', 'De l\'eau qui a grimpé la colline ?', 'Koko', 'la noix de coco', 'Q'],
-      ['Mo monté mo kaz ké roun sèl poto ?', 'J\'ai monté ma case avec un seul poteau ?', 'Parasol', 'le parasol', 'T'],
-      ['Roun ranmyé ka chanté asou trwa montangn ?', 'Un ramier chante sur trois montagnes ?', 'Chodyè', 'la marmite, sur ses trois pierres', 'R'],
-      ['Mo tchenbé latchò oun bèf, li rélé bè ?', 'J\'ai attrapé la queue d\'un bœuf, il a crié bê ?', 'Laklòch', 'la cloche', 'T']
+      ['Ti koulan anba pon ?', 'Un petit courant sous un pont ?', 'Lang', 'la langue', 'Q', 'C\'est dans ton visage.', 'Le palais fait le pont, la salive fait le courant. Dessous, la langue n\'arrête pas de bouger.'],
+      ['Mo ka sabré divan, dèyè ka bouché ?', 'Je coupe devant, ça se referme derrière ?', 'Zégwi ké fil', 'l\'aiguille et le fil', 'R', 'On s\'en sert à la maison, avec patience.', 'L\'aiguille ouvre le tissu comme un sabre ouvre la brousse, et le fil referme derrière elle.'],
+      ['Mo isi, mo laba ?', 'Je suis ici, je suis là-bas ?', 'Wéy', 'l\'œil', 'Q', 'C\'est dans ton visage.', 'Tu restes assis à ta place, et ton regard est déjà au bout de la cour.'],
+      ['Pou mo tchenbé dibout, fodré mo vant plen ?', 'Pour tenir debout, il me faut le ventre plein ?', 'Sak', 'le sac', 'R', 'On le prend pour aller au marché.', 'Vide, il s\'écroule. Rempli, il tient debout tout seul.'],
+      ['Dilo monté morn ?', 'De l\'eau qui a grimpé la colline ?', 'Koko', 'la noix de coco', 'Q', 'Ça se boit bien frais.', 'L\'eau est tout en haut du cocotier, dans la noix, sans que personne l\'ait portée.'],
+      ['Mo monté mo kaz ké roun sèl poto ?', 'J\'ai monté ma case avec un seul poteau ?', 'Parasol', 'le parasol', 'T', 'On l\'ouvre quand le soleil tape.', 'Le manche est le seul poteau de la case, et la toile fait le toit.'],
+      ['Roun ranmyé ka chanté asou trwa montangn ?', 'Un ramier chante sur trois montagnes ?', 'Chodyè', 'la marmite', 'R', 'Ça se passe à la cuisine.', 'Les trois montagnes sont les pierres du feu. Quand la marmite bout dessus, elle chante comme le ramier.'],
+      ['Mo tchenbé latchò oun bèf, li rélé bè ?', 'J\'ai attrapé la queue d\'un bœuf, il a crié bê ?', 'Laklòch', 'la cloche', 'T', 'Ça s\'entend de loin.', 'La corde est la queue du bœuf. On tire dessus, et la cloche répond.']
     ],
     gram: [['mo, to, li', 'je, tu, il ou elle'], ['nou, zòt, yé', 'nous, vous, ils ou elles'], ['Mo ka jwé', 'Je joue, je suis en train de jouer'], ['Mo ké jwé', 'Je jouerai'], ['Mo té ka jwé', 'Je jouais'], ['Mo pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Mo kart', 'Ma carte'], ['Kart-a, kart-ya', 'La carte, les cartes']],
     recit: ['A ounòt solèy', 'Maché byen', 'Chikèt pa chikèt', 'Gnanpwen lékòl jodla !', 'Divan tanbou, galman pa la. Au pied du mur, plus d\'excuse.', '"Krik !"', '"Krak !"', 'Ou a ou kaz !', 'Ki nòv ?', 'Kawka !']
@@ -150,14 +150,14 @@ const KREYOL = {
       ['An chandèl, kabrit ka sanb ti fi.', 'À la chandelle, la chèvre ressemble à une demoiselle.', 'La nuit, on se trompe facilement.', 'W']
     ],
     masak: [
-      ['Dlo doubout ?', 'De l\'eau debout ?', 'Kann', 'la canne à sucre', 'T'],
-      ['Dlo pann ?', 'De l\'eau suspendue ?', 'Koko', 'la noix de coco', 'T'],
-      ['Kapitèn dèyè pòt ?', 'Un capitaine derrière la porte ?', 'Balyé', 'le balai', 'T'],
-      ['Dòktè anba dlo ?', 'Un docteur sous l\'eau ?', 'Sansi', 'la sangsue', 'T'],
-      ['Kapitèn anba tab ?', 'Un capitaine sous la table ?', 'Soulyé', 'la chaussure', 'T'],
-      ['Doudou anba tè ?', 'Une douceur sous la terre ?', 'Patat', 'la patate douce', 'T'],
-      ['Blokoto douvan, blokoto dèyè ?', 'Bloc devant, bloc derrière ?', 'Bèrsèz', 'le fauteuil à bascule', 'T'],
-      ['Ki bèt ka désann anba tè é ka viré monté ?', 'Quelle bête descend sous la terre et remonte ?', 'Krab', 'le crabe', 'T']
+      ['Dlo doubout ?', 'De l\'eau debout ?', 'Kann', 'la canne à sucre', 'T', 'Ça pousse dans les champs.', 'La canne pousse toute droite, pleine de jus : de l\'eau qui tient debout.'],
+      ['Dlo pann ?', 'De l\'eau suspendue ?', 'Koko', 'la noix de coco', 'T', 'Ça se boit bien frais.', 'La noix pend en haut du cocotier, avec son eau dedans.'],
+      ['Kapitèn dèyè pòt ?', 'Un capitaine derrière la porte ?', 'Balyé', 'le balai', 'T', 'On s\'en sert presque tous les jours à la maison.', 'On le range debout derrière la porte, raide comme un capitaine de garde.'],
+      ['Dòktè anba dlo ?', 'Un docteur sous l\'eau ?', 'Sansi', 'la sangsue', 'T', 'C\'est une petite bête.', 'Elle vit dans l\'eau, et les médecins s\'en servaient autrefois pour les saignées.'],
+      ['Kapitèn anba tab ?', 'Un capitaine sous la table ?', 'Soulyé', 'la chaussure', 'T', 'Ça se porte.', 'Pendant le repas, elle reste sous la table, bien droite, au bout du pied.'],
+      ['Doudou anba tè ?', 'Une douceur sous la terre ?', 'Patat', 'la patate douce', 'T', 'Ça se mange.', 'Doudou, c\'est le mot doux. La patate est douce aussi, et elle grandit cachée sous la terre.'],
+      ['Blokoto douvan, blokoto dèyè ?', 'Bloc devant, bloc derrière ?', 'Bèrsèz', 'le fauteuil à bascule', 'T', 'C\'est un meuble.', 'Blokoto, c\'est le bruit : le fauteuil cogne devant, puis il cogne derrière.'],
+      ['Ki bèt ka désann anba tè é ka viré monté ?', 'Quelle bête descend sous la terre et remonte ?', 'Krab', 'le crabe', 'T', 'On le cuisine à Pâques.', 'Le crabe de terre descend au fond de son trou, puis il remonte.']
     ],
     gram: [['an, ou, i', 'je, tu, il ou elle'], ['nou, zòt, yo', 'nous, vous, ils ou elles'], ['An ka jwé', 'Je joue, je suis en train de jouer'], ['An ké jwé', 'Je jouerai'], ['An té ka jwé', 'Je jouais'], ['An pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Kat an mwen', 'Ma carte'], ['Kat-la, sé kat-la', 'La carte, les cartes']],
     recit: ['Adan on dòt solèy', 'Kenbé fò', 'Sé gren diri ka fè sak diri', 'Pa ni lékòl jòdijou !', 'Anni pran douvan avan douvan pran-w. Prends les devants, sinon c\'est toi qui es pris.', '"Yékrik !"', '"Yékrak !"', 'Bonvini !', 'Ki nouvèl ?', 'Pé la !']
@@ -229,14 +229,14 @@ const KREYOL = {
       ['Bon kok ka chanté adan tout poulayé.', 'Un bon coq chante dans tous les poulaillers.', 'Qui a du talent le montre partout.', 'H']
     ],
     masak: [
-      ['Dlo désann mòn ?', 'De l\'eau qui descend la colline ?', 'Kann', 'la canne à sucre', 'T'],
-      ['An ti barik san fon ?', 'Un petit tonneau sans fond ?', 'An bag', 'une bague', 'T'],
-      ['An ti barik san sek ?', 'Un petit tonneau sans cercles ?', 'An zé', 'un œuf', 'T'],
-      ['An kay asou an sel poto ?', 'Une maison sur un seul poteau ?', 'Parapli', 'le parapluie', 'T'],
-      ['Chanm, chanm san finet ?', 'Des chambres et des chambres sans fenêtre ?', 'Banbou', 'le bambou', 'T'],
-      ['Mwen lonjé, i doubout ; mwen doubout, i lonjé ?', 'Je m\'allonge, il est debout ; je suis debout, il s\'allonge ?', 'Pié', 'le pied', 'T'],
-      ['An ti bolonm ka plen an kay ?', 'Un petit bonhomme qui remplit une maison ?', 'Limiè', 'la lumière', 'T'],
-      ['Bondié ba mwen an lajan, mwen pa sa konté\'y ?', 'Le Bon Dieu m\'a donné de l\'argent que je ne peux pas compter ?', 'Zétwel', 'les étoiles', 'T']
+      ['Dlo désann mòn ?', 'De l\'eau qui descend la colline ?', 'Kann', 'la canne à sucre', 'T', 'Ça pousse dans les champs.', 'On coupe la canne sur les hauteurs et on la descend, pleine de jus.'],
+      ['An ti barik san fon ?', 'Un petit tonneau sans fond ?', 'An bag', 'une bague', 'T', 'Ça se porte.', 'Un cercle ouvert des deux côtés, comme un tonneau qui a perdu ses fonds.'],
+      ['An ti barik san sek ?', 'Un petit tonneau sans cercles ?', 'An zé', 'un œuf', 'T', 'Ça se mange.', 'Il est rond et plein comme un tonneau, mais aucun cercle de fer ne le tient.'],
+      ['An kay asou an sel poto ?', 'Une maison sur un seul poteau ?', 'Parapli', 'le parapluie', 'T', 'Utile à la saison des pluies.', 'Le manche est le seul poteau de la maison, et la toile fait le toit.'],
+      ['Chanm, chanm san finet ?', 'Des chambres et des chambres sans fenêtre ?', 'Banbou', 'le bambou', 'T', 'C\'est une plante.', 'Entre deux nœuds, la tige est creuse et fermée : une suite de chambres sans ouverture.'],
+      ['Mwen lonjé, i doubout ; mwen doubout, i lonjé ?', 'Je m\'allonge, il est debout ; je suis debout, il s\'allonge ?', 'Pié', 'le pied', 'T', 'C\'est sur toi.', 'Quand tu es couché, ton pied se dresse. Quand tu te lèves, il est à plat par terre.'],
+      ['An ti bolonm ka plen an kay ?', 'Un petit bonhomme qui remplit une maison ?', 'Limiè', 'la lumière', 'T', 'On en a besoin le soir.', 'Une petite flamme suffit pour remplir toute la maison.'],
+      ['Bondié ba mwen an lajan, mwen pa sa konté\'y ?', 'Le Bon Dieu m\'a donné de l\'argent que je ne peux pas compter ?', 'Zétwel', 'les étoiles', 'T', 'Lève la tête, la nuit.', 'Elles brillent comme des pièces, et personne n\'a fini de les compter.']
     ],
     gram: [['man ou mwen, ou, i', 'je, tu, il ou elle'], ['nou, zot, yo', 'nous, vous, ils ou elles'], ['Man ka jwé', 'Je joue, je suis en train de jouer'], ['Man ké jwé', 'Je jouerai'], ['Man té ka jwé', 'Je jouais'], ['Man pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Kat-mwen', 'Ma carte'], ['Kat-la, sé kat-la', 'La carte, les cartes']],
     recit: ['An lot soley', 'Tjenbé red', 'Ti hach ka koupé gwo bwa', 'Pa ni lékol jòdi-jou !', 'Jwé épi chat, ou ké trapé kout pat. Qui joue avec le chat prend un coup de patte.', '"Yékrik !"', '"Yékrak !"', 'Bel bonjou !', 'Ki nouvel ?', 'Pé la !']

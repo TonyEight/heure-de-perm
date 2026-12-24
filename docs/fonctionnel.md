@@ -238,6 +238,7 @@ Trente récompenses se gravent sur la table du fond.
 | Réglage | Choix |
 |---|---|
 | Rythme | posé, normal, rapide ou éclair, d'un seul geste |
+| Temps pour lire les bulles | court, normal ou long, sans lien avec le rythme |
 | Distribution | sa vitesse, séparément |
 | Réflexion des adversaires | sa vitesse, séparément |
 | Mouvement des cartes et des dominos | sa vitesse, séparément |

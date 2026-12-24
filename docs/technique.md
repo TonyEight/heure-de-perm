@@ -142,7 +142,7 @@ Il ne lit jamais les mains réelles. Le [test des moteurs](tests.md) mesure la d
 - `tour()` programme le prochain tour. Un seul attend à la fois, même en jouant très vite.
 - `presse()` avance ce qui est en cours quand on touche la table.
 - `RD`, `RY`, `RG` et `RP` donnent les durées de distribution, de réflexion, de mouvement et de lecture du pli.
-- `parle()` choisit une réplique, `dit()` l'affiche dans une bulle.
+- `parle()` choisit une réplique, `parole()` la garde en mémoire et `dit()` l'affiche dans une bulle, pendant la durée calculée par `lecture()`.
 - `noteDe()` calcule la note sur 20 et son détail.
 
 ## Les créoles

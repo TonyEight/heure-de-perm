@@ -25,6 +25,8 @@ La grammaire suit les programmes officiels. Le possessif le montre bien : "mo ka
 ## Dans le jeu
 
 - **Répliques** : les camarades parlent selon leur caractère, beaucoup pour Tatie Georgette et M. Edmond, rarement pour Fabrice, qui vient d'arriver. La traduction s'affiche en petit, sauf si le réglage "Traduire le créole" est coupé.
+- **Temps de lecture** : une bulle reste de 2,6 à 7 secondes selon sa longueur, une phrase à la fois. Les phrases de fin de manche s'affichent sur la feuille des scores, et la pause garde les quatre dernières.
+- **Devinettes** : un mode d'emploi avant, un indice à la demande, et l'explication de l'image après la réponse. Les indices et les explications sont écrits pour le jeu, les sources donnent seulement la question et la réponse.
 - **Boutons** : ils passent en créole avec le réglage "Presque tout".
 - **Domino** : claquer une pièce fait souvent crier la formule du chiffre qui reste à jouer, par les camarades comme par le joueur.
 - **Niveaux** : l'histoire se passe toujours dans un lycée de Guyane. Les phrases de créole glissées dans les textes et les dédicaces suivent la langue choisie.
@@ -101,7 +103,7 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 
 ## Ajouter ou corriger une phrase
 
-1. Ouvrir `build/code/langues.js` et trouver la langue : `gf`, `gp` ou `mq`. Une réplique s'écrit `['créole', 'français', 'source']`, un proverbe `['créole', 'traduction', 'sens', 'source']`, une devinette `['question', 'traduction', 'réponse', 'traduction', 'source']`.
+1. Ouvrir `build/code/langues.js` et trouver la langue : `gf`, `gp` ou `mq`. Une réplique s'écrit `['créole', 'français', 'source']`, un proverbe `['créole', 'traduction', 'sens', 'source']`, une devinette `['question', 'traduction', 'réponse', 'traduction', 'source', 'indice', 'explication']`.
 2. Reconstruire avec `python3 -I build/construire.py`.
 3. Lancer `node tests/creole.js` : il vérifie que chaque phrase tient dans sa bulle sur tous les écrans, qu'elle ne porte pas de mot d'une langue voisine, et que sa source est expliquée ici.
 
