@@ -40,7 +40,7 @@ Chaque fichier peut aussi se lancer seul, par exemple `node creole.js` après un
 | `session.js` | une session entière par les seuls boutons visibles : inscription, trois niveaux, parties libres quittées, reprises et rejouées, partie du jour, tournoi |
 | `creole.js` | chaque phrase tient dans sa bulle sur quatre formats d'écran, mêmes rubriques dans les trois langues sans mot de la voisine, fréquence selon le réglage, temps de lecture, indices et explications des devinettes, traduction, chiffres chantés, collections séparées, reprise des anciennes sauvegardes, source expliquée pour chaque phrase |
 | `horsligne.js` | le jeu redémarre serveur coupé, progression comprise, même après la visite d'une page de documentation. L'aide à l'installation s'affiche |
-| `documentation.js` | liens, images et titres existants, contenu du jeu cité, typographie, absence de données privées |
+| `documentation.js` | liens, images et titres existants, contenu du jeu cité, typographie, absence de données privées, budget de poids |
 
 ## Les outils
 

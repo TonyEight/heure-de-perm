@@ -1,7 +1,7 @@
 /* ---------- Mémoire, écrans, réglages ---------- */
 const $ = s => document.querySelector(s), ech = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' })[c]);
 const CLE = 'heure-de-perm', NOMJ = { belote: 'Belote', domino: 'Domino', chinois: 'Poker chinois' };
-const REGL = { vitesse: 1, geste: 1, donne: 1, pli: 1, lire: 1, memoire: false, muet: false, musique: 35, effets: 80, vibre: true, anim: 'auto', texte: 'normal', dos: 0, bois: 0, nappe: 0, couleurs: 'deux', ciel: 'auto', repliques: 'normal', langue: 'gf', creole: 'souvent', trad: true, surge: 'niveau', reflexe: 'normal', aide: true, direct: false, tri: 'force', claque: 'normale', rangs: 'auto', sens: 'anti', auto: false, melange: 'table', quiDonne: 'perdant', couper: true, suite: false };
+const REGL = { vitesse: 1, geste: 1, donne: 1, pli: 1, lire: 1, memoire: false, muet: false, musique: 0, effets: 80, vibre: true, anim: 'auto', texte: 'normal', dos: 0, bois: 0, nappe: 0, couleurs: 'deux', ciel: 'auto', repliques: 'normal', langue: 'gf', creole: 'souvent', trad: true, surge: 'niveau', reflexe: 'normal', aide: true, direct: false, tri: 'force', claque: 'normale', rangs: 'auto', sens: 'anti', auto: false, melange: 'table', quiDonne: 'perdant', couper: true, suite: false };
 const LIBRE = { jeu: 'domino', force: 2, chrono: 0, surge: 0, ciel: 'auto', gens: ['', '', ''],
   belote: { mode: 'classique', cible: 501, donnes: 0, annonces: true, sansTout: true, pisser: false, defausseLibre: true },
   domino: { table: '3', manches: 3, points: 0, chire: true, depart: 'gagnant', egalite: 'nulle' },

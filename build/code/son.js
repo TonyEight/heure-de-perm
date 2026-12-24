@@ -1,6 +1,6 @@
 /* ---------- Son : tout est fabriqué par le navigateur ---------- */
 const SON = (() => {
-  let c = null, sortie, mus, eff, bruitB, minut = null, pas = 0, prochain = 0, pluie = null, enPluie = false, enNuit = false;
+  let c = null, sortie, mus, eff, bruitB, minut = null, veille = 0, pas = 0, prochain = 0, pluie = null, enPluie = false, enNuit = false;
   const ouvre = () => {
     if (c) { if (c.state === 'suspended') c.resume().catch(() => {}); return c; }
     try { c = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) { return null; }
@@ -8,7 +8,7 @@ const SON = (() => {
     bruitB = c.createBuffer(1, c.sampleRate, c.sampleRate); const d = bruitB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     regle(); return c;
   };
-  const regle = () => { if (!c) return; const r = S.r, t = c.currentTime; mus.gain.setTargetAtTime(r.muet ? 0 : r.musique / 100 * .5, t, .05); eff.gain.setTargetAtTime(r.muet ? 0 : r.effets / 100, t, .05); };
+  const regle = () => { if (!c) return; demarre(); const r = S.r, t = c.currentTime; mus.gain.setTargetAtTime(r.muet ? 0 : r.musique / 100 * .5, t, .05); eff.gain.setTargetAtTime(r.muet ? 0 : r.effets / 100, t, .05); };
   const env = (g, t, v, a, d) => { g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
   function note(f, t, d, v, type = 'triangle', o = eff, f2 = 0, coupe = 0) {
     const s = c.createOscillator(), g = c.createGain(); s.type = type; s.frequency.setValueAtTime(f, t); if (f2) s.frequency.exponentialRampToValueAtTime(f2, t + d); env(g, t, v, .005, d);
@@ -28,7 +28,7 @@ const SON = (() => {
     fort() { const t = c.currentTime; note(392, t, .16, .25); note(587, t + .09, .22, .28); }, grave() { const t = c.currentTime; for (let i = 0; i < 4; i++) bruit(t + i * .12, .09, .3, 2600 + i * 200, 3); note(880, t + .5, .5, .2); note(1320, t + .6, .6, .16); },
     alerte() { note(330, c.currentTime, .1, .2, 'square', eff, 0, 1400); }
   };
-  const joue = (n, v) => { if (S.r.muet || !S.r.effets) { if (!c) return; } if (ouvre()) try { fx[n](v); } catch (x) {} };
+  const joue = (n, v) => { if (S.r.muet || !S.r.effets || document.hidden) return; if (ouvre()) try { fx[n](v); } catch (x) {} clearTimeout(veille); veille = setTimeout(() => { if (!musique() && !pluie) c?.suspend().catch(() => {}); }, 15000); }; // sans musique, le son se met en veille
   /* La musique : un zouk lent écrit pour ce jeu. Quatre accords, tibwa, basse, un air qui varie. */
   const ACC = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 60, 64], [55, 59, 62, 65]], AIR = [76, 74, 72, 69, 67, 72, 74, 79], hz = m => 440 * 2 ** ((m - 69) / 12);
   function temps(t, p) {
@@ -42,8 +42,12 @@ const SON = (() => {
     if (sec && m % 2 === 0 ? [0, 3, 6, 10, 12].includes(s) : sec && [2, 5, 8].includes(s)) { const n = AIR[(m * 3 + s * 5 + (sec > 1 ? 3 : 0)) % 8]; note(hz(n), t, .3, .13, 'triangle', mus); note(hz(n) * 2, t + .01, .18, .035, 'sine', mus); }
     if (enNuit && s === 0 && m % 2) for (let i = 0; i < 5; i++) note(3100, t + i * .07, .04, .02, 'sine', eff);
   }
-  function tourne() { if (!c || c.state !== 'running') return; const d = 60 / 92 / 4; if (prochain < c.currentTime) prochain = c.currentTime + .05; while (prochain < c.currentTime + .3) { if (S.r.musique && !S.r.muet && !document.hidden) temps(prochain, pas); pas++; prochain += d; } }
-  const demarre = () => { if (ouvre() && !minut) minut = setInterval(tourne, 90); };
+  function tourne() { if (!c || c.state !== 'running') return; const d = 60 / 92 / 4; if (prochain < c.currentTime) prochain = c.currentTime + .05; while (prochain < c.currentTime + .5) { temps(prochain, pas); pas++; prochain += d; } }
+  const musique = () => S.r.musique && !S.r.muet && !document.hidden;
+  function demarre() { // son coupé ou page cachée : rien ne tourne
+    if (S.r.muet || document.hidden) { clearInterval(minut); minut = null; c?.suspend().catch(() => {}); return; } if (!ouvre()) return;
+    if (musique()) minut ||= setInterval(tourne, 200); else { clearInterval(minut); minut = null; }
+  }
   function climat(ciel) {
     enNuit = ciel === 'nuit' || ciel === 'fusee'; const v = ciel === 'pluie'; if (!c || v === enPluie && !!pluie === v) { enPluie = v; return; } enPluie = v;
     if (pluie) { try { pluie.g.gain.setTargetAtTime(0, c.currentTime, .4); const s = pluie.s; setTimeout(() => s.stop(), 2000); } catch (x) {} pluie = null; }

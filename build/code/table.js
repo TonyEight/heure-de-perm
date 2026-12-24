@@ -3,7 +3,7 @@ let P = null, J = null, minuteries = [], vue = {}, tiroir = null;
 const plus = (f, ms) => { const t = setTimeout(() => { minuteries = minuteries.filter(x => x !== t); f(); }, ms); minuteries.push(t); return t; };
 const stoppe = () => { minuteries.forEach(clearTimeout); minuteries = []; };
 const tour = (f, ms) => { clearTimeout(vue.tour); vue.suite = f; vue.tour = plus(() => { vue.suite = null; f(); }, ms); }; // un seul prochain tour à la fois, même si on joue très vite
-const RY = () => [1.7, 1, .5, .15][S.r.vitesse], RG = () => [1.7, 1, .6, .3][S.r.geste], RP = () => [2300, 1200, 550, 0][S.r.pli], RD = () => calme() ? 0 : [3200, 1700, 750, 0][S.r.donne]; // réflexion, gestes, lecture du pli, distribution
+const RY = () => [1.7, 1, .5, .15][S.r.vitesse], RG = () => [1.7, 1, .6, .3][S.r.geste], RP = () => [2300, 1050, 550, 0][S.r.pli], RD = () => calme() ? 0 : [3200, 1700, 750, 0][S.r.donne]; // réflexion, gestes, lecture du pli, distribution
 const RYTHMES = [['Posé', [0, 0, 0, 0]], ['Normal', [1, 1, 1, 1]], ['Rapide', [2, 2, 2, 2]], ['Éclair', [3, 3, 3, 2]]], CLESR = ['vitesse', 'geste', 'donne', 'pli'];
 const rythme = i => { CLESR.forEach((k, q) => S.r[k] = RYTHMES[i][1][q]); }, rythmeActuel = () => RYTHMES.findIndex(r => CLESR.every((k, q) => S.r[k] === r[1][q]));
 function presse() { // toucher la table fait avancer ce qui est en cours
@@ -67,6 +67,7 @@ function parle(j, cat, p = 1, coupe = false) { // réplique au hasard, sans rép
 }
 function humeur(j, h, ms = 1800) { vue.hum ||= {}; vue.hum[j] = h; dessineGens(); setTimeout(() => { if (vue.hum && vue.hum[j] === h) { delete vue.hum[j]; if (ecranActuel === 'table' && P) dessineGens(); } }, ms); }
 function tampon(x) { const t = document.createElement('div'); t.className = 'tampon'; t.textContent = x; $('#tapis')?.append(t); setTimeout(() => t.remove(), 1250); }
+const FORCE = () => ({ douce: .45, normale: 1, forte: 1.35 })[S.r.claque];
 function secoue(v) { if (v > .55 && !calme()) { const t = $('#tapis'), p = $('#plateau'); for (const q of [t, p]) { q.classList.remove('tremble'); void q.offsetWidth; q.classList.add('tremble'); } } vibre(v > .6 ? [18, 20, 30] : 8); }
 /* ----- Tableau de score : partie, jeu en cours, objectif ----- */
 const court = j => j ? qui(j).nom.replace(/^(Tatie|M\.|Le) /, '').replace(/^t/, 'T') : 'Toi';
@@ -78,7 +79,7 @@ function ardoise() {
   const e = P.e, z = $('#ardoise'); let h = '', bas = '';
   if (P.jeu === 'belote') {
     const joue = e.preneur >= 0 && (e.phase === 'jeu' || vue.pli || e.resu), o = joue ? objectif(e) : null, but = e.o.donnes ? 0 : e.o.cible;
-    h = [0, 1].map(q => `<span class="camp c${q} ${e.scores[q] > e.scores[1 - q] ? 'devant' : ''}"><small>${q ? 'Eux' : 'Nous'}</small><b>${e.scores[q]}</b>${but ? `<i class="jg"><i style="width:${Math.min(100, e.scores[q] / but * 100)}%"></i></i>` : ''}</span>`); h.splice(1, 0, `<span class="mil"><small>${but ? 'partie en' : 'donne'}</small><b>${but || `${e.donne}/${e.o.donnes}`}</b></span>`); h = `<span class="lig l3">${h.join('')}</span>`;
+    h = [0, 1].map(q => `<span class="camp c${q} ${e.scores[q] > e.scores[1 - q] ? 'devant' : ''}"><small>${q ? 'Eux' : 'Nous'}</small><b>${e.scores[q]}</b>${but ? `<i class="jg"><i style="width:${Math.min(100, e.scores[q] / but * 100)}%"></i></i>` : ''}</span>`); h.splice(1, 0, `<span class="mil"><small>${but ? 'partie en' : 'donne'}</small><b>${but || `${e.donne}/${e.o.donnes}`}</b></span>`); h = `<span class="lig duo">${h.join('')}</span>`;
     const J2 = q => { const p = o.B(q); return `<span class="jeuP ${o.a === q ? 'prend' : ''}"><b>${e.pts[q]}</b>${p ? `<em> +${p}</em>` : ''}</span>`; };
     bas = o ? `${J2(0)}<span><i class="moyen">ce jeu, </i>pli ${Math.min(8, e.nbPlis + (vue.pli || e.phase !== 'jeu' ? 0 : 1))}/8</span>${J2(1)}</span><span class="ce ctr">${etatContrat(e, o)}` : `<span>Donne ${e.donne}, ${e.phase === 'encheres' ? 'les annonces' : 'qui prend ?'}</span>`;
   } else {
@@ -102,6 +103,7 @@ function debutDonne() { enjeu(); if (!P.salue) { P.salue = 1; salue(); } distrib
 function enjeu() { // ce qui se joue dans cette donne
   const e = P.e; let x = ''; if (P.jeu === 'domino' && !e.o.points && e.o.manches > 1) { const l = suite(e.n).filter(j => e.victoires[j] === e.o.manches - 1), a = l.find(j => j && !(e.o.equipes && j === 2)); if (e.o.equipes ? l.length : l.length) x = a !== undefined && !e.victoires[0] ? `${qui(a).nom} est à une manche. Attention au cochon !` : l.includes(0) ? 'Encore une manche et c\'est gagné.' : `${qui(a).nom} est à une manche de gagner.`; }
   if (P.jeu === 'chinois' && e.o.donnes > 1 && e.donne === e.o.donnes) x = 'Dernière donne.'; if (P.jeu === 'belote' && !e.o.donnes && Math.max(...e.scores) >= e.o.cible - 110) x = e.scores[0] > e.scores[1] ? 'Encore un bon jeu et c\'est gagné.' : 'Ils sont tout près. Il faut les arrêter.'; if (x) toast(x, 2600);
+  if (P.jeu === 'domino' && x) { const a = suite(e.n).find(j => j && e.victoires[j] === e.o.manches - 1); if (a && e.victoires.includes(0)) plus(() => parle(a, 'cochon', .7), 700); } // celui qui va gagner chambre celui qui n'a rien
 }
 function prepare(avant) { // cache les cartes qui vont être distribuées
   const e = P.e; vue.distr = { avant, fin: null }; vue.cache = new Set(e.mains[0].filter(c => !avant?.[0].includes(c))); vue.nb = e.mains.map((m, j) => avant ? avant[j].length : 0);
@@ -224,15 +226,15 @@ function coup(m, v = .4) {
   const mains = /^prise|encheres/.test(e.phase) ? e.mains.map(x => x.slice()) : null, ev = J.joue(e, m); let att = 260; vue.der = { j, depuis, m, v };
   if (j === 0 && P.jeu === 'domino' && v > .6 && m.t !== undefined) { P.f.claques++; S.st.claques = (S.st.claques || 0) + 1; if (S.st.claques >= 50) grave('claque'); }
   for (const x of ev) {
-    if (x.t === 'carte') { SON.joue('carte'); }
-    if (x.t === 'pose') { const g = { douce: .45, normale: 1, forte: 1.35 }[S.r.claque], w = Math.min(1, v * g); vue.choc = w; plus(() => { SON.joue('pose', w); secoue(w); }, calme() ? 0 : 190 * RG()); if (w > .7) { if (!(Math.random() < .7 && chante(j)) && j) parle(j, 'claque', .6); } else if (j) parle(j, 'bon', .1); }
+    if (x.t === 'carte') { if (v > .7) plus(() => { SON.joue('pose', v * FORCE()); secoue(v * FORCE()); }, calme() ? 0 : 150 * RG()); else SON.joue('carte'); }
+    if (x.t === 'pose') { const w = Math.min(1, v * FORCE()); vue.choc = w; plus(() => { SON.joue('pose', w); secoue(w); }, calme() ? 0 : 190 * RG()); if (w > .7) { if (!(Math.random() < .7 && chante(j)) && j) parle(j, 'claque', .6); } else if (j) parle(j, 'bon', .1); }
     if (x.t === 'boude') { SON.joue('boude'); dit(j, 'Boudé !', true); vibre([20, 60, 20]); if (j) { humeur(j, 'triste'); plus(() => annonceBoude(j), 900 * Math.max(.5, RY())); } else { const q = placeGens()[Math.random() * (e.n - 1) | 0]; plus(() => parle(q, 'boudeToi', .5), 500); } att = 500; }
     if (x.t === 'pioche') { SON.joue('prend'); dit(j, 'Je pioche'); }
     if (x.t === 'dit') { SON.joue(x.fort ? 'fort' : 'clic'); const s = x.atout === undefined ? '' : ' ' + (x.atout < 4 ? enseigne(x.atout) : x.atout === 4 ? 'sans-atout' : 'tout-atout'); if (j) dit(j, x.x + s, x.fort); else if (x.fort) tampon(x.x); att = 620; }
     if (x.t === 'annonce') { const t = x.l.map(a => a.nom).join(' et '); plus(() => { dit(j, t, true, 2200); }, 500); if (x.l.some(a => a.t === 'carre') && j === 0) grave('carre'); att = 900; }
     if (x.t === 'redonne') { toast('Personne ne prend, on redistribue.'); P.avant = null; }
-    if (x.t === 'cartes') { SON.joue('pose', x.l.length > 3 ? .7 : .3); secoue(x.l.length > 3 ? .6 : .2); if (x.l.length === 5) dit(j, CHI.NOMS[x.q.k], j !== 0, 1500); else if (j) parle(j, 'bon', .08); if (j === 0) { if (['f', 'q', 'x'].includes(x.q.k)) P.f.gros++; if (x.q.k === 'x') grave('quinte'); if (e.phase !== 'jeu' && x.l.includes(51)) grave('pique2'); } att = 420; }
-    if (x.t === 'passe') { SON.joue('clic'); if (j) { if (Math.random() < .3) parle(j, 'passe'); else if (!$(`.jr[data-j="${j}"] .parole`)) dit(j, 'Passe', false, 900); } }
+    if (x.t === 'cartes') { const w = Math.min(1, Math.max(x.l.length > 3 ? .7 : .3, v > .7 ? v : 0) * FORCE()); SON.joue('pose', w); secoue(w); if (x.l.length === 5) dit(j, CHI.NOMS[x.q.k], j !== 0, 1500); else if (j) parle(j, 'bon', .08); if (j === 0) { if (['f', 'q', 'x'].includes(x.q.k)) P.f.gros++; if (x.q.k === 'x') grave('quinte'); if (e.phase !== 'jeu' && x.l.includes(51)) grave('pique2'); } att = 420; }
+    if (x.t === 'passe') { SON.joue('clic'); att = 90; if (j) { if (Math.random() < .3) parle(j, 'passe'); else if (!$(`.jr[data-j="${j}"] .parole`)) dit(j, 'Passe', false, 900); } }
     if (x.t === 'libre') { vue.ancien = null; att = 700; }
     if (x.t === 'dernier') { const q = j; plus(() => { if (q) { dit(q, P.jeu === 'domino' ? 'Plus qu\'un !' : 'Dernière carte !', true); humeur(q, 'content'); plus(() => parle(q, 'dernier', .4), 1200 * Math.max(.5, RY())); } }, 350); att = 700; }
     if (x.t === 'pli') { vue.pli = x.l; vue.pliG = x.j; vue.pliV = x.v; const ami = x.j % 2 === 0; if (x.v >= 25 && x.j) plus(() => parle(x.j, ami ? 'ami' : 'bon', .5), 400); }
@@ -242,7 +244,7 @@ function coup(m, v = .4) {
   const re = ev.some(x => x.t === 'redonne'), suite2 = mains && !e.o.contree && ev.some(x => x.t === 'atout');
   if (re || suite2) { const av = re ? null : mains; if (suite2) av[j].push(e.retourne); prepare(av); gardePartie(); dessine(); vue.der = null; return void plus(() => distribue(av, () => tour(avance, 350 * RY() + 60)), 650 * RY() + 150); }
   gardePartie(); dessine(); vue.der = null;
-  if (vue.pli) { plus(() => envole('+' + vue.pliV, vue.pliG % 2), 260 * RG()); if (S.r.pli === 3) { vue.suite = ramasse; clearTimeout(vue.tour); agir('<button class="btn petit" id="ramasse">Ramasser le pli</button>'); $('#ramasse').onclick = presse; return; } return tour(ramasse, RP() + 260 * RG()); }
+  if (vue.pli) { plus(() => envole('+' + vue.pliV, vue.pliG % 2), 260 * RG()); if (S.r.pli === 3) { vue.suite = ramasse; clearTimeout(vue.tour); agir('<button class="btn petit" id="ramasse">Ramasser le pli</button>'); $('#ramasse').onclick = presse; return; } /* un pli vide se ramasse vite, un gros pli se regarde */ return tour(ramasse, RP() * (vue.pliV < 5 ? .6 : vue.pliV < 15 ? .8 : 1) + 260 * RG()); }
   tour(avance, att * RY());
 }
 function rectMain(m) { const l = m.l || [m.c ?? m.t]; return l.map(c => vue.lance && vue.lance.c === c ? vue.lance.r : $(`#main [data-c="${c}"]`)?.getBoundingClientRect()); }
@@ -253,12 +255,19 @@ function avance() {
   if (tireSurge()) return;
   if (e.tour === 0) return tonTour();
   const n = P.forces[e.tour], j = e.tour; dessineGens(); if (e.phase !== 'range') agir('');
-  const t = pense(e, j, n);
-  tour(() => { if (vue.pause) return; const m = J.ia(e, n, caractere(j)), g = P.gens[j]; coup(m, g === 'wesley' ? .75 + Math.random() * .25 : g === 'edmond' ? .55 + Math.random() * .4 : .25 + Math.random() * .5); }, t);
+  const t = pense(e, j, n), t0 = performance.now();
+  plus(() => { const m = J.ia(e, n, caractere(j)); tour(() => { if (!vue.pause) coup(m, elan(e, j, m)); }, Math.max(0, t * (m.passe && P.jeu === 'chinois' ? .5 : 1) - (performance.now() - t0))); }, Math.min(280, t / 2)); // le temps de calcul est compris dans l'attente, et une passe se dit vite
+}
+function elan(e, j, m) { // avec quelle force la carte ou le domino tombe : on claque quand il y a de quoi
+  const g = P.gens[j], h = Math.random(), a = e.atout; let fort = false;
+  if (P.jeu === 'domino') fort = m.t !== undefined && (e.mains[j].length === 1 || DOM.TUILES[m.t][0] === DOM.TUILES[m.t][1] && h < .6);
+  else if (P.jeu === 'belote') fort = m.c !== undefined && e.phase === 'jeu' && BEL.estA(m.c, a) && (e.pli.length > 0 && !BEL.estA(e.pli[0].c, a) || ['V', '9'].includes(BEL.R[m.c & 7]) && h < .7);
+  else fort = m.l?.length === e.mains[j].length || m.l?.some(c => c >= 48) && h < .6;
+  return fort ? .8 + h * .2 : g === 'wesley' ? .55 + h * .35 : g === 'edmond' ? .4 + h * .3 : .2 + h * .4;
 }
 function pense(e, j, n) { // une évidence se joue vite, un vrai choix prend du temps, et chacun a son allure
   if (e.phase === 'range') return 120; const l = J.coups(e).length, seul = l === 1, dit = /^prise|encheres/.test(e.phase), base = seul ? 300 : dit ? 620 + Math.random() * 500 : 380 + Math.min(l, P.jeu === 'chinois' ? 14 : 8) * (P.jeu === 'chinois' ? 32 : 62) + (e.pli?.length === 0 || !e.table && P.jeu === 'chinois' ? 180 : 0);
-  return (base * (.7 + Math.random() * .65) + (seul ? 0 : n * 45) + (!seul && Math.random() < .07 ? 750 : 0)) * (caractere(j).pose || 1) * RY();
+  return (base * (.7 + Math.random() * .65) + (seul ? 0 : n * 45) + (!seul && Math.random() < .07 ? 750 : 0)) * (caractere(j).pose || 1) * (P.jeu === 'belote' && !dit ? .6 + .05 * e.mains[j].length : 1) * RY(); // à la belote, les derniers plis s'enchaînent
 }
 function tonTour() {
   const e = P.e; if (vue.sel?.length && e.phase === 'jeu') { const c = vue.sel; if (P.jeu !== 'chinois') { if (!J.coups(e).some(m => (m.t ?? m.c) === c[0])) vue.sel = []; } else if (e.table && !CHI.valide(e, c).ok) { const l = J.coups(e).filter(m => m.l && c.every(x => m.l.includes(x))).sort((a, b) => CHI.lit(a.l, e.o).f - CHI.lit(b.l, e.o).f); vue.sel = !l.length ? [] : e.table.q.n < 5 ? l[0].l.slice() : c; } } // un coup préparé en avance se garde tant qu'il peut aboutir
@@ -416,7 +425,7 @@ function finDonne() {
   } else if (P.jeu === 'domino') {
     delai = 1100; const mien = r.membres?.includes(0); gagne = !!mien; if (r.nulle) h = `<h2>Bloqué, égalité</h2><p>Plus personne ne peut jouer et les restes sont égaux. La manche est nulle.</p>`; else { if (!mien) f.perdues++; else if (r.bloque) { f.bloques++; stat('bloques', 5, 'bloque5'); } h = `<h2>${r.bloque ? 'Jeu bloqué' : 'Domino !'}</h2><p>${r.j ? qui(r.j).nom + ' gagne' : 'Tu gagnes'} la manche${r.bloque ? ' avec le plus petit reste' : ''}.</p>`; }
     h += `<table class="tab"><tr><th></th><th>Reste</th><th>${e.o.points ? 'Points' : 'Manches'}</th></tr>${suite(e.n).map(j => `<tr><td>${j ? qui(j).nom : 'Toi'}${e.o.equipes && j === 2 ? ' (avec toi)' : ''}</td><td>${r.s[j]}<span class="restes">${e.mains[j].map(t => dominoSVG(...DOM.TUILES[t], S.r.bois)).join('')}</span></td><td>${e.o.points ? e.totaux[j] : (r.avant || e.victoires)[j]}</td></tr>`).join('')}</table>`;
-    if (r.chire) { grave('chire'); h += '<p><b>Chiré !</b> Tout le monde a gagné au moins une manche : plus de cochon possible, on repart à zéro.</p>'; tampon('Chiré !'); } else if (r.bloque) tampon('Bloqué !');
+    if (r.chire) { grave('chire'); h += '<p><b>Chiré !</b> Tout le monde a gagné au moins une manche : plus de cochon possible, on repart à zéro.</p>'; tampon('Chiré !'); } else if (r.bloque) tampon('Bloqué !'); else if (!e.cochons?.length) tampon('Domino !');
     if (fin) { vue.cochon = e.cochons; const c = e.cochons.filter(j => j && !(e.o.equipes && j === 2)); if (e.cochons.length) { SON.joue('groin'); tampon('Cochon !'); delai = 1700; const g = suite(e.n).find(j => j && !e.cochons.includes(j)); if (g) plus(() => parle(g, 'cochon', 1, true), 500); } if (mien) { f.cochons = c.length; if (c.length) { grave('cochon1'); S.st.cochons = (S.st.cochons || 0) + c.length; if (S.st.cochons >= 10) grave('cochon10'); if (c.length > 1 && !e.o.equipes) grave('doublecochon'); } } else if (e.cochons.includes(0)) { grave('cochonmoi'); S.st.cochonMoi = (S.st.cochonMoi || 0) + 1; } }
   } else if (e.o.variante === 'treize') { delai = 700 + 3300 * RY(); gagne = r.s[0] > 0; const t = r.duels.filter(d => (d.a === 0 && d.l.every(x => x > 0)) || (d.b === 0 && d.l.every(x => x < 0))).length; f.triples += t; if (t === e.n - 1 && e.n > 2) grave('grandchelem'); h = `<h2>${r.s[0] > 0 ? 'Bien rangé' : r.s[0] < 0 ? 'Mal servi' : 'Match nul'}</h2>${tabScores(e, r)}`; }
   else { delai = 900; gagne = r.j === 0; if (r.j === 0 && r.restes.some(m => m.length >= 10)) grave('treize'); h = `<h2>${r.j ? qui(r.j).nom + ' finit en premier' : 'Tu finis en premier'}</h2>${tabScores(e, r, ' cartes')}`; }
@@ -483,13 +492,13 @@ function pause() {
   if ($('#annule')) $('#annule').onclick = () => { const a = P.avant; P.e = a.e; P.f = a.f; P.coups = a.coups; P.f.conseils++; P.avant = null; vue = { gravees: vue.gravees, lus: vue.lus }; gardePartie(); reprise(); };
 }
 function feuilleRythme() {
-  suspend(); const f = () => { feuille(`<h2>Rythme et son</h2>${reglesRythme()}${inter('Son', '', 'son', !S.r.muet)}<div class="actions"><button class="btn" id="reprend">Continuer</button></div>`, true); brancheRythme(f); $('[data-i=son]').onclick = () => { S.r.muet = !S.r.muet; SON.regle(); garde(); f(); }; $('#reprend').onclick = reprise; }; f();
+  suspend(); const f = () => { feuille(`<h2>Rythme et son</h2>${reglesRythme()}${inter('Son', '', 'son', !S.r.muet)}${inter('Musique', 'Un zouk lent, en fond', 'mus', S.r.musique)}<div class="actions"><button class="btn" id="reprend">Continuer</button></div>`, true); brancheRythme(f); $('[data-i=son]').onclick = () => { S.r.muet = !S.r.muet; SON.regle(); garde(); f(); }; $('[data-i=mus]').onclick = () => { S.r.musique = S.r.musique ? 0 : 35; SON.regle(); garde(); f(); }; $('#reprend').onclick = reprise; }; f();
 }
 function bref(jeu, o, depuisPause) { const k = jeu === 'chinois' ? (o?.variante === 'treize' ? 'treize' : 'course') : jeu === 'belote' && o?.contree ? 'contree' : jeu; fermeFeuille(); feuille(`<h2>${BREF[k][0]}</h2><ul class="puces">${BREF[k][1].map(x => `<li>${x}</li>`).join('')}</ul><div class="actions"><button class="btn" id="vu">${depuisPause ? 'Retour' : bi('jwe', 'On joue')}</button></div>`, true); $('#vu').onclick = () => { fermeFeuille(); if (depuisPause) pause(); else debutDonne(); }; }
 function feuille(h, ferme) { fermeFeuille(); const v = document.createElement('div'); v.className = 'voile'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.innerHTML = `<div class="feuille">${h}</div>`; ($('#jeu') || $('#app')).append(v); v.onclick = ev => { if (ev.target.closest('[data-ferme]') || (!ferme && ev.target === v && !$('#suivante'))) fermeFeuille(); }; tiroir = v; v.querySelector('.btn')?.focus({ preventScroll: true }); }
 const fermeFeuille = () => { tiroir?.remove(); tiroir = null; };
 function confettis() { if (calme()) return; const d = document.createElement('div'); d.className = 'confetti'; d.innerHTML = suite(70).map(i => `<i style="left:${Math.random() * 100}%;background:${['#ffb321', '#e0302a', '#17908e', '#fff3d6', '#c46bd1'][i % 5]};--x:${Math.random() * 160 - 80}px;--r:${Math.random() * 1400 - 700}deg;animation-duration:${1.6 + Math.random() * 2}s;animation-delay:${Math.random() * .7}s"></i>`).join(''); ($('#jeu') || $('#app')).append(d); setTimeout(() => d.remove(), 4800); }
-document.addEventListener('visibilitychange', () => { if (document.hidden && ecranActuel === 'table' && P && !vue.pause && !tiroir && ['jeu', 'range', 'prise1', 'prise2', 'encheres'].includes(P.e.phase)) pause(); });
+document.addEventListener('visibilitychange', () => { if (SON.ouvert()) SON.demarre(); if (document.hidden && ecranActuel === 'table' && P && !vue.pause && !tiroir && ['jeu', 'range', 'prise1', 'prise2', 'encheres'].includes(P.e.phase)) pause(); });
 let largeur = 0; addEventListener('resize', () => { if (ecranActuel === 'table' && P) { clearTimeout(largeur); largeur = setTimeout(() => { if (!P) return; lachePrise(); if (vue.distr) finDistr(true); cale(); vue.sig = ''; dessine(); cale(); if (aToi() && P.jeu === 'chinois' && P.e.phase === 'jeu') boutonsCourse(); if (aToi() && P.jeu === 'domino' && vue.sel?.length) cibles(vue.sel[0]); }, 120); } });
 // Un garde-fou : si plus rien n'est prévu alors que ce n'est pas au joueur, la partie repart
 setInterval(() => { if (ecranActuel === 'table' && P && !P.fini && !vue.pause && !tiroir && !document.hidden && !minuteries.length && !aToi() && !$('.surge') && !(vue.pli && S.r.pli === 3)) { vue.arret = (vue.arret || 0) + 1; if (vue.arret > 1) { vue.arret = 0; vue.pli = vue.distr = null; vue.compte = 0; dessine(); avance(); } } else if (vue) vue.arret = 0; }, 1500);

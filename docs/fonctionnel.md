@@ -144,7 +144,7 @@ La partie du jour utilise le hasard pur : les donnes sont les mêmes pour tout l
 |---|---|
 | Tableau du haut | le total de chacun, le jeu en cours et l'objectif. Le toucher ouvre le détail donne par donne |
 | Bouton en haut à gauche | pause, règles, dernier coup à rejouer, retour |
-| Bouton en haut à droite | les quatre vitesses, la musique et les bruits |
+| Bouton en haut à droite | les vitesses, le temps de lecture, le son et la musique |
 | Au milieu | la chaîne, le pli ou la combinaison à battre, avec sa valeur en clair |
 | En bas | la main. Ce qui ne se joue pas est grisé |
 | Bouton d'aide | un conseil, avec sa raison |
@@ -180,7 +180,9 @@ Ils jouent avec les habitudes d'une vraie table :
 - **Contrée** : ils soutiennent l'annonce de leur partenaire et coinchent quand le contrat d'en face leur semble trop haut.
 - **Poker chinois** : ils gardent leurs 2 quand une carte plus petite suffit et déduisent d'une passe ce que l'autre n'a pas.
 
-Chaque personnage ajoute son caractère. Naomie a la meilleure mémoire, Jordan oublie, Wesley ose tout, Stacy reste prudente. Fabrice retient de mieux en mieux au fil des parties. L'allure change aussi : Sergino et M. Edmond prennent leur temps, Wesley répond aussitôt. Un coup évident se joue plus vite qu'un vrai choix.
+Chaque personnage ajoute son caractère. Naomie a la meilleure mémoire, Jordan oublie, Wesley ose tout, Stacy reste prudente. Fabrice retient de mieux en mieux au fil des parties. L'allure change aussi : Sergino et M. Edmond prennent leur temps, Wesley répond aussitôt. Un coup évident ou une passe se joue plus vite qu'un vrai choix, et les derniers plis de belote s'enchaînent.
+
+On claque quand il y a de quoi : le dernier domino, un double, une coupe, le valet ou le neuf d'atout, un 2. Au domino, celui qui est à une manche de gagner chambre celui qui n'en a aucune.
 
 ## Les autres modes
 
@@ -190,7 +192,7 @@ Chaque personnage ajoute son caractère. Naomie a la meilleure mémoire, Jordan 
 
 ## Les gravures
 
-Trente récompenses se gravent sur la table du fond.
+Les récompenses se gravent sur la table du fond.
 
 | Gravure | Condition |
 |---|---|
@@ -258,7 +260,7 @@ Trente récompenses se gravent sur la table du fond.
 | Qui donne au poker chinois | le perdant, le gagnant, ou chacun son tour |
 | Battre et couper à mon tour | oui ou non |
 | Décor | automatique ou l'une des sept ambiances |
-| Musique | volume |
+| Musique | volume, coupée au départ |
 | Bruits de table | volume |
 | Tout couper | oui ou non |
 | Vibrations | oui ou non |

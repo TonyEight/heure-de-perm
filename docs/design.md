@@ -117,7 +117,7 @@ Les polices sont incluses dans la page. Les titres s'écrivent en minuscules ave
 | Moment | Effet |
 |---|---|
 | Distribution | les cartes partent du donneur une à une. La durée se règle |
-| Domino lancé | plus le geste est rapide, plus la table tremble |
+| Domino ou carte lancés | plus le geste est rapide, plus la table tremble. Les camarades claquent leurs beaux coups |
 | Pli gagné | les points montent vers le tableau |
 | Le surgé arrive | tout s'arrête, une barre donne le temps de cacher le jeu |
 | Victoire | confettis, à la fin d'une partie seulement |
@@ -126,7 +126,7 @@ Toucher la table accélère ce qui est en cours. Le réglage "Animations" et cel
 
 ## Le son
 
-Le navigateur fabrique tous les sons, sans fichier : claque du domino, sonnerie, clés du surgé, pluie sur les tôles, grognement du cochon. La musique est un zouk lent écrit pour le jeu, avec un rythme de tibwa. Musique et bruits se règlent séparément.
+Le navigateur fabrique tous les sons, sans fichier : claque du domino, sonnerie, clés du surgé, pluie sur les tôles, grognement du cochon. La musique est un zouk lent écrit pour le jeu, avec un rythme de tibwa. La musique est coupée au départ et s'allume d'un toucher, avec le bouton en haut à droite de la table.
 
 ## Lisibilité et confort
 

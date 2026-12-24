@@ -21,14 +21,14 @@
 
 | Sujet | Choix |
 |---|---|
-| Livrable | un fichier `index.html` d'environ 450 Ko, polices comprises |
+| Livrable | un fichier `index.html` d'environ 460 Ko, polices comprises, 194 Ko une fois compressé |
 | Langage | HTML, CSS et JavaScript sans bibliothèque ni étape de compilation |
 | Dessins | SVG écrits par le code : cartes, dominos, visages, décors, pictogrammes |
 | Sons | créés par le navigateur (Web Audio), sans fichier |
 | Construction | un script Python 3, bibliothèque standard seule |
 | Mémoire | `localStorage`, clé `heure-de-perm` |
 | Réseau | aucune requête pendant le jeu, sauf la mise en cache de la page en ligne |
-| Navigateurs | versions récentes. Testé avec Chromium, et avec Firefox et WebKit sur ordinateur |
+| Navigateurs | à partir de Safari 14.1, Chrome 87 et Firefox 79. Testé avec Chromium, et avec Firefox et WebKit sur ordinateur |
 
 ## Architecture
 
@@ -136,7 +136,7 @@ Il ne lit jamais les mains réelles. Le [test des moteurs](tests.md) mesure la d
 
 - `jeJoue()` reçoit tous les coups du joueur et écarte les appuis en double, en retard ou interdits.
 - `coup()` applique un coup, joue les sons et lance les répliques.
-- `pense()` donne le temps de réflexion, selon la difficulté du choix et le personnage.
+- `pense()` donne le temps de réflexion, calcul compris, selon la difficulté du choix et le personnage. `elan()` dit avec quelle force la carte ou le domino tombe.
 - `prise` suit la carte tenue sous le doigt, même si l'écran se redessine.
 - Deux garde-fous relancent la partie : l'un après une erreur, l'autre si plus aucun tour n'est prévu.
 - `tour()` programme le prochain tour. Un seul attend à la fois, même en jouant très vite.
@@ -180,7 +180,7 @@ Tout tient dans un objet `S`, enregistré sous la clé `heure-de-perm`.
 
 ## Le son
 
-`son.js` fabrique chaque bruit avec des oscillateurs et du bruit filtré. La musique se programme par petits morceaux d'avance, ce qui évite les trous. Le son démarre au premier toucher, comme les navigateurs le demandent.
+`son.js` fabrique chaque bruit avec des oscillateurs et du bruit filtré. La musique se programme par petits morceaux d'avance, ce qui évite les trous. Le son démarre au premier toucher, comme les navigateurs le demandent. Il se met en veille quand la page est cachée, quand tout est coupé, ou après 15 secondes sans bruit ni musique.
 
 ## Le hors réseau
 
@@ -213,7 +213,7 @@ Pour une autre adresse, changer celle des balises `og:` dans `build/gabarit.html
 | Ajouter une phrase en créole | suivre [Ajouter ou corriger une phrase](creole.md#ajouter-ou-corriger-une-phrase) |
 | Changer la force d'un niveau | le cinquième argument de `N(...)`, de 0 à 4 |
 | Ajouter une gravure | une ligne dans `GRAVURES`, un tracé dans `COUTEAU`, un appel à `grave()` |
-| Refaire les images | `node tests/images.js` |
+| Refaire les images | `node tests/images.js`, puis réduire les icônes à 128 couleurs. Le test de documentation refuse un ensemble trop lourd |
 
 ## Choix assumés et dette
 

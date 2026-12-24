@@ -37,25 +37,23 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 |---|---|
 | Domino | à deux avec pioche, à trois, à quatre, ou deux contre deux |
 | Belote | classique ou contrée, annonces, sans-atout, tout-atout, coinche |
-| Poker chinois | la course, de deux à quatre joueurs. Le treize, l'autre jeu du même nom, se joue en partie libre |
-| Niveaux | 60, sur trois années, avec coefficients et petit plus à tenter |
-| Autres modes | partie libre réglable, tournoi du foyer, partie du jour |
-| Adversaires | 14 personnages avec leur caractère, 5 forces. Ils ne voient jamais les cartes cachées |
-| Mélange | cartes ramassées, battues et coupées comme à une vraie table, ou hasard pur |
-| Créoles de Guyane, de Guadeloupe et de Martinique | 422 phrases et proverbes, avec leurs sources |
-| À collectionner | 38 gravures sur la table, 14 dédicaces, 102 proverbes et 24 devinettes, à réunir dans les trois langues |
-| À personnaliser | visage, dos des cartes, bois des dominos, nappe, décor, sons, quatre vitesses, taille du texte |
+| Poker chinois | la course, de deux à quatre joueurs, et le treize en partie libre |
+| Niveaux | 60, avec coefficients et petit plus à tenter |
+| Autres modes | partie libre, tournoi du foyer, partie du jour |
+| Adversaires | 14 personnages, 5 forces. Ils ne voient jamais les cartes cachées |
+| Créole | 422 phrases et proverbes, avec leurs sources |
+| À collectionner | 38 gravures, 14 dédicaces, 102 proverbes et 24 devinettes |
+| À personnaliser | visage, cartes, dominos, nappe, décor, sons, vitesses, taille du texte |
 
 ## Jouer
 
 - **En ligne**, sur téléphone ou ordinateur : [tonyeight.github.io/heure-de-perm](https://tonyeight.github.io/heure-de-perm/). Après une première visite, le jeu marche aussi sans réseau et peut s'ajouter à l'écran d'accueil.
 - **Avec un fichier**, sur ordinateur : télécharger [`index.html`](index.html) et l'ouvrir dans un navigateur. Tout est dedans : dessins, polices, sons, adversaires.
 
-## Vie privée
+## Vie privée et sobriété
 
-- La progression reste sur l'appareil. Il n'y a ni compte, ni cookie, ni mesure d'audience.
-- Le jeu ne contacte aucun service. Seul l'hébergeur de la page, s'il y en a un, voit une visite.
-- Le prénom est facultatif. Il quitte l'appareil seulement si on copie sa progression ailleurs.
+- La progression reste sur l'appareil, le prénom est facultatif. Il n'y a ni compte, ni cookie, ni mesure d'audience, ni service tiers.
+- Une première visite pèse moins de 280 Ko, et le jeu ne demande plus rien au réseau ensuite. Les choix suivent le référentiel officiel, voir [Écoconception](docs/ecoconception.md).
 
 ## Documentation
 
@@ -66,6 +64,7 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 | [Documentation fonctionnelle](docs/fonctionnel.md) | ce que fait le jeu : écrans, règles, notes, réglages |
 | [Documentation technique](docs/technique.md) | comment il est construit, et comment le modifier |
 | [Réalisme](docs/realisme.md) | règles vérifiées, habitudes des adversaires et difficulté mesurées |
+| [Écoconception](docs/ecoconception.md) | ce que le jeu consomme, et les critères du RGESN appliqués |
 | [Tests](docs/tests.md) | ce qui est vérifié, et comment lancer les tests |
 | [Sources et licences](docs/licences.md) | d'où viennent les règles et les textes, et ce que l'on peut en faire |
 | [Journal des changements](CHANGELOG.md) | ce qui a changé, et quand |
