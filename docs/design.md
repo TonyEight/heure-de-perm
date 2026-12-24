@@ -124,6 +124,10 @@ Les polices sont incluses dans la page. Les titres s'écrivent en minuscules ave
 
 Toucher la table accélère ce qui est en cours. Le réglage "Animations" et celui du système coupent tout mouvement décoratif.
 
+## L'icône
+
+Un pique griffonné au stylo bleu sur une feuille de cours, dont les aiguilles donnent l'heure : le lycée, les cartes et la perm en un seul dessin. Elle évite les clichés du genre, le domino rayonnant et le palmier au couchant, et reste lisible en tout petit. Le dessin remplit le carré, et tient dans le rond d'Android.
+
 ## Le son
 
 Les dominos, la table, les clés, la cloche, le cochon et la pluie viennent de [vrais enregistrements](licences.md#les-enregistrements). Le navigateur calcule les bruits de cartes et la musique :

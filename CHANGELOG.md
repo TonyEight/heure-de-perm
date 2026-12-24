@@ -15,6 +15,8 @@ Première version complète.
 
 ### Dernières améliorations
 
+- **Icône** : un pique au stylo bleu sur une feuille de cours, qui donne l'heure.
+- **Installation** : proposée après une première partie, en un geste quand le navigateur le permet, sinon avec les étapes de l'appareil. La progression se copie et se recolle dans le jeu installé.
 - **Sons** : les cartes sont refaites d'après le papier. Dominos, coups sur la table, clés, cloche, cochon et pluie viennent maintenant de vrais enregistrements libres. Ils viennent du côté de celui qui joue. Les cartes claquées ne font plus un bruit de domino.
 - **Bruits et musique** : deux interrupteurs séparés, sur l'accueil et pendant la partie.
 - **Rythme** : moins d'attente entre deux tours. Une passe se dit vite, un pli sans points se ramasse vite, les derniers plis s'enchaînent.

@@ -39,7 +39,7 @@ Chaque fichier peut aussi se lancer seul, par exemple `node creole.js` après un
 | `fluidite.js` | rien ne dépasse ni ne se cache sur six tailles d'écran, la main et les visages bougent sans être reconstruits, "Compléter", masak, la table répond après "Rejouer" |
 | `session.js` | une session entière par les seuls boutons visibles : inscription, trois niveaux, parties libres quittées, reprises et rejouées, partie du jour, tournoi |
 | `creole.js` | chaque phrase tient dans sa bulle sur quatre formats d'écran, mêmes rubriques dans les trois langues sans mot de la voisine, fréquence selon le réglage, temps de lecture, indices et explications des devinettes, traduction, chiffres chantés, collections séparées, reprise des anciennes sauvegardes, source expliquée pour chaque phrase |
-| `horsligne.js` | le jeu redémarre serveur coupé, progression comprise, même après la visite d'une page de documentation. L'aide à l'installation s'affiche |
+| `horsligne.js` | le jeu redémarre serveur coupé, progression comprise, même après la visite d'une page de documentation. L'installation est proposée au bon moment, avec les étapes de chaque appareil, et une progression copiée se reprend |
 | `documentation.js` | liens, images et titres existants, contenu du jeu cité, typographie, absence de données privées, budget de poids |
 
 ## Les outils
@@ -48,7 +48,7 @@ Chaque fichier peut aussi se lancer seul, par exemple `node creole.js` après un
 |---|---|
 | `ecrans.js` | photographie les écrans pour les relire : `node ecrans.js dossier tel`. Formats : `tel`, `ordi`, `petit` |
 | `navigateurs.js` | joue les cinq formules dans Firefox ou WebKit, le moteur de Safari : `node navigateurs.js firefox`. Il faut le pilote du navigateur, comme indiqué en tête du fichier |
-| `images.js` | refait les images de la documentation et les icônes |
+| `images.js` | refait les images de la documentation et les icônes. `node tests/images.js icones` ne refait que les icônes |
 
 ## Ce qui reste à la main
 

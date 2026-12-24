@@ -271,7 +271,20 @@ Les récompenses se gravent sur la table du fond.
 | Le surgé | fait ses rondes ou en réunion |
 | Temps pour cacher le jeu | normal ou long |
 
-La nappe, le dos des cartes et le bois des dominos se choisissent dans le carnet, onglet "Ma table". La progression se copie en texte pour changer d'appareil. En ligne, l'écran explique aussi comment installer le jeu sur un téléphone.
+La nappe, le dos des cartes et le bois des dominos se choisissent dans le carnet, onglet "Ma table". La progression se copie en texte pour changer d'appareil.
+
+### Installer le jeu
+
+Après une première partie, l'accueil propose d'installer le jeu. Une croix retire cette ligne pour de bon, et le bouton reste dans les réglages. L'aide n'apparaît que sur le site.
+
+| Situation | Ce qui se passe |
+|---|---|
+| Le navigateur sait installer | un seul geste, puis sa confirmation |
+| iPhone et iPad | les étapes, avec le dessin de chaque bouton. La progression se copie d'abord, car le jeu installé démarre à zéro |
+| Android, Mac, ordinateur | les étapes de cet appareil |
+| Lien ouvert dans une autre application, comme Instagram | l'adresse à copier, et le navigateur où l'ouvrir |
+
+"J'ai déjà une progression", sur le premier écran d'un nouvel appareil, recolle une progression copiée ailleurs.
 
 ## Règles retenues et variantes
 

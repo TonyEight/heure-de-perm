@@ -10,5 +10,13 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png',
   s.closeAllConnections(); await new Promise(ok => s.close(ok)); await c.setOffline(true);
   await p.goto(u); await p.waitForSelector('#an'); const nom = await p.evaluate(() => S.nom); const q = await c.newPage(); await q.goto(u + '?x=1'); await q.waitForSelector('#an');
   await p.evaluate(() => vers('reglages')); if (!(await p.textContent('.ecran')).includes('Sur ton écran d\'accueil')) err.push('aide à l\'installation absente');
+  // l'installation : l'invitation attend une première partie, le navigateur installe d'un geste s'il sait le faire, et la croix la retire
+  const inv = () => p.evaluate(() => { vers('accueil'); return !!document.querySelector('#invite'); }), dit = (c, m) => { if (!c) err.push(m); };
+  dit(!await inv(), 'invitation avant la première partie'); await p.evaluate(() => { S.st.domino = { j: 1, g: 1 }; S.notes = { 0: { n: 15, b: 0 } }; garde(); }); dit(await inv(), 'invitation absente');
+  dit(await p.evaluate(async () => { let n = 0; invite = { prompt: async () => { n++; } }; document.querySelector('#inst').click(); await 0; return n === 1 && !tiroir; }), 'le geste du navigateur ne part pas');
+  const guide = await p.evaluate(() => ['ios', 'android', 'mac', 'ordi', 'firefox', 'bulle', 'bulleios'].filter(a => { guideInstall(a); return document.querySelectorAll('.etapes li').length < 2; })); dit(!guide.length, 'étapes absentes : ' + guide);
+  const UA = { ios: ['iPhone Safari', 5], bulleios: ['iPhone Instagram', 5], android: ['Android Chrome', 5], mac: ['Macintosh Safari', 0], ordi: ['Windows Chrome', 0], firefox: ['Windows Firefox', 0] }; for (const k in UA) dit(await p.evaluate(x => appareil(...x), UA[k]) === k, 'appareil mal reconnu : ' + k); dit(await p.evaluate(() => appareil('Macintosh Safari', 5)) === 'ios', 'iPad mal reconnu');
+  const texte = await p.evaluate(() => { const t = exporte(); S = VIDE(); garde(); vers('accueil'); return t; }); await p.click('#deja'); await p.click('#colle'); await p.fill('#imp', texte); await p.click('#impb'); dit(await p.evaluate(() => S.nom === 'Test' && S.notes[0].n === 15), 'progression recollée perdue');
+  await p.click('#pasinst'); dit(!await inv(), 'invitation revenue après la croix');
   console.log(nom === 'Test' && !err.length ? 'hors ligne : OK, progression gardée' : 'hors ligne : ÉCHEC ' + nom + err.join()); if (nom !== 'Test' || err.length) process.exitCode = 1; await b.close();
 })().catch(e => { console.error(e); process.exit(1); });

@@ -21,7 +21,7 @@
 
 | Sujet | Choix |
 |---|---|
-| Livrable | un fichier `index.html` d'environ 520 Ko, polices et sons compris, 227 Ko une fois compressé |
+| Livrable | un fichier `index.html` d'environ 530 Ko, polices et sons compris, 230 Ko une fois compressé |
 | Langage | HTML, CSS et JavaScript sans bibliothèque ni étape de compilation |
 | Dessins | SVG écrits par le code : cartes, dominos, visages, décors, pictogrammes |
 | Sons | Web Audio : cartes et musique calculées, autres bruits montés à partir de sept secondes d'enregistrements |
@@ -79,11 +79,13 @@ flowchart LR
 | `build/code/visages.js` | têtes, coiffures, hauts, accessoires |
 | `build/code/son.js` | bruits et musique |
 | `build/code/table.js` | la table de jeu, le surgé, la note |
+| `build/code/installe.js` | installation sur l'écran d'accueil et reprise d'une progression |
 | `build/code/ui.js` | écrans, mémoire, réglages |
+| `build/icone.svg` | dessin de l'icône |
 | `index.html` | la page produite |
 | `sw.js` | jeu hors réseau |
 | `perm.webmanifest` | installation sur l'écran d'accueil |
-| `icone-192.png`, `icone-512.png`, `icone-ronde.png` | icônes, produites par `tests/images.js` |
+| `icone-192.png`, `icone-512.png`, `icone-ronde.png` | icônes, produites par `node tests/images.js icones` à partir de `build/icone.svg` |
 
 ## Construire le jeu
 
@@ -177,6 +179,7 @@ Tout tient dans un objet `S`, enregistré sous la clé `heure-de-perm`.
 | `jours`, `tournoi` | partie du jour et tournoi |
 | `partie` | partie en cours |
 | `lu`, `inscrit` | règles déjà montrées, fiche remplie |
+| `pasInstall` | 1 quand le jeu est installé ou que la proposition a été fermée |
 
 `lit()` contrôle une sauvegarde, `rajeunit()` convertit les anciennes et `complete()` ajoute les champs qui manquent. Une nouvelle version garde donc la progression.
 
@@ -223,7 +226,7 @@ Pour une autre adresse, changer celle des balises `og:` dans `build/gabarit.html
 | Changer la force d'un niveau | le cinquième argument de `N(...)`, de 0 à 4 |
 | Ajouter un bruit | une ligne dans `RECETTE` et son volume dans `FORT`, puis `SON.joue('nom')` |
 | Ajouter une gravure | une ligne dans `GRAVURES`, un tracé dans `COUTEAU`, un appel à `grave()` |
-| Refaire les images | `node tests/images.js`, puis réduire les icônes à 128 couleurs. Le test de documentation refuse un ensemble trop lourd |
+| Refaire les images | `node tests/images.js`, puis réduire les icônes à 64 couleurs. Le test de documentation refuse un ensemble trop lourd |
 
 ## Choix assumés et dette
 
