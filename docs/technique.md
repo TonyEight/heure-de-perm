@@ -186,20 +186,22 @@ Tout tient dans un objet `S`, enregistré sous la clé `heure-de-perm`.
 
 - Ouvert comme un fichier, le jeu n'a besoin de rien.
 - Mis en ligne, `sw.js` garde une copie de la page, du manifeste et des icônes. Le réseau passe en premier, et la copie prend le relais après 2,5 secondes ou en cas d'échec.
-- Une page reçue coupée ne remplace jamais la copie.
+- Une page reçue coupée ne remplace jamais la copie. Les autres pages du site, comme cette documentation, n'y touchent pas.
 
 ## Sécurité et vie privée
 
 - Aucun appel à un service, aucune bibliothèque distante, aucune mesure d'audience.
 - Le prénom est limité à 14 signes. Les signes spéciaux sont retirés à la saisie, puis neutralisés à l'affichage.
-- Une progression collée est contrôlée avant d'être acceptée. Mieux vaut coller seulement la sienne.
+- Une progression collée perd les signes qui permettraient d'y glisser du code. `confort.js` le vérifie.
 - Le dépôt ne contient ni adresse, ni clé, ni chemin personnel. Le test `documentation.js` le vérifie.
 
 ## Mettre en ligne
 
 N'importe quel hébergement de fichiers en HTTPS convient. Il faut `index.html`, `sw.js`, `perm.webmanifest` et les trois icônes, dans le même dossier.
 
-Avec GitHub Pages : ouvrir "Settings", "Pages", choisir la branche `main` et le dossier racine. Un compte gratuit exige pour cela un dépôt public.
+Avec GitHub Pages : ouvrir "Settings", "Pages", choisir la branche `main` et le dossier racine. Un compte gratuit exige pour cela un dépôt public. Ensuite, chaque envoi sur `main` met le jeu à jour pour tout le monde : lancer les tests avant.
+
+Pour une autre adresse, changer celle des balises `og:` dans `build/gabarit.html`, puis celle du README.
 
 ## Recettes de modification
 

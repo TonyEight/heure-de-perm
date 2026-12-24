@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="docs/images/banniere.png" width="100%" alt="Heure de perm : belote, domino et poker chinois à la table du fond. Quatre lycéens autour d'une table, au coucher du soleil, dans une cour de Guyane.">
+  <img src="docs/images/banniere.jpg" width="100%" alt="Heure de perm : belote, domino et poker chinois à la table du fond. Quatre lycéens autour d'une table, au coucher du soleil, dans une cour de Guyane.">
+</p>
+
+<p align="center">
+  <a href="https://tonyeight.github.io/heure-de-perm/"><img src="docs/images/jouer.png" width="260" alt="Jouer maintenant"></a>
 </p>
 
 **Heure de perm** ramène à la table du fond, dans la cour d'un lycée de Guyane au début des années 2000. Le prof est absent, le manguier fait de l'ombre, quelqu'un sort un jeu de cartes. On y joue à la belote, au domino et au poker chinois contre toute une classe, jusqu'au bac.
@@ -7,7 +11,7 @@
 Le jeu est en français et en créole guyanais. Un réglage le fait passer en créole guadeloupéen ou martiniquais. Il se joue seul, sans réseau, sans compte et sans publicité.
 
 <p align="center">
-  <img src="docs/images/ecrans.png" width="100%" alt="Quatre écrans du jeu : une partie de domino à trois, un pli de belote, une donne de poker chinois et l'agenda des niveaux notés sur 20.">
+  <img src="docs/images/ecrans.jpg" width="100%" alt="Quatre écrans du jeu : une partie de domino à trois, un pli de belote, une donne de poker chinois et l'agenda des niveaux notés sur 20.">
 </p>
 
 ## Ce qu'on peut y faire
@@ -22,7 +26,7 @@ Le jeu est en français et en créole guyanais. Un réglage le fait passer en cr
 ## La classe
 
 <p align="center">
-  <img src="docs/images/classe.png" width="100%" alt="Les quatorze personnages : Naomie, Wesley, Mei-Lin, Jordan, Fabrice, Rosângela, Tou, Sergino, Kadi, Stacy, M. Edmond, Tatie Georgette, M. Blaise et le touloulou.">
+  <img src="docs/images/classe.jpg" width="100%" alt="Les quatorze personnages : Naomie, Wesley, Mei-Lin, Jordan, Fabrice, Rosângela, Tou, Sergino, Kadi, Stacy, M. Edmond, Tatie Georgette, M. Blaise et le touloulou.">
 </p>
 
 Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe ton as entre deux sandwichs, un surveillant qui confisque les cartes, et un touloulou dont personne ne connaît le nom. Chacun a son caractère, et signe ton agenda quand tu le connais mieux.
@@ -44,8 +48,8 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 
 ## Jouer
 
-- **Avec un fichier** : télécharger [`index.html`](index.html) et l'ouvrir dans un navigateur. Tout est dedans : dessins, polices, sons, adversaires.
-- **Comme une application** : mettre le dossier en ligne, ouvrir la page une fois, puis l'ajouter à l'écran d'accueil. Elle marche ensuite sans réseau. La marche à suivre se trouve dans [Mettre en ligne](docs/technique.md#mettre-en-ligne).
+- **En ligne**, sur téléphone ou ordinateur : [tonyeight.github.io/heure-de-perm](https://tonyeight.github.io/heure-de-perm/). Après une première visite, le jeu marche aussi sans réseau et peut s'ajouter à l'écran d'accueil.
+- **Avec un fichier**, sur ordinateur : télécharger [`index.html`](index.html) et l'ouvrir dans un navigateur. Tout est dedans : dessins, polices, sons, adversaires.
 
 ## Vie privée
 
@@ -83,7 +87,9 @@ Il faut Python 3.9 ou plus récent, sans rien installer d'autre.
 
 ## Signaler une erreur
 
-Une règle qui ne correspond pas à ta table, une phrase de créole qui sonne faux, un bouton qui ne répond pas : ouvrir un ticket dans l'onglet "Issues", avec le jeu concerné et ce qui était attendu. Retirer tout prénom des captures.
+Une règle qui ne correspond pas à ta table, une phrase de créole qui sonne faux, un bouton qui ne répond pas : ouvrir un ticket dans l'onglet "Issues", avec le jeu concerné et ce qui était attendu. Les tickets sont publics : retirer tout prénom des captures.
+
+Le créole attend encore des relectures, en Guyane, en Guadeloupe et en Martinique. La page [À relire](docs/creole.md#à-relire) liste les phrases incertaines, et chaque correction est bienvenue.
 
 ## Licences
 

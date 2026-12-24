@@ -4,6 +4,13 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-24
 
+### Prêt pour l'ouverture
+
+- **Progression collée** : un texte piégé ne peut plus faire exécuter de code au jeu.
+- **Hors réseau** : visiter une page de documentation sur le site ne remplace plus le jeu gardé en mémoire.
+- **Installation** : en ligne, les réglages expliquent comment mettre le jeu sur l'écran d'accueil.
+- **Partage** : un lien envoyé affiche le titre, une description et la bannière. La licence et l'adresse du code figurent dans le jeu.
+
 ### Trois créoles, trois collections
 
 - **Créole de la table** : la Guyane par défaut, la Guadeloupe et la Martinique au choix, dans les réglages ou dans le carnet. Tout suit : répliques, boutons, conte, devinettes, textes des niveaux.

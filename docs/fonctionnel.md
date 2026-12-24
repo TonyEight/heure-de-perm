@@ -268,7 +268,7 @@ Trente récompenses se gravent sur la table du fond.
 | Le surgé | fait ses rondes ou en réunion |
 | Temps pour cacher le jeu | normal ou long |
 
-La nappe, le dos des cartes et le bois des dominos se choisissent dans le carnet, onglet "Ma table". La progression se copie en texte pour changer d'appareil.
+La nappe, le dos des cartes et le bois des dominos se choisissent dans le carnet, onglet "Ma table". La progression se copie en texte pour changer d'appareil. En ligne, l'écran explique aussi comment installer le jeu sur un téléphone.
 
 ## Règles retenues et variantes
 

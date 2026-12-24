@@ -37,7 +37,7 @@ Quatre principes :
 ## Les personnages
 
 <p align="center">
-  <img src="images/classe.png" width="100%" alt="Les quatorze personnages du jeu, avec leur prénom.">
+  <img src="images/classe.jpg" width="100%" alt="Les quatorze personnages du jeu, avec leur prénom.">
 </p>
 
 | Personnage | Son trait |
