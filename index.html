@@ -1670,16 +1670,16 @@ const SON = (() => {
   function frotte(x, t, d, a, f1, f2 = f1, q = .8, sec = true) { // un frottement : souffle filtré, sec comme un choc ou gonflé comme une glissade
     let bas = 0, ban = 0, y = 0, z = 0; const i0 = Math.max(0, t * F | 0), n = d * F | 0; for (let i = 0; i < n && i0 + i < x.length; i++) { const p = i / n, g = 2 * Math.sin(Math.PI * Math.min(f1 + (f2 - f1) * p, F / 6.5) / F); bas += g * ban; ban += g * (Math.random() * 2 - 1 - bas - ban / q); y += g * (ban - y); z += g * (y - z); x[i0 + i] += z * 2.2 * a * (sec ? Math.min(1, i / 20) * Math.exp(-p * 5) * (1 - p) : Math.sin(Math.PI * p) ** 1.5); }
   }
-  const os = (x, t, a) => [[1850, .6, .011], [2950, .5, .008], [4400, .34, .005], [6300, .2, .003]].forEach(([f, g, d]) => mode(x, t, autour(f), a * g, d)); // un domino qui en touche un autre
-  const bois = (x, t, a, grave = 1) => [[96, .3 * grave, .05], [158, .4 * grave, .045], [262, .6, .034], [425, .75, .024], [640, .6, .016], [985, .4, .01], [1480, .25, .006]].forEach(([f, g, d]) => mode(x, t, autour(f), a * g, d)); // la table
+  const os = (x, t, a) => [[1040, .95, .013], [1720, .5, .01], [3050, .7, .008], [4500, .4, .005], [6400, .22, .003]].forEach(([f, g, d]) => mode(x, t, autour(f), a * g, d)); // un domino qui en touche un autre
+  const bois = (x, t, a, grave = 1) => [[96, .16 * grave, .045], [158, .2 * grave, .04], [262, .3 * grave, .03], [425, .42, .022], [640, .5, .016], [930, .6, .012], [1480, .4, .007]].forEach(([f, g, d]) => mode(x, t, autour(f), a * g, d)); // la table
   const domino = (x, t, a, v) => { os(x, t, a * (.7 + v * .35)); bois(x, t, a * (.3 + v * .5), .4 + v * .6); frotte(x, t, .012, a * .9, 3400); };
   const acier = (x, t, a, d) => { for (let i = 0; i < 3; i++) mode(x, t, al(2600, 9200), a * al(.4, 1), d * al(.5, 1.3)); };
   const poseDomino = v => [.42, x => { domino(x, 0, 1, v); if (v < .7) { domino(x, al(.028, .038), .3, v); os(x, al(.05, .062), .12); } else { frotte(x, 0, .05, .9, 700, 400, .6); for (let i = 0; i < 7; i++) os(x, al(.05, .24), al(.05, .17)); } }]; // claqué fort, les autres dominos sautent sur la table
   const RECETTE = { // durée en secondes, puis la fabrication
-    donne: [.12, x => { frotte(x, 0, .085, .8, 2600, 6200, .9, false); frotte(x, .078, .02, .5, 3000); }],
+    donne: [.12, x => { frotte(x, 0, .085, .8, 1900, 4000, 1, false); frotte(x, .078, .02, .5, 3000); }],
     prend: [.08, x => { frotte(x, 0, .05, .6, 4200, 2700, .9, false); frotte(x, .04, .012, .5, 5200); }],
-    carte: [.17, x => { frotte(x, 0, .05, .22, 2200, 4600, .8, false); frotte(x, .042, .035, 1, 1900, 1300, .7); frotte(x, .042, .012, .8, 5400); frotte(x, .055, .02, .35, 2700); bois(x, .043, .16); }],
-    claque: [.3, x => { frotte(x, 0, .016, 1.2, 3600, 2400, .6); frotte(x, 0, .05, 1.3, 1100, 500, .6); bois(x, 0, .62); frotte(x, .02, .03, .3, 2600); frotte(x, .045, .03, .16, 3300); }],
+    carte: [.2, x => { frotte(x, 0, .075, .4, 1900, 3600, 1, false); frotte(x, .06, .045, 1.5, 2300, 1700, 1.1); frotte(x, .06, .014, .8, 4600); frotte(x, .082, .03, .6, 2500); bois(x, .061, .1); }],
+    claque: [.3, x => { frotte(x, 0, .022, 2.2, 3400, 2200, .8); frotte(x, 0, .055, 2.2, 1900, 1100, .9); frotte(x, 0, .05, .8, 700, 400, .7); bois(x, 0, .42); frotte(x, .022, .035, .8, 2400); frotte(x, .05, .03, .35, 2900); }],
     paquet: [.3, x => { frotte(x, 0, .1, .5, 1800, 3600, .8, false); for (let i = 0; i < 6; i++) frotte(x, .07 + i * .009, .008, .4, al(2200, 4200)); frotte(x, .14, .03, .9, 1300, 900, .7); bois(x, .14, .2); }],
     riffle: [.62, x => { for (let i = 0, t = 0; i < 30; i++, t += .0165 - i * .0002) frotte(x, t, .009, .35 + i * .02, al(1900, 3400) + i * 40, 2000, 1.4); for (let i = 0; i < 16; i++) frotte(x, .42 + i * .007, .008, .5 - i * .02, al(1500, 2600), 1500, 1.1); frotte(x, .55, .03, .9, 1300, 900, .7); bois(x, .55, .16); }],
     pli: [.3, x => { frotte(x, 0, .19, .7, 1300, 3400, .7, false); for (const t of [.03, .07, .12]) frotte(x, t, .02, .35, al(2200, 3600)); frotte(x, .18, .03, .8, 1500, 1000, .7); bois(x, .18, .14); }],
@@ -1693,10 +1693,10 @@ const SON = (() => {
     cloche: [1.7, x => { for (let i = 0; i < 16; i++) { const t = i * .074 + al(0, .004), a = al(.75, 1); [[1080, .35, .2], [2165, 1, .16], [3240, .6, .1], [4385, .45, .07], [5710, .28, .045], [7230, .16, .03]].forEach(([f, g, d]) => mode(x, t, f * al(.999, 1.001), a * g * .5, d)); frotte(x, t, .005, .25, 4200); } }],
     cles: [1, x => { for (const t0 of [0, .2, .38, .62]) for (let i = 0; i < 6; i++) acier(x, t0 + al(0, .1), al(.15, .6), al(.012, .05)); }],
     grave: [.62, x => { for (let i = 0; i < 4; i++) { const t = i * .14; frotte(x, t, .12, .5, 2300 + i * 150, 3600, 2.5, false); for (let k = 0; k < 9; k++) frotte(x, t + al(.01, .1), .004, .5, al(2500, 4500), 3000, 2); } }],
-    groin: [.95, x => { // la gorge du cochon : un souffle rauque dans trois cavités
+    groin: [.95, x => { // la gorge du cochon : un souffle rauque dans cinq cavités
       for (const [t, d, f1, f2] of [[0, .16, 118, 84], [.25, .15, 124, 88], [.5, .32, 175, 78]]) { const s = new Float32Array(d * F | 0); let ph = 0; for (let i = 0; i < s.length; i++) { const p = i / s.length; ph += (f1 + (f2 - f1) * p) * (1 + al(-.09, .09)) / F; s[i] = ((ph % 1) * 2 - 1 + al(-.7, .7)) * (.35 + .65 * Math.abs(Math.sin(Math.PI * 27 * i / F))) * Math.sin(Math.PI * Math.min(1, p * 1.05)) ** .6; }
-        for (const [f, g, q] of [[430, 1, 5], [1080, .6, 7], [2450, .25, 8]]) { let bas = 0, ban = 0; const k = 2 * Math.sin(Math.PI * f / F); for (let i = 0, o = t * F | 0; i < s.length; i++) { bas += k * ban; ban += k * (s[i] - bas - ban / q); x[o + i] += ban * g; } } } }],
-    pluie: [4, x => { for (let i = 0; i < 420; i++) mode(x, al(0, 3.95), al(900, 4200), al(.03, .22), al(.002, .008)); for (let i = 0; i < 45; i++) { const t = al(0, 3.85); mode(x, t, al(280, 620), al(.08, .3), .022); mode(x, t, al(900, 1500), .1, .012); } let y = 0; for (let i = 0; i < x.length; i++) { y += .25 * (Math.random() * 2 - 1 - y); x[i] += y * .11; } }]
+        for (const [f, g, q] of [[165, .4, 3], [275, .8, 4], [450, .35, 5], [1850, .85, 5], [3200, .4, 6]]) { let bas = 0, ban = 0; const k = 2 * Math.sin(Math.PI * f / F); for (let i = 0, o = t * F | 0; i < s.length; i++) { bas += k * ban; ban += k * (s[i] - bas - ban / q); x[o + i] += ban * g; } } } }],
+    pluie: [4, x => { for (let i = 0; i < 700; i++) mode(x, al(0, 3.95), al(900, 7500), al(.02, .11), al(.001, .006)); for (let i = 0; i < 45; i++) { const t = al(0, 3.85); mode(x, t, al(280, 620), al(.03, .1), .018); mode(x, t, al(900, 1500), .06, .012); } let y = 0; for (let i = 0; i < x.length; i++) { const b = Math.random() * 2 - 1; y += .06 * (b - y); x[i] += y * .16 + b * .045; } }]
   };
   const steel = n => [1.3, x => { const f = hz(n); [[1, 1, .3], [2.003, .62, .2], [2.996, .3, .12], [4.02, .16, .07], [5.4, .07, .03]].forEach(([k, g, d]) => mode(x, 0, f * k, g, d)); frotte(x, 0, .012, .25, 2400); }]; // une note de steel pan
   const STOCK = {}, UNE = { cloche: 1, pluie: 1, groin: 1, grave: 1 };

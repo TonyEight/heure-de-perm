@@ -180,7 +180,11 @@ Tout tient dans un objet `S`, enregistré sous la clé `heure-de-perm`.
 
 ## Le son
 
-`son.js` calcule chaque bruit comme un vrai choc : `mode()` ajoute une résonance qui s'éteint (bois, os, acier), `frotte()` un frottement (papier, main). `RECETTE` les assemble, avec trois versions par bruit pour que deux cartes ne tombent jamais pareil. Un court écho de préau et la place du joueur, à gauche ou à droite, complètent l'ensemble. `node tests/confort.js` vérifie que chaque bruit reste audible. La musique se programme par petits morceaux d'avance, ce qui évite les trous. Le son démarre au premier toucher, comme les navigateurs le demandent. Il se met en veille quand la page est cachée, quand tout est coupé, ou après 15 secondes sans bruit ni musique.
+`son.js` calcule chaque bruit comme un vrai choc : `mode()` ajoute une résonance qui s'éteint (bois, os, acier), `frotte()` un frottement (papier, main). `RECETTE` les assemble, avec trois versions par bruit pour que deux cartes ne tombent jamais pareil. Un court écho de préau et la place du joueur, à gauche ou à droite, complètent l'ensemble. `node tests/confort.js` vérifie que chaque bruit reste audible.
+
+Les cartes, les dominos, le cochon et la pluie ont été réglés face à de vrais enregistrements de logiciels libres (KPatience, KShisen, KMahjongg, AisleRiot, Tux Paint, Blanket), en comparant leurs fréquences et leur durée. Aucun de ces enregistrements ne se trouve dans le jeu. La cloche, les clés et les coups de phalanges restent réglés sans référence.
+
+La musique se programme par petits morceaux d'avance, ce qui évite les trous. Le son démarre au premier toucher, comme les navigateurs le demandent. Il se met en veille quand la page est cachée, quand tout est coupé, ou après 15 secondes sans bruit ni musique.
 
 ## Le hors réseau
 
