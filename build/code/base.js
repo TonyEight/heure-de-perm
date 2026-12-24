@@ -28,12 +28,12 @@ function batRiffle(l, e) { // à l'américaine : deux moitiés qui s'emboîtent,
   while (a.length || b.length) r.push(hasard(e) * (a.length + b.length) < a.length ? a.shift() : b.shift()); return r;
 }
 function coupePaquet(l, e, ou) { const n = l.length, x = ou === undefined ? .5 + cloche(e) * .28 : ou, k = Math.max(3, Math.min(n - 3, Math.round(n * x))); return l.slice(k).concat(l.slice(0, k)); }
-const BATTAGES = { // façon de battre de chacun : [à la main, taille des tas, à l'américaine], avec un minimum et un maximum de passages
-  normal: [[3, 5], 6, [0, 0]], presse: [[2, 3], 6, [0, 0]], soigneux: [[2, 3], 5, [2, 3]], lent: [[5, 7], 5, [0, 0]], frime: [[0, 1], 6, [1, 2]], brouillon: [[2, 3], 9, [0, 1]], peu: [[1, 2], 7, [0, 0]], bien: [[3, 4], 5, [1, 1]], longtemps: [[5, 6], 4, [5, 6]]
+const BATTAGES = { // façon de battre de chacun : [à la main, taille des tas, à l'américaine], avec un minimum et un maximum de passages. Au lycée on battait par paquets, sans intercaler les cartes : seul "concours" le fait
+  normal: [[3, 5], 6, [0, 0]], presse: [[2, 3], 6, [0, 0]], soigneux: [[5, 6], 5, [0, 0]], lent: [[6, 8], 5, [0, 0]], frime: [[2, 3], 7, [0, 0]], brouillon: [[2, 3], 9, [0, 0]], peu: [[1, 2], 7, [0, 0]], bien: [[4, 5], 5, [0, 0]], longtemps: [[9, 12], 4, [0, 0]], concours: [[5, 6], 4, [5, 6]]
 };
 function rebat(l, e, mode, facon, ou) { // retourne { p : le paquet prêt, fois, riffle }
   if (mode === 'parfait') return { p: melange(l.slice(), e), fois: 0, riffle: 0 }; let p = l.slice(), fois = 0, riffle = 0;
-  if (mode !== 'coupe') { const [m, t, r] = BATTAGES[mode === 'battu' ? 'longtemps' : facon] || BATTAGES.normal, nb = x => x[0] + entier(e, x[1] - x[0] + 1); riffle = nb(r); fois = nb(m); for (let i = 0; i < riffle; i++) p = batRiffle(p, e); for (let i = 0; i < fois; i++) p = batMain(p, e, t); }
+  if (mode !== 'coupe') { const [m, t, r] = BATTAGES[mode === 'battu' ? 'concours' : facon] || BATTAGES.normal, nb = x => x[0] + entier(e, x[1] - x[0] + 1); riffle = nb(r); fois = nb(m); for (let i = 0; i < riffle; i++) p = batRiffle(p, e); for (let i = 0; i < fois; i++) p = batMain(p, e, t); }
   return { p: coupePaquet(p, e, ou), fois, riffle };
 }
 function donne(p, n, premier, paquets) { // donne dans l'ordre de la table, par paquets. Retourne les mains et ce qui reste

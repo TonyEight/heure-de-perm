@@ -29,6 +29,14 @@ Ce que les adversaires doivent faire pour ressembler à de vrais joueurs, d'où 
 - **W** : [Belote](https://fr.wikipedia.org/wiki/Belote), Wikipédia, page lue en entier.
 - **G** : guides de jeu, lus en extraits : [les appels](http://www.123belote.com/Blog/Tactiques-de-jeu-a-la-belote---les-appels-/16) et [la défausse](https://exoty.com/blog/lart-de-lappel-a-la-belote-signaux-et-strategies-de-defausse).
 
+### Confirmé par un souvenir de lycée en Guyane
+
+| Jeu | Règle confirmée |
+|---|---|
+| Belote | on battait par paquets, sans chercher à séparer les cartes une à une, puis on coupait |
+| Poker chinois | à la course. Le perdant bat et donne, le 3 de carreau commence à chaque donne |
+| Domino | trois manches, cochon pour celui qui n'en a aucune. À trois, si chacun a gagné une manche, on repart à zéro |
+
 ## Les habitudes mesurées
 
 `node tests/realisme.js` joue plusieurs milliers de donnes et échoue si une mesure sort de sa cible. Les valeurs vont du débutant au redoutable.
@@ -51,9 +59,9 @@ Ce que les adversaires doivent faire pour ressembler à de vrais joueurs, d'où 
 
 | Année | Cible, niveaux validés au premier essai | Mesuré |
 |---|---|---|
-| Seconde | 54 à 70 % | 64 % |
-| Première | 47 à 62 % | 54 % |
-| Terminale | 38 à 54 % | 47 % |
+| Seconde | 54 à 70 % | 62 % |
+| Première | 47 à 62 % | 52 % |
+| Terminale | 38 à 54 % | 46 % |
 
 Mesure faite sur 30 parties par niveau : le total d'une année est fiable, le chiffre d'un niveau seul varie beaucoup. Aucun niveau ne doit descendre sous 20 %. Ces cibles sont un choix : on perd de temps en temps, et un niveau passe en deux ou trois essais.
 
@@ -71,8 +79,8 @@ Deux équipes identiques jouent les mêmes donnes, puis échangent leurs places.
 ## Ce qui reste un choix du jeu
 
 - **Caractères** : la mémoire et l'audace de chaque personnage sont inventées.
-- **Domino de Guyane** : trois manches et cochon viennent de souvenirs de lycée. Les guides de stratégie consultés parlent du domino en général.
-- **Poker chinois** : le perdant bat et donne. D'autres tables font donner le gagnant, et le réglage "Qui donne au poker chinois" permet les deux.
+- **Domino** : à quatre, la partie n'est pas chirée. Les guides de stratégie consultés parlent du domino en général.
+- **Poker chinois** : le barème des cartes restantes, double à partir de dix, suit les règles écrites du Big Two.
 
 ### Une règle diffère à ta table ?
 

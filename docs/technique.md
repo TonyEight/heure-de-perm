@@ -112,7 +112,7 @@ L'état est du JSON simple. Il contient son propre hasard : une partie peut êtr
 - **Tirages** : `entier(e, n)` rejette les valeurs qui favoriseraient un résultat. `melange()` est un tirage de Fisher-Yates.
 - **Renouvellement** : `secoueHasard()` ajoute du hasard neuf avant chaque donne, sauf pour la partie du jour.
 - **Séparation** : les adversaires réfléchissent avec un hasard dérivé (`aPart()`). Leurs calculs ne changent rien aux donnes.
-- **Gestes** : `batMain()` fait glisser des petits tas, `batRiffle()` emboîte deux moitiés, `coupePaquet()` coupe, `donne()` distribue par paquets. `BATTAGES` décrit les façons de battre, `TEMPER` les attribue aux personnages.
+- **Gestes** : `batMain()` fait glisser des petits tas, `batRiffle()` emboîte deux moitiés, `coupePaquet()` coupe, `donne()` distribue par paquets. `BATTAGES` décrit les façons de battre, `concours` étant la seule qui emboîte les cartes, `TEMPER` les attribue aux personnages.
 - **Mémoire du paquet** : `ramasseTout()` remet les cartes dans l'ordre où la table les a laissées. Au domino, `brassage()` fait tourner les pièces autour de points au hasard, puis chacun prend les plus proches.
 
 Le test `hasard.js` mesure l'équilibre entre joueurs et la trace laissée par les plis.

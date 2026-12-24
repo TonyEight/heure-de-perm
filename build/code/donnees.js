@@ -25,7 +25,7 @@ const TEMPER = {
 const ELEVES = ['naomie', 'wesley', 'meilin', 'jordan', 'fabrice', 'rosangela', 'tou', 'sergino', 'kadi', 'stacy'];
 
 // Un niveau : titre, lieu, moment, jeu, force des adversaires (0 à 4), gens (le deuxième est le partenaire en équipe), règles, contexte, texte
-const D3 = { joueurs: 3, chire: false }, D4 = { joueurs: 4, chire: false }, DE = { joueurs: 4, equipes: true, chire: false };
+const D3 = { joueurs: 3, chire: true }, D4 = { joueurs: 4, chire: false }, DE = { joueurs: 4, equipes: true, chire: false };
 const BC = c => ({ cible: c, annonces: false }), BA = c => ({ cible: c, annonces: true }), BK = c => ({ contree: true, cible: c, annonces: false, sansTout: false });
 const PC = n => ({ variante: 'course', donnes: n });
 const N = (titre, lieu, h, jeu, f, gens, o, x, texte) => ({ titre, lieu, h, jeu, f, gens, o, texte, ciel: 'matin', surge: 0, coef: 1, ...x });
@@ -47,12 +47,12 @@ const ANNEES = [
       N('Le surgé fait sa ronde', 'Permanence', '11 h', 'belote', 1, ['fabrice', 'naomie', 'wesley'], BC(501), { surge: 2, but: 'calme' }, 'On entend ses clés avant de le voir. Quand ça tinte, tout disparaît sous les cahiers.'),
       N('Veille de vacances', 'Salle 12', '16 h', 'chinois', 1, ['stacy', 'meilin', 'fabrice'], { ...PC(4), deuxCher: true }, { ciel: 'soir', but: 'large' }, 'Le prof a mis un film. Personne ne regarde le film. Mei-Lin ajoute une règle : garder un 2 trop longtemps, ça se paie.')]],
     ['Janvier, saison des galettes', [
-      N('Rentrée sous la pluie', 'Préau', '7 h', 'domino', 1, ['sergino', 'wesley'], { ...D3, chire: true }, { ciel: 'pluie', but: 'cochon' }, 'Ça tambourine sur les tôles. Si les trois joueurs marquent, la partie est chirée et on repart à zéro.'),
+      N('Rentrée sous la pluie', 'Préau', '7 h', 'domino', 1, ['sergino', 'wesley'], D3, { ciel: 'pluie', but: 'cochon' }, 'Ça tambourine sur les tôles. Si les trois joueurs marquent, la partie est chirée et on repart à zéro.'),
       N('La fève', 'Permanence', '10 h', 'chinois', 1, ['jordan', 'stacy', 'meilin'], PC(4), { ciel: 'pluie', but: 'cinq' }, 'Une galette coco tourne de table en table. La fève est sous la main de quelqu\'un qui sourit trop.'),
       N('Vendredi de carnaval', 'Cour', '15 h', 'belote', 1, ['jordan', 'naomie', 'wesley'], BA(501), { ciel: 'carnaval', surge: 1, but: 'dedans' }, 'La moitié du lycée est déguisée, l\'autre moitié fait semblant de travailler.'),
       N('Un touloulou à table', 'Place des fêtes', '22 h', 'chinois', 1, ['meilin', 'touloulou', 'wesley'], PC(4), { ciel: 'nuit', but: 'large' }, 'Robe rouge, gants, masque. Un salut de la tête, pas un mot. Ses cartes parlent assez.')]],
     ['Juin, passage en première', [
-      N('Petit été', 'Sous le manguier', '12 h', 'domino', 1, ['stacy', 'wesley'], { ...D3, chire: true }, { ciel: 'midi', but: 'bloque' }, 'Les mangues tombent toutes seules. Une par manche environ, attention à la tête.'),
+      N('Petit été', 'Sous le manguier', '12 h', 'domino', 1, ['stacy', 'wesley'], D3, { ciel: 'midi', but: 'bloque' }, 'Les mangues tombent toutes seules. Une par manche environ, attention à la tête.'),
       N('Grève des profs', 'Cour', '8 h', 'belote', 1, ['stacy', 'naomie', 'sergino'], BA(701), { but: 'large' }, '"Gnanpwen lékòl jòdla !" Pas d\'école aujourd\'hui, pas de bus, pas de problème. Une longue belote commence.'),
       N('Fête du lycée', 'Cour', '17 h', 'chinois', 2, ['meilin', 'stacy', 'sergino'], PC(4), { ciel: 'soir', but: 'cinq' }, 'La sono crache un zouk, Mei-Lin mélange en rythme. Cette fois elle joue pour de vrai.'),
       N('La boîte en bois', 'Loge du gardien', '17 h', 'domino', 2, ['wesley', 'edmond'], D3, { ciel: 'soir', coef: 3, but: 'cochon' }, 'M. Edmond ferme la grille, tire une chaise, ouvre une boîte patinée. "Divan tanbou, galman pa la. Au pied du mur, plus d\'excuse."')]]
@@ -64,7 +64,7 @@ const ANNEES = [
       N('Quarante minutes de route', 'Bus scolaire', '6 h', 'domino', 2, ['kadi'], { joueurs: 2, pioche: true, chire: false }, { but: 'blanc' }, 'Deux places, un sac à dos pour table. Quand rien ne passe, on pioche. Dans les virages aussi.'),
       N('Un soir à l\'internat', 'Internat', '20 h', 'chinois', 2, ['tou', 'kadi'], { ...PC(4), joueurs: 3, toutes: true }, { ciel: 'nuit', surge: 1, but: 'cinq' }, '"Krik !" souffle une voix. "Krak !" répond le dortoir. À trois, on distribue tout le paquet. La lampe de poche tient entre deux livres.')]],
     ['Novembre, travaux encadrés', [
-      N('Avant la nuit des bougies', 'Cour', '17 h', 'domino', 2, ['rosangela', 'wesley'], { ...D3, chire: true }, { ciel: 'soir', but: 'bloque' }, 'Demain, c\'est la Toussaint. Ce soir on joue doucement, enfin, Wesley essaie.'),
+      N('Avant la nuit des bougies', 'Cour', '17 h', 'domino', 2, ['rosangela', 'wesley'], D3, { ciel: 'soir', but: 'bloque' }, 'Demain, c\'est la Toussaint. Ce soir on joue doucement, enfin, Wesley essaie.'),
       N('TPE de probabilités', 'CDI', '14 h', 'chinois', 2, ['naomie', 'meilin', 'fabrice'], PC(5), { ciel: 'midi', surge: 2, but: 'calme' }, 'Officiellement, vous étudiez les probabilités. C\'est presque vrai, Naomie prend des notes.'),
       N('Chez Tatie', 'Snack du portail', '12 h', 'belote', 2, ['georgette', 'naomie', 'jordan'], BA(701), { ciel: 'midi', but: 'belote' }, '"Ou a ou kaz !" Bienvenue. Elle beurre un sandwich d\'une main et coupe ton as de l\'autre.'),
       N('Coupure de courant', 'Préau', '18 h', 'domino', 2, ['sergino', 'tou', 'wesley'], D4, { ciel: 'soir', but: 'cochon' }, 'Plus de lumière, plus de ventilateur, plus de cours. Il reste la table et le jour qui baisse.')]],
@@ -82,7 +82,7 @@ const ANNEES = [
       N('Oral blanc', 'Salle 4', '9 h', 'belote', 2, ['stacy', 'naomie', 'fabrice'], BK(1000), { sansConseil: 1, but: 'large' }, 'Stacy interroge : "Pourquoi cette enchère ?" Personne pour te souffler, aujourd\'hui.'),
       N('Les marches du gymnase', 'Gymnase', '16 h', 'domino', 3, ['wesley', 'kadi', 'sergino'], DE, { ciel: 'soir', but: 'blanc' }, 'Kadi joue avec toi. Elle regarde la chaîne comme un courant et sait déjà où ça va.'),
       N('Commentaire composé', 'Cour', '12 h', 'chinois', 3, ['naomie', 'meilin', 'tou'], PC(5), { ciel: 'midi', coef: 2, but: 'large' }, 'Quatre heures d\'épreuve ce matin. Pour décompresser : trois cerveaux face à toi.'),
-      N('La grille de 17 heures', 'Loge du gardien', '17 h', 'domino', 3, ['edmond', 'wesley'], { ...D3, chire: true }, { ciel: 'soir', coef: 3, but: 'cochon' }, '"Encore toi. Ki nòv ?" M. Edmond demande quoi de neuf, mais il a sorti les dominos avant que tu arrives.')]]
+      N('La grille de 17 heures', 'Loge du gardien', '17 h', 'domino', 3, ['edmond', 'wesley'], D3, { ciel: 'soir', coef: 3, but: 'cochon' }, '"Encore toi. Ki nòv ?" M. Edmond demande quoi de neuf, mais il a sorti les dominos avant que tu arrives.')]]
   ] },
   { nom: 'Terminale', sous: 'Ne rien oublier', periodes: [
     ['Septembre, les anciens', [
@@ -92,7 +92,7 @@ const ANNEES = [
       N('Dernière année d\'internat', 'Internat', '21 h', 'chinois', 3, ['tou', 'meilin'], { ...PC(5), joueurs: 3, toutes: true, deuxCher: true }, { ciel: 'nuit', surge: 2, but: 'calme' }, 'Mei-Lin est restée dormir exprès. Tout le paquet est distribué, et les 2 coûtent cher à qui les garde.')]],
     ['Novembre, dossiers', [
       N('Journée d\'appel', 'Caserne', '8 h', 'belote', 3, ['jordan', 'fabrice', 'wesley'], BA(701), { but: 'belote' }, 'Des tests, une vidéo, un repas gratuit. Et Fabrice comme partenaire, qui a bien progressé.'),
-      N('Le permis de Wesley', 'Parking', '18 h', 'domino', 3, ['wesley', 'stacy'], { ...D3, chire: true }, { ciel: 'soir', but: 'cochon' }, 'Il l\'a eu du premier coup. Vous jouez sur le capot, avec interdiction de claquer les dominos.'),
+      N('Le permis de Wesley', 'Parking', '18 h', 'domino', 3, ['wesley', 'stacy'], D3, { ciel: 'soir', but: 'cochon' }, 'Il l\'a eu du premier coup. Vous jouez sur le capot, avec interdiction de claquer les dominos.'),
       N('Qui part, qui reste', 'Cour', '17 h', 'chinois', 3, ['kadi', 'sergino', 'rosangela'], PC(5), { ciel: 'soir', but: 'cinq' }, 'Les dossiers d\'orientation sont sur la table, à l\'envers. Personne n\'en parle, tout le monde joue.'),
       N('Dernier Noël en short', 'Foyer', '15 h', 'belote', 3, ['meilin', 'naomie', 'tou'], BA(1000), { ciel: 'pluie', but: 'large' }, 'Une guirlande, une averse, une belote en mille. Le programme parfait.')]],
     ['Février, dernier carnaval', [
@@ -106,7 +106,7 @@ const ANNEES = [
       N('Le foyer ferme', 'Foyer', '17 h', 'domino', 3, ['sergino', 'wesley', 'tou'], DE, { ciel: 'soir', but: 'blanc' }, 'Wesley dans ton équipe, pour une fois. La table ne survivra pas.'),
       N('Révisions à la plage', 'Plage', '17 h', 'chinois', 3, ['fabrice', 'rosangela', 'meilin'], PC(5), { ciel: 'soir', but: 'cinq' }, 'Les cahiers servent de nappe. C\'est toujours ça de révisé.')]],
     ['Juin, le bac', [
-      N('Épreuve de domino', 'Loge du gardien', '8 h', 'domino', 4, ['edmond', 'wesley'], { ...D3, chire: true }, { coef: 4, sansConseil: 1, but: 'cochon' }, 'M. Edmond a mis sa chemise du dimanche. "Coefficient 4. Pose ton double six."'),
+      N('Épreuve de domino', 'Loge du gardien', '8 h', 'domino', 4, ['edmond', 'wesley'], D3, { coef: 4, sansConseil: 1, but: 'cochon' }, 'M. Edmond a mis sa chemise du dimanche. "Coefficient 4. Pose ton double six."'),
       N('Épreuve de poker chinois', 'Coursive', '14 h', 'chinois', 4, ['tou', 'meilin', 'naomie'], PC(6), { ciel: 'midi', coef: 4, sansConseil: 1, but: 'large' }, 'Mei-Lin distribue, comme au premier jour. Elle ne te dit plus que tu vas perdre.'),
       N('Épreuve de belote', 'Bureau du surgé', '17 h', 'belote', 4, ['blaise', 'naomie', 'georgette'], BA(1000), { ciel: 'soir', coef: 4, sansConseil: 1, but: 'dedans' }, 'Le surgé ferme la porte, puis sort un jeu usé de sa poche. Il en a confisqué quarante. Il savait jouer depuis le début.'),
       N('La dernière, pour la route', 'Sous le manguier', '18 h', 'domino', 2, ['wesley', 'naomie', 'meilin'], D4, { ciel: 'soir', final: 1, but: 'seul' }, 'Les résultats sont affichés. Plus rien à prouver. Une dernière, et cette fois personne ne regarde l\'heure. A ounòt solèy, à la prochaine.')]]

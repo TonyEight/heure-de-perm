@@ -12,6 +12,8 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 - **Partie du jour** : mêmes donnes pour tout le monde, quelle que soit la façon de jouer.
 - **Adversaires** : erreurs de vrais débutants, mémoire et audace selon le personnage, appels à la belote, soutien aux annonces, chiffres comptés au domino, passes interprétées au poker chinois. Le temps de réflexion suit la difficulté du coup.
 - **Prises et annonces** : les adversaires prennent aussi souvent qu'il est rentable de le faire, montent leurs annonces à la contrée et coinchent, ce qu'ils ne faisaient jamais.
+- **Battage** : par paquets, comme au lycée. Les plis laissent plus de traces, 33 % au lieu de 23 % avec un hasard pur.
+- **Domino à trois** : la partie chirée s'applique dans tous les niveaux.
 - **Qui donne au poker chinois** : le perdant, le gagnant ou chacun son tour, dans les réglages.
 - **Litige à la belote** : la belote-rebelote reste acquise à l'équipe qui a pris.
 - **Note** : un domino perdu d'une seule manche vaut 10 sur 20.

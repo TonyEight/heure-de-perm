@@ -82,7 +82,7 @@ La meilleure note d'un niveau est gardée.
 - Sans domino qui convient, on **boude**. Au jeu à deux, on pioche.
 - Quand plus rien ne passe, le jeu est **bloqué** : le plus petit reste gagne la manche.
 - Trois manches gagnent la partie. Celui qui n'en a aucune est **cochon**.
-- Si tous les joueurs ont gagné une manche, la partie peut être **chirée** : on repart à zéro.
+- À trois, si chacun a gagné une manche, la partie est **chirée** : on repart à zéro. À quatre, la partie continue.
 
 Réglables en partie libre : nombre de joueurs, équipes, manches, jeu en points, partie chirée, qui ouvre, égalité en cas de blocage.
 
@@ -124,14 +124,15 @@ Entre deux donnes, le paquet garde la trace de ce qui vient d'être joué. C'est
 | Donner | par 3 puis 2 à la belote classique, par 3, 2 et 3 à la contrée | une par une | chacun prend sept dominos près de lui |
 
 - La première donne d'une partie est toujours un tirage parfait.
-- Chacun a sa façon de battre : Wesley fait le spectacle en deux passages, Naomie et Stacy s'appliquent, M. Edmond et Sergino prennent leur temps, Jordan mélange mal.
+- On bat par paquets, sans intercaler les cartes une à une, puis on coupe. Seul le réglage "Bien battu" intercale les cartes.
+- Chacun a sa façon de battre : Wesley expédie, Naomie et Stacy s'appliquent, M. Edmond et Sergino prennent leur temps, Jordan mélange mal.
 - Quand c'est le tour du joueur, il coupe où il veut dans le paquet, ou choisit de battre un peu, normalement ou longtemps. Ce geste lance la donne suivante.
 - Au poker chinois, donner une par une disperse les cartes voisines : les paires mal battues se partagent entre deux joueurs.
 
 | Mélange | Deux cartes d'un même pli retombent dans la même main, à la belote |
 |---|---|
 | Juste coupé | 40 fois sur 100 |
-| Comme à table | 28 fois sur 100 |
+| Comme à table | 33 fois sur 100 |
 | Bien battu | 23 fois sur 100 |
 | Hasard pur | 23 fois sur 100 |
 
