@@ -2268,8 +2268,8 @@ const appareil = (u = navigator.userAgent, doigts = navigator.maxTouchPoints) =>
 const aJoue = () => ['belote', 'domino', 'chinois'].some(j => S.st[j]?.j), exporte = () => btoa(unescape(encodeURIComponent(JSON.stringify(S))));
 // chaque étape : le dessin du bouton à chercher, ce qu'il faut faire, puis un coup de pouce
 const ETAPES = {
-  ios: [['partage', 'Touche <b>Partager</b>', 'Tu ne vois pas ce bouton ? Il est dans le menu "...", près de l\'adresse.'], ['ajout', 'Choisis <b>Sur l\'écran d\'accueil</b>', 'Fais défiler la liste vers le bas.'], ['valide', 'Touche <b>Ajouter</b>', '']],
-  android: [['menu', 'Ouvre le <b>menu du navigateur</b>', 'Trois points ou trois traits, en haut ou en bas.'], ['ajout', 'Choisis <b>Ajouter à l\'écran d\'accueil</b>', 'Ou "Installer l\'application".'], ['valide', '<b>Confirme</b>', '']],
+  ios: [['partage', 'Touche <b>Partager</b>', 'Tu ne vois pas ce bouton ? Il est dans le menu "...", près de l\'adresse.'], ['ajout', 'Choisis <b>Sur l\'écran d\'accueil</b>', 'Plus bas dans la liste. Absent ? Tout en bas, tu peux modifier la liste pour l\'ajouter.'], ['valide', 'Touche <b>Ajouter</b>', 'Si on te propose de l\'ouvrir comme une app, laisse activé.']],
+  android: [['menu', 'Ouvre le <b>menu du navigateur</b>', 'Trois points ou trois traits, en haut ou en bas.'], ['ajout', 'Choisis <b>Ajouter à l\'écran d\'accueil</b>', 'Ou "Installer l\'application".'], ['valide', 'Touche <b>Installer</b>', 'Ou "Ajouter", selon le navigateur.']],
   mac: [['partage', 'Dans Safari, ouvre le menu <b>Fichier</b>', 'Tout en haut de l\'écran.'], ['ajout', 'Choisis <b>Ajouter au Dock</b>', ''], ['valide', '<b>Confirme</b>', '']],
   ordi: [['ecran', 'Clique sur ce dessin, <b>au bout de la barre d\'adresse</b>', 'Absent ? Ouvre le menu du navigateur et cherche "Installer".'], ['valide', 'Clique sur <b>Installer</b>', '']],
   firefox: [['copie', 'Copie l\'adresse du jeu', ''], ['ecran', 'Ouvre-la dans <b>Chrome</b> ou <b>Edge</b>', 'Firefox sur ordinateur n\'installe pas toujours les jeux.']],
