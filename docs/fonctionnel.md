@@ -151,6 +151,7 @@ La partie du jour utilise le hasard pur : les donnes sont les mêmes pour tout l
 
 Un premier toucher choisit, un second joue. Un domino ou une carte peut aussi se lancer vers la table. Une partie quittée reprend où elle en était.
 
+- **Compléter** : au poker chinois, deux cartes choisies suffisent. Le bouton trouve la plus petite combinaison autour d'elles.
 - **Préparer son coup** : toucher une carte ou un domino pendant que les autres jouent le garde prêt.
 - **Au clavier** : flèches pour parcourir la main, Entrée pour choisir puis jouer, C pour un conseil, Espace pour accélérer, Échap pour la pause.
 - **En fin de donne** : les cartes et dominos restés en main sont montrés.
@@ -195,6 +196,7 @@ Trente récompenses se gravent sur la table du fond.
 |---|---|
 | Dòkò | Entendre trente phrases de créole à table |
 | Potomitan | Réunir tous les dolos dans ton carnet |
+| Kanm ! | Trouver les huit masak de la table |
 | Ma première | Gagner une partie |
 | Groin | Mettre ton premier cochon |
 | La porcherie | Mettre dix cochons |

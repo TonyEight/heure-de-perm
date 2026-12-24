@@ -4,6 +4,16 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 ## 2026-12-24
 
+### La table répond mieux
+
+- **"Rejouer" en fin de partie** : la nouvelle table ne répondait plus aux appuis. Corrigé, avec un test qui joue une session entière par les seuls boutons.
+- **La main** : les cartes et les dominos glissent à leur nouvelle place, au lieu de sauter. Les visages changent d'expression sans être redessinés en entier.
+- **"Compléter" au poker chinois** : deux cartes choisies suffisent, le bouton trouve la plus petite combinaison autour d'elles.
+- **Petits écrans** : plus de score coupé, de carte hors de la table ni de consigne cachée par la carte levée, de 320 à 1280 pixels de large.
+- **Masak** : huit devinettes guyanaises, lancées entre deux donnes par "Masak masak ?", "Kanm !". Une gravure de plus.
+- **Dolos** : 34 au lieu de 22, dont "Tout jwé sa jwé, mé bwa la zòrè, sa pa jwé".
+- **Navigateurs** : cinq formules jouées en entier dans Firefox et dans WebKit, le moteur de Safari.
+
 ### Le paquet a de la mémoire
 
 - **Mélange** : les cartes sont ramassées, battues, coupées et données comme à une vraie table. Des cartes d'un même pli retombent plus souvent ensemble. Quatre mélanges au choix.

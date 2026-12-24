@@ -149,6 +149,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--bas)}input[type=text
 .actions.trois{gap:8px;flex-wrap:nowrap}.actions.trois .btn{flex:1 1 0;padding-left:6px;padding-right:6px}.bi{display:block;line-height:1.1}.bi b{display:block}.bi small{display:block;font-size:.72em;font-weight:600;opacity:.8}
 .chif{display:flex;flex-wrap:wrap;gap:10px 6px;margin:8px 0}.chif span{display:grid;justify-items:center;gap:4px;width:38px}.chif svg{width:26px;height:auto}
 .tab.mots td:last-child{white-space:normal}.tab.mots td:first-child{width:46%}
+.masak{margin:18px 0 2px;padding:10px 14px 12px;border-radius:12px;background:rgba(23,144,142,.14);text-align:center}.masak small{color:var(--gris)}.masak p{font-weight:800;font-size:1.1em;line-height:1.25;margin:4px 0;color:var(--bleu)}.masak .appel{font-size:1em;color:var(--encre)}.masak .appel span{margin-left:8px;opacity:.75}.masak .choix{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.masak button{min-height:58px;padding:6px 4px;border:2px solid transparent;border-radius:10px;background:#fffdf6;color:var(--encre);font:inherit;line-height:1.15;cursor:pointer}.masak button b{display:block}.masak button:disabled{opacity:.55;cursor:default}.masak .bon{border-color:#1f8f4e;opacity:1!important}.masak .faux{border-color:var(--ibis)}.masak .mot{font-size:1em;font-weight:600;color:var(--encre)}.masak .mot:empty{margin:0}
+.large,.moyen{font-style:normal}@media(max-width:375px){.moyen{display:none}}@media(min-height:700px){.pied{margin-bottom:18px}}@media(max-height:699px){.main .c.sel,.main .d.sel{transform:translateY(-11px)}}@media(max-height:699px) and (min-height:561px){.pied{margin-bottom:9px}}
+@media(max-width:345px){.large{display:none}.jeuP{min-width:0}.ardoise .ce:not(.ctr){gap:4px;padding:0 1px}.mil{padding:0;font-size:.86em}.agir{gap:5px}.agir .btn.petit{padding-inline:11px}.actions.trois .btn{font-size:.88em}}@media(max-width:380px){.actions.trois .btn{padding-left:2px;padding-right:2px}}
+.tab.mots td:first-child b{font-weight:800;color:var(--bleu)}.tab.mots td:last-child{font-weight:500;text-align:left}
 
 </style>
 </head>
@@ -950,8 +954,9 @@ const ADIEU = [['A ounòt solèy !', 'À la prochaine !', 'P'], ['Maché byen !'
 const KRIK = [['Krik !', 'Le conteur appelle.', 'P'], ['Krak !', 'Le public répond.', 'P'], ['Mésyékrik !', 'Le conteur appelle plus fort.', 'P'], ['Mésyékrak !', 'Le public répond plus fort.', 'P'], ['Aboubou !', 'Le conteur relance.', 'P'], ['Bya !', 'Le public est toujours là.', 'P']];
 const CHIF = ['zéro', 'roun', 'dé', 'trwa', 'kat', 'senk', 'sis']; // les chiffres d'un domino
 
-// Les dolos, proverbes guyanais : [créole, traduction, sens, source]. C : La Guyane des proverbes, d'Auxence Contout, cité par Kaseko. G : blog guyancaravel. L : Jean-Paul Lidois, orthographe modernisée.
+// Les dolos, proverbes guyanais : [créole, traduction, sens, source]. C : La Guyane des proverbes, d'Auxence Contout, cité par Kaseko. G : blog guyancaravel. L : Jean-Paul Lidois, H : Lafcadio Hearn, orthographe modernisée. M : page de Kaseko sur un mariage en créole.
 const DOLOS = [
+  ['Tout jwé sa jwé, mé bwa la zòrè, sa pa jwé.', 'Tout jeu est un jeu, mais un bout de bois dans l\'oreille, ce n\'est pas jouer.', 'On peut rire de tout, sauf de ce qui fait mal.', 'H'],
   ['A grenn douri ka plen sak douri.', 'C\'est grain par grain que le riz remplit le sac.', 'Petit à petit, on y arrive.', 'W'],
   ['Roun lanmen lavé ròt.', 'Une main lave l\'autre.', 'Il faut s\'entraider.', 'W'],
   ['Roun chyen pa ka kouri dèyè dé zo.', 'Un chien ne court pas après deux os.', 'On ne court pas deux lièvres à la fois.', 'W'],
@@ -973,7 +978,30 @@ const DOLOS = [
   ['Ou pa ka lésé djòl tanbou pou bat la so gogo.', 'On ne laisse pas la peau du tambour pour frapper sur son derrière.', 'Il faut s\'adresser à la bonne personne.', 'C'],
   ['Sa ki andan tchò gnanm, a kouto oun so ki savé.', 'Ce qu\'il y a dans le cœur de l\'igname, seul le couteau le sait.', 'On ne connaît vraiment que ce qu\'on ouvre.', 'L'],
   ['Mo sa féy tayòv, larozé pa ka touché mo.', 'Je suis une feuille de taro, la rosée ne me mouille pas.', 'Les moqueries glissent sur moi.', 'L'],
-  ['Dilo tombé pa gen ranmasé.', 'L\'eau renversée ne se ramasse pas.', 'Ce qui est fait est fait.', 'L']
+  ['Dilo tombé pa gen ranmasé.', 'L\'eau renversée ne se ramasse pas.', 'Ce qui est fait est fait.', 'L'],
+  ['Kabrit li ka monté ròch, li désann.', 'La chèvre qui monte sur le rocher doit en redescendre.', 'Qui est en haut un jour peut être en bas le lendemain.', 'H'],
+  ['Pou manjé, tout bon ; pou palé, pa tout palò.', 'Pour manger, tout est bon ; pour parler, pas toute parole.', 'Il y a des choses qu\'on garde pour soi.', 'H'],
+  ['Sa tourt di laro bwa, a pa sa li di anba trap.', 'Ce que la tourterelle dit en haut de l\'arbre, elle ne le dit pas sous le piège.', 'On fait le fier tant qu\'il n\'y a pas de danger.', 'L'],
+  ['Si koulèv oulé viv, li pa pronminen gran chimen.', 'Si la couleuvre veut vivre, elle ne se promène pas sur le grand chemin.', 'Pour durer, mieux vaut rester discret.', 'H'],
+  ['Poul sasé pangnen, pangnen kouvri li.', 'La poule a cherché le panier, le panier l\'a recouverte.', 'Qui cherche les ennuis les trouve.', 'L'],
+  ['Ago pa géri maleng.', 'Pardon ne guérit pas la plaie.', 'S\'excuser ne répare pas tout.', 'H'],
+  ['Piti moun ka kouri, yé pa savé séré.', 'Les petits courent, ils ne savent pas se cacher.', 'Cacher son jeu, ça s\'apprend.', 'L'],
+  ['Sa ki gadé gran bwa yé kòlè pa brilé yé.', 'Celui qui regarde la forêt avec des yeux en colère ne la brûle pas.', 'La colère seule ne change rien.', 'H'],
+  ['A pa kou oun manman kòlè, li ka bat so pitit.', 'Ce n\'est pas parce qu\'une mère est en colère qu\'elle bat son enfant.', 'Une menace n\'est pas toujours suivie d\'effet.', 'L'],
+  ['Piti pa kouté so manman, li ka mouri gran solèy midi.', 'Le petit qui n\'écoute pas sa mère meurt au grand soleil de midi.', 'Il faut écouter ceux qui savent.', 'H'],
+  ['Gran kouté piti, piti kouté gran.', 'Les grands écoutent les petits, les petits écoutent les grands.', 'On apprend toujours des autres.', 'M']
+];
+
+// Les masak, devinettes guyanaises : [question, traduction, réponse, traduction, source]. Q : Auxence Contout cité par A nou Kapel. R : Krakemanto. D : Léon-Gontran Damas.
+const MASAK = [
+  ['Ti koulan anba pon ?', 'Un petit courant sous un pont ?', 'Lang', 'la langue', 'Q'],
+  ['Mo ka sabré divan, dèyè ka bouché ?', 'Je coupe devant, ça se referme derrière ?', 'Zégwi ké fil', 'l\'aiguille et le fil', 'R'],
+  ['Mo isi, mo laba ?', 'Je suis ici, je suis là-bas ?', 'Wéy', 'l\'œil', 'Q'],
+  ['Pou mo tchenbé dibout, fodré mo vant plen ?', 'Pour tenir debout, il me faut le ventre plein ?', 'Sak', 'le sac', 'R'],
+  ['Dilo monté morn ?', 'De l\'eau qui a grimpé la colline ?', 'Koko', 'la noix de coco', 'Q'],
+  ['Trou san fon ?', 'Un trou sans fond ?', 'Bag', 'la bague', 'D'],
+  ['Roun ranmyé ka chanté asou trwa montangn ?', 'Un ramier chante sur trois montagnes ?', 'Chodyè', 'la marmite, sur ses trois pierres', 'R'],
+  ['Mo ka maché, li ka maché. Mo rété, li rété ?', 'Je marche, il marche. Je m\'arrête, il s\'arrête ?', 'Mo lonb', 'mon ombre', 'J']
 ];
 
 const kr = () => ['non', 'peu', 'souvent', 'partout'].indexOf(S.r.creole); // 0 : aucun créole, 3 : presque partout
@@ -995,6 +1023,18 @@ function doloDuJour() { // à la fin d'une partie, un proverbe de plus dans le c
   if (!kr()) return ''; const neufs = DOLOS.filter(d => !S.dolos[d[0]]), l = neufs.length ? neufs : DOLOS, d = l[neufs.length ? 0 : Math.random() * l.length | 0]; S.dolos[d[0]] = 1; if (Object.keys(S.dolos).length >= DOLOS.length) grave('dolo'); const a = ADIEU[Math.random() * ADIEU.length | 0]; entend(a);
   return `<div class="dolo"><small>${neufs.length ? 'Un dolo de plus dans ton carnet' : 'Le dolo de la table'}</small><p lang="gcr">${d[0]}</p><span>${d[1]} <i>${d[2]}</i></span><small class="adieu"><b lang="gcr">${a[0]}</b> ${a[1]}</small></div>`;
 }
+function masakHTML() { // une fois par partie au plus, entre deux donnes : un masak à deviner, sous le bouton pour ne retarder personne
+  if (!kr() || S.r.repliques === 'aucune' || S.r.suite || P.masak !== undefined || Math.random() > [0, .2, .4, .6][kr()]) return ''; const l = placeGens().filter(j => P.gens[j] !== 'touloulou'); if (!l.length) return '';
+  const j = l.sort((a, b) => (BAGOU[P.gens[b]] || 1) - (BAGOU[P.gens[a]] || 1))[0], neufs = MASAK.map((_, i) => i).filter(i => !S.masak[MASAK[i][0]]), i = neufs.length ? neufs[0] : Math.random() * MASAK.length | 0, m = MASAK[i]; P.masak = i;
+  const choix = [i, ...MASAK.map((_, k) => k).filter(k => k !== i).sort(() => Math.random() - .5).slice(0, 2)].sort(() => Math.random() - .5);
+  return `<div class="masak" id="masak"><small>${qui(j).nom} lance une devinette</small><p class="appel" lang="gcr"><b>Masak masak ?</b> <span>Kanm !</span></p><p lang="gcr">${colle(m[0])}</p>${S.r.trad ? `<small>${colle(m[1])}</small>` : ''}<div class="choix">${choix.map(k => `<button data-m="${k}"><b lang="gcr">${MASAK[k][2]}</b><small>${MASAK[k][3]}</small></button>`).join('')}</div><p class="mot" role="status"></p></div>`;
+}
+function brancheMasak() {
+  const b = $('#masak'); if (!b) return; const m = MASAK[P.masak]; b.querySelectorAll('[data-m]').forEach(x => x.onclick = () => {
+    const ok = +x.dataset.m === P.masak; b.querySelectorAll('[data-m]').forEach(y => { y.disabled = true; y.className = +y.dataset.m === P.masak ? 'bon' : y === x ? 'faux' : ''; }); SON.joue(ok ? 'gagne' : 'clic'); vibre(12);
+    b.querySelector('.mot').innerHTML = ok ? `<b lang="gcr">${colle('Bidjoul !')}</b> Trouvé, c'est noté dans ton carnet.` : `<b lang="gcr">${colle('Awa !')}</b> C'était ${m[3]}.`; if (ok) { S.masak[m[0]] = 1; if (Object.keys(S.masak).length >= MASAK.length) grave('masak'); } garde();
+  });
+}
 function annonceBoude(j) { // au domino, on dit ce qu'on n'a pas : "Gnanpwen trwa, gnanpwen sis !"
   const l = [...new Set(P.e.bouts)]; if (!kr() || S.r.repliques === 'aucune' || P.gens[j] === 'touloulou' || !parleCreole(j)) return parle(j, 'boude', .5); const x = l.map(n => 'gnanpwen ' + CHIF[n]).join(', ') + ' !', f = 'Pas de ' + l.join(', pas de ') + ' !'; dit(j, creoleHTML([x[0].toUpperCase() + x.slice(1), f]), false, 2300);
 }
@@ -1002,8 +1042,8 @@ const bi = (creole, fr) => kr() === 3 ? `<span class="bi"><b lang="gcr">${colle(
 const aToiHTML = fr => kr() > 1 ? `<span class="dit kr"><b lang="gcr">A to pou jwé !</b><small>${fr}</small></span>` : `<span class="dit">${fr}</span>`;
 const bonjour = () => { const h = new Date().getHours(), soir = h >= 12 || h < 4; return `<b lang="gcr">${soir ? 'Bonswè' : 'Bonjou'}</b>`; }; // en Guyane, on dit bonsoir dès midi
 const carnetCreole = () => {
-  const toutes = [...new Map([...Object.values(PALO).flat(), ...ADIEU, ...KRIK].map(x => [x[0], x])).values()], vus = toutes.filter(x => S.palo[x[0]]), nd = DOLOS.filter(d => S.dolos[d[0]]);
-  return `<h2>Le créole de la table</h2><p>Chaque partie finie apporte un dolo, un proverbe guyanais. Les phrases entendues à table se notent ici.</p><h3>Dolos, ${nd.length} sur ${DOLOS.length}</h3>${nd.length ? nd.map(d => `<div class="dolo"><p lang="gcr">${d[0]}</p><span>${d[1]} <i>${d[2]}</i></span></div>`).join('') : '<p>Aucun pour l\'instant. Termine une partie.</p>'}<h3>Entendu à table, ${vus.length} sur ${toutes.length}</h3>${vus.length ? `<table class="tab mots">${vus.map(x => `<tr><td lang="gcr"><b>${colle(x[0])}</b></td><td>${colle(x[1])}</td></tr>`).join('')}</table>` : '<p>Tends l\'oreille, ça parle.</p>'}
+  const toutes = [...new Map([...Object.values(PALO).flat(), ...ADIEU, ...KRIK].map(x => [x[0], x])).values()], vus = toutes.filter(x => S.palo[x[0]]), nd = DOLOS.filter(d => S.dolos[d[0]]), nm = MASAK.filter(m => S.masak[m[0]]);
+  return `<h2>Le créole de la table</h2><p>Chaque partie finie apporte un dolo, un proverbe guyanais. Les phrases entendues à table se notent ici.</p><h3>Dolos, ${nd.length} sur ${DOLOS.length}</h3>${nd.length ? nd.map(d => `<div class="dolo"><p lang="gcr">${d[0]}</p><span>${d[1]} <i>${d[2]}</i></span></div>`).join('') : '<p>Aucun pour l\'instant. Termine une partie.</p>'}<h3>Masak, ${nm.length} sur ${MASAK.length}</h3>${nm.length ? `<table class="tab mots">${nm.map(m => `<tr><td lang="gcr"><b>${colle(m[0])}</b><br>${m[2]}</td><td>${colle(m[1])}<br>${m[3]}</td></tr>`).join('')}</table>` : '<p>Entre deux donnes, quelqu\'un lance parfois "Masak masak ?". La table répond "Kanm !", puis il faut deviner.</p>'}<h3>Entendu à table, ${vus.length} sur ${toutes.length}</h3>${vus.length ? `<table class="tab mots">${vus.map(x => `<tr><td lang="gcr"><b>${colle(x[0])}</b></td><td>${colle(x[1])}</td></tr>`).join('')}</table>` : '<p>Tends l\'oreille, ça parle.</p>'}
 <h3>Compter ses dominos</h3><div class="chif">${CHIF.map((x, i) => `<span>${dominoSVG(i, i, S.r.bois)}<b lang="gcr">${x}</b></span>`).join('')}</div><h3>Pour s'y retrouver</h3><table class="tab mots">${[['mo, to, li', 'je, tu, il ou elle'], ['nou, zòt, yé', 'nous, vous, ils ou elles'], ['Mo ka jwé', 'Je joue, je suis en train de jouer'], ['Mo ké jwé', 'Je jouerai'], ['Mo té ka jwé', 'Je jouais'], ['Mo pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Mo kart', 'Ma carte'], ['Kart-a, kart-ya', 'La carte, les cartes']].map(x => `<tr><td lang="gcr"><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table>`;
 };
 
@@ -1137,7 +1177,7 @@ const APPRE = [
 ];
 
 const GRAVURES = [ // id, nom, condition écrite
-  ['oreille', 'Dòkò', 'Entendre trente phrases de créole à table'], ['dolo', 'Potomitan', 'Réunir tous les dolos dans ton carnet'],
+  ['oreille', 'Dòkò', 'Entendre trente phrases de créole à table'], ['dolo', 'Potomitan', 'Réunir tous les dolos dans ton carnet'], ['masak', 'Kanm !', 'Trouver les huit masak de la table'],
   ['premier', 'Ma première', 'Gagner une partie'], ['cochon1', 'Groin', 'Mettre ton premier cochon'], ['cochon10', 'La porcherie', 'Mettre dix cochons'], ['doublecochon', 'Deux d\'un coup', 'Mettre deux cochons dans la même partie'],
   ['cochonmoi', 'Beau joueur', 'Finir cochon toi-même'], ['bloque5', 'Serrurier', 'Gagner cinq manches bloquées'], ['chire', 'Chiré', 'Vivre une partie chirée'], ['claque', 'Table fendue', 'Claquer cinquante dominos'],
   ['capot', 'Capot', 'Prendre les huit plis à la belote'], ['belote5', 'Couple royal', 'Annoncer cinq fois belote et rebelote'], ['carre', 'Carré', 'Annoncer un carré'], ['dedans10', 'Dedans', 'Mettre dix fois l\'équipe d\'en face dedans'],
@@ -1273,7 +1313,7 @@ const PIC = {
 const pic = (n, cl = '') => `<svg class="pic ${cl}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${PIC[n]}</svg>`;
 // Gravures : un petit dessin au couteau par trophée
 const COUTEAU = {
-  oreille: 'M4 10h28v18H16l-8 8v-8H4ZM10 17h16M10 22h10M36 16q8 6 0 14M40 12q12 10 0 22', dolo: 'M10 8q14-6 28 0-14 6-28 0ZM10 8l4 30q10 5 20 0l4-30M11 16l8 20M20 11l4 28M28 11l-4 28M37 16l-8 20M4 4l8 6M44 4l-8 6',
+  oreille: 'M4 10h28v18H16l-8 8v-8H4ZM10 17h16M10 22h10M36 16q8 6 0 14M40 12q12 10 0 22', masak: 'M12 17q0-11 12-11t12 11q0 7-7 10-5 2-5 7M24 40v1M6 12l-3-4M42 12l3-4M6 30l-4 2M42 30l4 2', dolo: 'M10 8q14-6 28 0-14 6-28 0ZM10 8l4 30q10 5 20 0l4-30M11 16l8 20M20 11l4 28M28 11l-4 28M37 16l-8 20M4 4l8 6M44 4l-8 6',
   premier: 'M12 40V10l-6 6M4 40h16M30 14l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z', cochon1: 'M6 26q0-14 18-14t18 14-18 14S6 40 6 26ZM10 16 8 6l9 6M38 16l2-10-9 6M18 26h12q3 8-6 8t-6-8M22 29v2M26 29v2M16 21v1M32 21v1', cochon10: 'M4 22 24 6l20 16v20H4ZM16 32q0-7 8-7t8 7-8 7-8-7M22 32v2M26 32v2', doublecochon: 'M3 28q0-9 10-9t10 9-10 9-10-9M25 22q0-9 10-9t10 9-10 9-10-9M11 28v2M15 28v2M33 22v2M37 22v2',
   cochonmoi: 'M24 42V24M14 24q0-14 10-18 10 4 10 18ZM10 42h28M20 16h8', bloque5: 'M10 20h28v22H10ZM15 20v-6a9 9 0 0 1 18 0v6M24 28v7', chire: 'M8 6h32v14l-6 4 5 4-7 5 5 4-9 7-4-6-6 5-3-7-7 3ZM16 14h16', claque: 'M4 24h40M8 24v18M40 24v18M24 24l-5 8 7 4-4 8M24 4v12M14 8l5 8M34 8l-5 8',
   capot: 'M4 32q2-12 12-13l5-8h14l6 9q5 2 5 12ZM12 32a4 4 0 1 0 8 0M30 32a4 4 0 1 0 8 0M20 19h18', belote5: 'M6 38V16l9 8 9-14 9 14 9-8v22ZM6 32h36', carre: 'M6 6h16v16H6ZM26 6h16v16H26ZM6 26h16v16H6ZM26 26h16v16H26Z', dedans10: 'M6 10v32h36V10M24 4v24M15 20l9 9 9-9',
@@ -1479,7 +1519,8 @@ const caractere = j => { const t = TEMPER[P.gens[j]] || {}; return P.gens[j] ===
 const permis = m => P.e.phase === 'range' || J.coups(P.e).some(x => ['passe', 'pioche', 'prend', 'coinche', 'surcoinche', 'v', 'c', 't'].every(k => x[k] === m[k]) && (!m.l || m.l.length === x.l?.length && m.l.every(c => x.l.includes(c))));
 const jeJoue = (m, v) => { if (aToi() && !vue.pause && !tiroir && !$('.surge') && permis(m)) coup(m, v); }; // un appui de trop, ou en retard, ne fait rien
 
-function ouvreTable() {
+function ouvreTable() { fermeFeuille(); // une feuille restée ouverte bloquerait la nouvelle table
+ 
   ecranActuel = 'table'; const c = P.ciel || 'matin'; SON.climat(c);
   $('#app').innerHTML = `<section class="jeu" id="jeu">${decor(c, { par: 'xMidYMid slice' })}<header class="barre"><button class="rond" id="quitte" aria-label="Pause">${pic('pause')}</button><button class="ardoise" id="ardoise" aria-label="Voir le détail des scores"></button><button class="rond" id="rythme" aria-label="Régler le rythme et le son">${pic('vite')}</button></header>
 <div class="gens" id="gens"></div><div class="plateau n${S.r.nappe}" id="plateau">${graveTable()}</div><div class="tapis" id="tapis"></div><div class="bas"><div id="temps"></div><div class="pied"><div class="agir" id="agir" aria-live="polite"></div>${P.sansConseil ? '' : `<button class="rond" id="souffle" aria-label="Demander un conseil" style="--fondpic:#0b3a44">${pic('conseil')}</button>`}</div><div class="main" id="main"></div></div></section>`;
@@ -1494,12 +1535,13 @@ const placeGens = () => { const n = P.e.n, l = suite(n - 1).map(i => i + 1); ret
 function humeurs(j) { return vue.hum?.[j] || (P.e.tour === j && P.e.phase !== 'fin' ? 'pense' : 'calme'); }
 function dessineGens() {
   const e = P.e, act = e.phase === 'finDonne' || e.phase === 'fin' || vue.pli || vue.distr ? -1 : e.tour;
-  const sig = placeGens().map(j => {
-    const nb = e.o.variante === 'treize' ? '' : vue.nb?.[j] ?? e.mains[j].length;
+  const g = $('#gens'), l = placeGens(); if ([...g.children].map(x => x.dataset.j).join() !== l.join()) g.innerHTML = l.map(j => `<div class="jr" data-j="${j}"><svg viewBox="0 -16 120 150" aria-hidden="true"></svg><div class="plaque"></div></div>`).join('');
+  l.forEach((j, i) => { // seul ce qui a changé est redessiné : les visages glissent au lieu de sauter
+    const b = g.children[i], h = humeurs(j), co = !!vue.cochon?.includes(j), nb = e.o.variante === 'treize' ? '' : vue.nb?.[j] ?? e.mains[j].length;
     const x = nb === '' ? '' : `<span class="reste ${nb < 3 && P.jeu !== 'belote' && !vue.distr ? 'peu' : ''}" aria-label="${nb} ${P.jeu === 'domino' ? 'domino' : 'carte'}${nb > 1 ? 's' : ''}"><i class="${P.jeu === 'domino' ? 'dm' : ''}"></i><b class="nb">${nb}</b></span>` + (P.jeu === 'belote' ? (j === e.preneur && e.atout >= 0 ? `<span class="role">prend ${e.atout < 4 ? enseigne(e.atout) : ''}</span>` : j === e.donneur ? '<span class="role">donne</span>' : '') : '');
-    return `<div class="jr ${act === j ? 'actif' : ''}" data-j="${j}">${portrait(qui(j).av, humeurs(j), vue.cochon?.includes(j))}<div class="plaque"><span class="${estEquipe(e) && j === 2 ? 'eq' : ''}">${qui(j).nom.replace('Tatie ', '')}</span><small>${x}</small></div></div>`;
-  }).join('');
-  if (vue.sig !== sig) { const b = [...document.querySelectorAll('.bulle')].map(x => [x.parentNode.dataset.j, x]); $('#gens').innerHTML = sig; b.forEach(([j, x]) => $(`.jr[data-j="${j}"]`)?.append(x)); vue.sig = sig; }
+    const q = `<span class="${estEquipe(e) && j === 2 ? 'eq' : ''}">${qui(j).nom.replace('Tatie ', '')}</span><small>${x}</small>`;
+    if (b.vis !== h + co) { b.vis = h + co; b.children[0].innerHTML = visage(qui(j).av, h, co); } if (b.pl !== q || !vue.sig) { b.pl = q; b.children[1].innerHTML = q; } b.classList.toggle('actif', act === j);
+  }); vue.sig = 1;
 }
 const ptsVus = j => P.e.scores[j] - (P.e.o.variante === 'treize' && P.e.resu && !vue.montre ? P.e.resu.s[j] : 0); // le total attend que les cartes soient retournées
 function dit(j, x, fort = false, ms = 1700) {
@@ -1525,7 +1567,7 @@ function ardoise() {
     const joue = e.preneur >= 0 && (e.phase === 'jeu' || vue.pli || e.resu), o = joue ? objectif(e) : null, but = e.o.donnes ? 0 : e.o.cible;
     h = [0, 1].map(q => `<span class="camp c${q} ${e.scores[q] > e.scores[1 - q] ? 'devant' : ''}"><small>${q ? 'Eux' : 'Nous'}</small><b>${e.scores[q]}</b>${but ? `<i class="jg"><i style="width:${Math.min(100, e.scores[q] / but * 100)}%"></i></i>` : ''}</span>`); h.splice(1, 0, `<span class="mil"><small>${but ? 'partie en' : 'donne'}</small><b>${but || `${e.donne}/${e.o.donnes}`}</b></span>`); h = `<span class="lig l3">${h.join('')}</span>`;
     const J2 = q => { const p = o.B(q); return `<span class="jeuP ${o.a === q ? 'prend' : ''}"><b>${e.pts[q]}</b>${p ? `<em> +${p}</em>` : ''}</span>`; };
-    bas = o ? `${J2(0)}<span>ce jeu, pli ${Math.min(8, e.nbPlis + (vue.pli || e.phase !== 'jeu' ? 0 : 1))}/8</span>${J2(1)}</span><span class="ce ctr">${etatContrat(e, o)}` : `<span>Donne ${e.donne}, ${e.phase === 'encheres' ? 'les annonces' : 'qui prend ?'}</span>`;
+    bas = o ? `${J2(0)}<span><i class="moyen">ce jeu, </i>pli ${Math.min(8, e.nbPlis + (vue.pli || e.phase !== 'jeu' ? 0 : 1))}/8</span>${J2(1)}</span><span class="ce ctr">${etatContrat(e, o)}` : `<span>Donne ${e.donne}, ${e.phase === 'encheres' ? 'les annonces' : 'qui prend ?'}</span>`;
   } else {
     const dom = P.jeu === 'domino', eq = dom && e.o.equipes, l = eq ? [0, 1] : [0, ...placeGens()], pt = dom && e.o.points, V = j => dom ? (pt ? e.totaux[j] : (vue.avantChire || e.victoires)[j]) : ptsVus(j), v = l.map(V), bas1 = !dom && e.o.variante === 'course', top = bas1 ? Math.min(...v) : Math.max(...v), egal = v.every(x => x === v[0]), presque = dom && !pt && v.some(x => x === e.o.manches - 1);
     h = `<span class="lig l${l.length}">${l.map((j, i) => { const risque = presque && !v[i] && e.o.manches > 1; return `<span class="camp ${j === 0 ? 'moi' : ''} ${!egal && v[i] === top ? 'devant' : ''} ${risque ? 'risque' : ''}"><small>${eq ? (j ? `${court(1)}, ${court(3)}` : `Toi, ${court(2)}`) : court(j)}</small>${dom && !pt && e.o.manches <= 5 ? `<b class="pts" aria-label="${v[i]} sur ${e.o.manches}">${suite(e.o.manches).map(q => `<i class="${q < v[i] ? 'ok' : ''}"></i>`).join('')}</b>` : `<b>${v[i]}${dom && !pt ? `<em>/${e.o.manches}</em>` : ''}</b>`}</span>`; }).join('')}</span>`;
@@ -1534,8 +1576,8 @@ function ardoise() {
   const x = `${h}<span class="ce">${bas}</span>`; if (z.dataset.h === x) return; const av = [...z.querySelectorAll('.camp b')].map(b => b.innerHTML); z.innerHTML = x; z.dataset.h = x; if (av.length) z.querySelectorAll('.camp b').forEach((b, i) => { if (av[i] !== undefined && av[i] !== b.innerHTML) b.classList.add('bouge'); });
 }
 function etatContrat(e, o) { // où en est l'équipe qui a pris
-  const nous = o.a === 0, k = e.contrat, dit = k ? ` ${k.v === 250 ? 'capot' : k.v}${e.mult > 1 ? ' x' + e.mult : ''}` : '', deb = `${nous ? 'Vous avez' : 'Ils ont'} ${k ? 'annoncé' : 'pris'}${dit}`; if (e.resu) return `<span>${deb}</span>`;
-  if (o.plis) return `<span>${deb} : ${e.plis[1 - o.a] ? '<b class="ko">raté</b>' : `<b>${8 - e.plis[o.a]} plis</b> à faire`}</span>`; const r = o.n - e.pts[o.a], dehors = 162 - e.pts[0] - e.pts[1]; return `<span>${deb} : ${r <= 0 ? '<b class="ok">c\'est fait</b>' : r > dehors ? '<b class="ko">c\'est perdu</b>' : `encore <b>${r}</b> point${r > 1 ? 's' : ''}`}</span>`;
+  const nous = o.a === 0, k = e.contrat, dit = k ? ` ${k.v === 250 ? 'capot' : k.v}${e.mult > 1 ? ' x' + e.mult : ''}` : '', deb = k ? `${nous ? 'Votre' : 'Leur'}${dit}` : `${nous ? 'Vous avez' : 'Ils ont'} pris`; if (e.resu) return `<span>${deb}</span>`;
+  if (o.plis) return `<span>${deb} : ${e.plis[1 - o.a] ? '<b class="ko">raté</b>' : `<b>${8 - e.plis[o.a]} plis</b> à faire`}</span>`; const r = o.n - e.pts[o.a], dehors = 162 - e.pts[0] - e.pts[1]; return `<span>${deb} : ${r <= 0 ? '<b class="ok">c\'est fait</b>' : r > dehors ? '<b class="ko">c\'est perdu</b>' : `encore <b>${r}</b><i class="large"> point${r > 1 ? 's' : ''}</i>`}</span>`;
 }
 function envole(txt, q) { // les points du pli montent vers le tableau
   if (calme()) return; const a = $('#tapis')?.getBoundingClientRect(), b = $('#ardoise .jeuP' + (q ? ':last-child' : ''))?.getBoundingClientRect(); if (!a || !b) return; const d = document.createElement('div'); d.className = 'envol'; d.textContent = txt; d.style.cssText = `left:${a.x + a.width / 2}px;top:${a.y + a.height / 2}px`; $('#jeu').append(d);
@@ -1586,6 +1628,7 @@ function dessine() { if (ecranActuel !== 'table') return; ardoise(); dessineGens
 const aToi = () => !!P && P.e.tour === 0 && !vue.pli && !vue.distr && ['jeu', 'prise1', 'prise2', 'encheres', 'range'].includes(P.e.phase);
 const agir = h => { const a = $('#agir'); if (a.dataset.h !== h) { a.innerHTML = h; a.dataset.h = h; } };
 const rangB = c => BEL.R[c & 7], coul = c => P.jeu === 'belote' ? c >> 3 : c & 3, rangT = c => P.jeu === 'belote' ? rangB(c) : CHI.R[c >> 2];
+const FACES = {}, faceFixe = c => FACES[P.jeu + c + S.r.couleurs] ||= carteSVG(rangT(c), coul(c), S.r.couleurs); // la main garde ses dessins, une carte n'y figure qu'une fois
 const face = c => carteSVG(rangT(c), coul(c), S.r.couleurs), nomCarte = c => ({ V: 'Valet', D: 'Dame', R: 'Roi', A: 'As' }[rangT(c)] || rangT(c)) + ' de ' + NOMSC[coul(c)].toLowerCase();
 
 /* ----- La main du joueur ----- */
@@ -1595,6 +1638,10 @@ function triMain(l) {
   return S.r.tri === 'couleur' ? l.slice().sort((a, b) => (a & 3) - (b & 3) || a - b) : l.slice().sort((a, b) => a - b);
 }
 function dessineMain() { const f = document.activeElement?.closest?.('#main') ? document.activeElement.dataset.c : null; etaleMain(); if (f !== null && f !== undefined) ($(`#main [data-c="${f}"]`) || $('#main [data-c]'))?.focus({ preventScroll: true }); if (prise?.actif) { const b = $(`#main [data-c="${prise.c}"]`); if (b) { prise.b = b; b.classList.add('tire'); b.style.transform = prise.t; } else prise = null; } }
+function poseMain(m, l) { // chaque carte garde son bouton : elle glisse à sa nouvelle place quand la main change
+  const av = new Map([...m.children].map(b => [b.dataset.c, b])), neuf = l.map(x => { const k = String(x.c); let b = av.get(k); av.delete(k); if (!b) { b = document.createElement('button'); b.dataset.c = k; } if (b.className !== x.cl) b.className = x.cl; if (b.st !== x.st || b.style.transform) { b.st = x.st; b.style.cssText = x.st; } if (b.de !== x.de) { b.de = x.de; b.innerHTML = x.de; } if (b.no !== x.no) { b.no = x.no; b.setAttribute('aria-label', x.no); } return b; });
+  av.forEach(b => b.remove()); neuf.forEach((b, i) => { if (m.children[i] !== b) m.insertBefore(b, m.children[i] || null); });
+}
 function etaleMain() {
   const m = $('#main'), e = P.e, W = Math.min(innerWidth - 16, 900), l = triMain(e.mains[0]), ok = aToi(); if (P.jeu === 'chinois' && e.o.variante === 'treize') { m.innerHTML = ''; m.style.height = '0'; return; }
   const jou = new Set(), libre = P.jeu === 'chinois' && !e.table; if (ok && e.phase === 'jeu' && !libre) J.coups(e).forEach(x => x.l ? x.l.forEach(c => jou.add(c)) : jou.add(x.t ?? x.c)); const gris = ok && S.r.aide && e.phase === 'jeu' && !libre, cl = c => (gris && !jou.has(c) ? 'non ' : '') + (vue.cache?.has(c) ? 'cache ' : '') + (vue.sel.includes(c) ? 'sel ' : '') + (vue.vise?.includes(c) ? 'vise' : '');
@@ -1602,12 +1649,12 @@ function etaleMain() {
   if (P.jeu === 'domino') {
     const nmax = Math.max(7, l.length), rangs = nmax > 10 && W < 600 ? 2 : 1, k = Math.ceil(nmax / rangs), w = Math.min(innerHeight < 560 ? 36 : 56, (W - 8) / k - 5), x0 = (W - Math.min(l.length, k) * (w + 5)) / 2;
     m.style.width = W + 'px'; m.style.height = rangs * (w * 2 + 6) + 4 + 'px';
-    m.innerHTML = l.map((t, i) => { const [a, b] = DOM.TUILES[t]; return `<button class="d ${cl(t)}" data-c="${t}" aria-label="Domino ${a} ${b}" style="width:${w}px;left:${x0 + (i % k) * (w + 5)}px;top:${Math.floor(i / k) * (w * 2 + 6)}px">${dominoSVG(a, b, S.r.bois)}</button>`; }).join(''); return;
+    poseMain(m, l.map((t, i) => { const [a, b] = DOM.TUILES[t]; return { c: t, cl: `d ${cl(t)}`, no: `Domino ${a} ${b}`, st: `width:${w}px;left:${x0 + (i % k) * (w + 5)}px;top:${Math.floor(i / k) * (w * 2 + 6)}px`, de: dominoSVG(a, b, S.r.bois) }; })); return;
   }
   const deux = l.length > 8 && (S.r.rangs === 'deux' || (S.r.rangs === 'auto' && W < 560)), k = deux ? Math.ceil(l.length / 2) : l.length, bas = innerHeight < 560;
   const w = Math.min(bas ? 62 : W > 700 ? 104 : 80, W / 4.6, (innerHeight * (deux ? .13 : .2)) / 1.4 * (deux ? 1.1 : 1)), pas = Math.min(w * .98, k > 1 ? (W - w - 4) / (k - 1) : 0), h = w * 1.4;
   m.style.width = W + 'px'; m.style.height = (deux ? h * 1.62 : h) + 'px';
-  m.innerHTML = l.map((c, i) => { const r = Math.floor(i / k), q = i % k, nb = r ? l.length - k : Math.min(k, l.length), x0 = (W - (nb - 1) * pas - w) / 2; return `<button class="c ${cl(c)}" data-c="${c}" aria-label="${nomCarte(c)}" style="width:${w}px;left:${x0 + q * pas}px;top:${r * h * .62}px;z-index:${i + 1}">${face(c)}</button>`; }).join('');
+  poseMain(m, l.map((c, i) => { const r = Math.floor(i / k), q = i % k, nb = r ? l.length - k : Math.min(k, l.length), x0 = (W - (nb - 1) * pas - w) / 2; return { c, cl: `c ${cl(c)}`, no: nomCarte(c), st: `width:${w}px;left:${x0 + q * pas}px;top:${r * h * .62}px;z-index:${i + 1}`, de: faceFixe(c) }; }));
 }
 // Toucher pour choisir, glisser vers la table pour jouer. Un seul doigt à la fois, suivi sur toute la fenêtre.
 let prise = null, finPrise = 0;
@@ -1738,7 +1785,7 @@ const refuseDoux = x => toast(x, 3200);
 const POSB = { 0: [0, 1], 1: [1, 0], 2: [0, -1], 3: [-1, 0] };
 function vueBelote() {
   const e = P.e, t = $('#tapis'), W = t.clientWidth, H = t.clientHeight, anti = S.r.sens !== 'horaire';
-  const bas = H < 200, w = bas ? Math.min(76, (H - 6) / 1.5) : Math.min(96, W * .2, (H - 44) / 3.1), pli = vue.pli || e.pli, d = vue.der;
+  const bas = H < 200, w = bas ? Math.min(76, (H - 6) / 1.5, W / 4.4) : Math.min(96, W * .2, (H - 44) / 3.1), pli = vue.pli || e.pli, d = vue.der;
   let h = pli.map(({ j, c }, i) => { let [x, y] = POSB[j]; if (!anti) x = -x; const [gx, gy, r] = bas ? [(x ? x * 1.5 : -y * .5) * w * 1.08, 0, 0] : [x * w * 1.12, y * w * .78, x * 7 + (i % 2 ? 2 : -2)]; return `<div class="c" data-p="${c}" style="width:${w}px;left:${W / 2 - w / 2 + gx}px;top:${(bas ? H / 2 : (H - 38) / 2) - w * .72 + gy}px;transform:rotate(${r}deg);z-index:${i + 1}">${face(c)}</div>`; }).join('');
   if (pli.length) { const m = BEL.maitre(pli, e.atout), g = pli[m], v = vue.pli ? vue.pliV : somme(pli.map(x => BEL.pts(x.c, e.atout))), nm = g.j ? qui(g.j).nom : 'toi'; h = h.replace(`class="c" data-p="${g.c}"`, `class="c maitre" data-p="${g.c}"`) + `<div class="info pli ${g.j % 2 ? 'eux' : 'nous'}"><b>${v}</b> point${v > 1 ? 's' : ''} ${vue.pli ? `pour ${nm}` : `au pli, ${nm} ${g.j ? 'tient' : 'tiens'}`.replace('toi tiens', 'tu tiens')}</div>`; }
   if (e.atout >= 0) h += `<div class="info" style="right:0;top:6px">${e.atout < 4 ? enseigne(e.atout) : ''}<span>${e.atout < 4 ? 'Atout' : e.atout === 4 ? 'Sans-atout' : 'Tout-atout'}${e.contrat ? ` ${e.contrat.v === 250 ? 'capot' : e.contrat.v}${e.mult > 1 ? ' x' + e.mult : ''}` : ''}<br><small>${S.r.memoire && e.atout < 4 ? `${8 - e.vus.filter(c => c >> 3 === e.atout).length - e.mains[0].filter(c => c >> 3 === e.atout).length} dehors` : e.preneur === 0 ? 'toi' : qui(e.preneur).nom.replace('Tatie ', '')}</small></span></div><button class="info" id="derpli" style="left:0;top:6px;min-height:44px" ${e.dernier ? '' : 'hidden'}>Dernier pli</button>`;
@@ -1813,11 +1860,12 @@ function vueCourse() {
   if (!aToi()) agir('');
 }
 function boutonsCourse() {
-  if (!aToi()) return; const e = P.e, v = vue.sel.length ? CHI.valide(e, vue.sel) : null;
+  if (!aToi()) return; const e = P.e, v = vue.sel.length ? CHI.valide(e, vue.sel) : null, plein = v && !v.ok && J.coups(e).filter(m => m.l && vue.sel.every(c => m.l.includes(c))).sort((a, b) => a.l.length - b.l.length || CHI.lit(a.l, e.o).f - CHI.lit(b.l, e.o).f)[0]; // la plus petite combinaison autour des cartes choisies
   if ($('#mot')) $('#mot').innerHTML = motCourse();
-  if (J.coups(e)[0].passe) agir('<button class="btn petit" id="passe">Rien au-dessus, je passe</button>'); else agir(`${e.table ? '<button class="btn blanc petit" id="passe">Passe</button>' : ''}<button class="btn petit" id="jouer" ${v?.ok ? '' : 'disabled'}>${v?.ok && v.q.n > 1 ? 'Jouer les ' + v.q.n : 'Jouer'}</button><button class="rond" id="propose" aria-label="Montrer un coup possible" title="Un coup possible">${pic('main')}</button><button class="rond" id="tri" aria-label="Trier par ${S.r.tri === 'couleur' ? 'force' : 'couleur'}" title="Trier">${pic('tri')}</button>`);
+  if (J.coups(e)[0].passe) agir('<button class="btn petit" id="passe">Rien au-dessus, je passe</button>'); else agir(`${e.table ? '<button class="btn blanc petit" id="passe">Passe</button>' : ''}${plein ? '<button class="btn petit" id="complete">Compléter</button>' : `<button class="btn petit" id="jouer" ${v?.ok ? '' : 'disabled'}>${v?.ok && v.q.n > 1 ? 'Jouer les ' + v.q.n : 'Jouer'}</button>`}<button class="rond" id="propose" aria-label="Montrer un coup possible" title="Un coup possible">${pic('main')}</button>${plein ? '' : `<button class="rond" id="tri" aria-label="Trier par ${S.r.tri === 'couleur' ? 'force' : 'couleur'}" title="Trier">${pic('tri')}</button>`}`);
+  if ($('#complete')) $('#complete').onclick = () => { vue.sel = plein.l.slice(); vue.vise = null; SON.joue('prend'); dessineMain(); boutonsCourse(); };
   if ($('#jouer')) $('#jouer').onclick = () => joueSelection(.5); if ($('#passe')) $('#passe').onclick = () => jeJoue({ passe: 1 });
-  if (!$('#tri')) return; $('#tri').onclick = () => { S.r.tri = S.r.tri === 'couleur' ? 'force' : 'couleur'; garde(); SON.joue('carte'); dessineMain(); boutonsCourse(); };
+  if (!$('#propose')) return; if ($('#tri')) $('#tri').onclick = () => { S.r.tri = S.r.tri === 'couleur' ? 'force' : 'couleur'; garde(); SON.joue('carte'); dessineMain(); boutonsCourse(); };
   $('#propose').onclick = () => { const l = J.coups(e).filter(m => m.l).sort((a, b) => a.l.length === b.l.length ? CHI.lit(a.l, e.o).f - CHI.lit(b.l, e.o).f : b.l.length - a.l.length), u = [], k = new Set(); for (const m of l) { const q = CHI.lit(m.l, e.o), s = q.k + (q.n === 1 ? m.l[0] : q.f); if (!k.has(s)) { k.add(s); u.push(m.l); } } if (!u.length) return refuseDoux('Rien ne passe au-dessus, tu peux passer.'); const n = e.pli.length + '/' + e.mains[0].length; if (vue.propN !== n) { vue.prop = -1; vue.propN = n; } vue.prop = (vue.prop + 1) % u.length; vue.sel = u[vue.prop].slice(); SON.joue('prend'); dessineMain(); boutonsCourse(); };
 }
 function joueSelection(v) { const r = CHI.valide(P.e, vue.sel); if (!r.ok) { dessineMain(); return refuse(r.x); } jeJoue({ l: vue.sel.slice() }, v); }
@@ -1862,7 +1910,7 @@ function finDonne() {
   const reagit = () => { if (gagne) { SON.joue('gagne'); placeGens().forEach(j => humeur(j, estEquipe(e) && j === 2 ? 'rire' : 'triste', 3500)); if (Math.random() < .8) plus(() => estEquipe(e) && kr() && Math.random() < .5 ? parle(2, 'nous') : parle(placeGens()[0], 'perd'), 400); } else if (!r.nulle) { SON.joue('perd'); const g = r.j || (P.jeu === 'belote' ? 1 : 0); if (g) { humeur(g, 'rire', 3500); plus(() => parle(g, 'gagne', .8), 400); } if (estEquipe(e)) plus(() => parle(2, 'reproche', .5), 1100); } };
   if (P.jeu === 'chinois' && e.o.variante === 'treize') plus(reagit, delai - 500); else reagit();
   gardePartie(); dessine();
-  plus(() => { if (fin) return bilan(h); feuille(`${h}${gesteHTML(e)}`); const va = moi => { if (P?.e !== e || e.phase !== 'finDonne') return; fermeFeuille(); clearTimeout(vue.seul); if (P.graine === undefined) secoueHasard(e); J.continuer(e, moi); vue.cochon = null; vue.hum = {}; vue.sel = []; P.avant = null; gardePartie(); debutDonne(); }; $('#suivante').onclick = () => va(); $('#suivante').focus({ preventScroll: true }); brancheGeste(va); if (S.r.suite && !$('#coupe')) { $('#suivante').classList.add('remplit'); vue.seul = plus(va, 5000); } }, delai);
+  plus(() => { if (fin) return bilan(h); feuille(`${h}${gesteHTML(e)}${masakHTML()}`); brancheMasak(); const va = moi => { if (P?.e !== e || e.phase !== 'finDonne') return; fermeFeuille(); clearTimeout(vue.seul); if (P.graine === undefined) secoueHasard(e); J.continuer(e, moi); vue.cochon = null; vue.hum = {}; vue.sel = []; P.avant = null; gardePartie(); debutDonne(); }; $('#suivante').onclick = () => va(); $('#suivante').focus({ preventScroll: true }); brancheGeste(va); if (S.r.suite && !$('#coupe')) { $('#suivante').classList.add('remplit'); vue.seul = plus(va, 5000); } }, delai);
 }
 /* ----- Battre et couper soi-même ----- */
 function gesteHTML(e) { // qui bat, qui coupe : quand c'est à toi, le geste lance la donne suivante
@@ -1940,7 +1988,7 @@ const LIBRE = { jeu: 'domino', force: 2, chrono: 0, surge: 0, ciel: 'auto', gens
   belote: { mode: 'classique', cible: 501, donnes: 0, annonces: true, sansTout: true, pisser: false, defausseLibre: true },
   domino: { table: '3', manches: 3, points: 0, chire: true, depart: 'gagnant', egalite: 'nulle' },
   chinois: { variante: 'course', joueurs: 4, toutes: false, fin: 'd5', retour: true, brelan: true, basses: false, couleurHaut: true, derniere: true, double: true, deuxCher: false, gagnantCommence: false, bonus: true } };
-const VIDE = () => ({ v: 1, nom: '', av: { g: 'n', p: '#7a4a2e', c: 'vanilles', k: '#1a0f0c', t: 'capuche', h: '#ffb321', a: ['ecouteurs'] }, r: { ...REGL }, libre: copie(LIBRE), notes: {}, st: {}, gens: {}, grav: {}, jours: {}, tournoi: null, partie: null, lu: {}, palo: {}, dolos: {}, inscrit: 0 });
+const VIDE = () => ({ v: 1, nom: '', av: { g: 'n', p: '#7a4a2e', c: 'vanilles', k: '#1a0f0c', t: 'capuche', h: '#ffb321', a: ['ecouteurs'] }, r: { ...REGL }, libre: copie(LIBRE), notes: {}, st: {}, gens: {}, grav: {}, jours: {}, tournoi: null, partie: null, lu: {}, palo: {}, dolos: {}, masak: {}, inscrit: 0 });
 const complete = (b, x) => { for (const k in b) if (x[k] === undefined || x[k] === null && b[k] !== null) x[k] = b[k]; else if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && k !== 'av') complete(b[k], x[k]); return x; };
 const rajeunit = x => { // reprend les visages et réglages d'une sauvegarde plus ancienne
   const a = x.av; if (!a.g) { a.g = 'n'; a.t = 'tee'; if (a.c === 'foulard') { a.c = 'court'; a.a = [...a.a, 'foulard']; } a.a = a.a.filter(q => q !== 'soleil'); } const vu = new Set(); a.a = a.a.filter(q => { const p = placeDe(q); if (!p || vu.has(p)) return false; vu.add(p); return true; });

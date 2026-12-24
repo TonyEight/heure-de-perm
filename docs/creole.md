@@ -5,6 +5,7 @@
 - [Les sources](#les-sources)
 - [Les répliques](#les-répliques)
 - [Les dolos](#les-dolos)
+- [Les masak](#les-masak)
 - [Dans les niveaux](#dans-les-niveaux)
 - [Ajouter ou corriger une phrase](#ajouter-ou-corriger-une-phrase)
 - [À relire](#à-relire)
@@ -32,8 +33,9 @@ Les formules propres à la Guadeloupe ou à la Martinique restent dehors. Les mo
 | Quand le surgé arrive | "Panga !", "Véyé !" ou "Arété !" |
 | Sur les boutons | avec le réglage "Presque tout" : "Annou jwé !" pour lancer, "Séparé !" pour la donne suivante, "Koupé !" pour couper, "Antann roun tibi !" en pause |
 | En fin de partie | un dolo, c'est-à-dire un proverbe guyanais, avec sa traduction et son sens |
-| Dans le carnet | l'onglet "Créole" garde les dolos reçus, les phrases entendues, les chiffres d'un domino et une courte aide de grammaire |
-| Sur la table | deux gravures : "Dòkò" pour trente phrases entendues, "Potomitan" pour tous les dolos |
+| Entre deux donnes | "Masak masak ?", "Kanm !" : une devinette guyanaise, avec trois réponses au choix |
+| Dans le carnet | l'onglet "Créole" garde les dolos reçus, les masak trouvés, les phrases entendues, les chiffres d'un domino et une courte aide de grammaire |
+| Sur la table | trois gravures : "Dòkò" pour trente phrases entendues, "Potomitan" pour tous les dolos, "Kanm !" pour tous les masak |
 
 Deux réglages existent dans "Ambiance" : "Créole à table" (aucun, un peu, souvent, presque tout) et "Traduire le créole".
 
@@ -48,6 +50,11 @@ Deux réglages existent dans "Ambiance" : "Créole à table" (aucun, un peu, sou
 | W | [Créole guyanais](https://fr.wikipedia.org/wiki/Cr%C3%A9ole_guyanais), Wikipédia, liste des dolos |
 | C | "La Guyane des proverbes", Auxence Contout, cité par [Kaseko](https://kaseko.fr/Creole/Dolo/Dolo-kreol_Tanbou.html) |
 | L | [Proverbes et histoires créoles](https://www.ctguyane.fr/www/wp-content/uploads/2020/04/ppite-2-2019-octobre-lidois-dolos-croles.pdf), Jean-Paul Lidois. L'orthographe d'origine, par exemple "Dilo tombé pa gain ramassé", a été modernisée |
+| H | [Gombo Zhèbes](https://www.gutenberg.org/ebooks/44866), Lafcadio Hearn, 1885, domaine public : les seuls proverbes que l'auteur attribue à la Guyane. Orthographe modernisée |
+| M | [Mariage en créole](https://kaseko.fr/Creole/Mariage_en_creole.html), Kaseko, qui cite ce dolo dans un texte lu à Saint-Laurent-du-Maroni en 2004 |
+| Q | Auxence Contout, cité par [A nou Kapel](https://anoukapel.canalblog.com/archives/2007/11/15/6895541.html), lu dans un extrait de moteur de recherche seulement |
+| R | [Krakemanto](http://www.krakemanto.gf/masak.html), lu dans un extrait de moteur de recherche seulement |
+| D | Léon-Gontran Damas, "Veillées noires", cité par [Krakemanto](http://www.krakemanto.gf/annoulidamas.html), lu dans un extrait de moteur de recherche seulement |
 | G | [Dolos ou proverbes créoles](http://laguyane.unblog.fr/2009/02/14/dolos-ou-proverbes-creole/), blog guyancaravel, lu dans un extrait de moteur de recherche seulement |
 | J | phrase composée pour le jeu |
 
@@ -176,6 +183,7 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 
 | Dolo | Traduction | Sens | Source |
 |---|---|---|---|
+| Tout jwé sa jwé, mé bwa la zòrè, sa pa jwé. | Tout jeu est un jeu, mais un bout de bois dans l'oreille, ce n'est pas jouer. | On peut rire de tout, sauf de ce qui fait mal. | H |
 | A grenn douri ka plen sak douri. | C'est grain par grain que le riz remplit le sac. | Petit à petit, on y arrive. | W |
 | Roun lanmen lavé ròt. | Une main lave l'autre. | Il faut s'entraider. | W |
 | Roun chyen pa ka kouri dèyè dé zo. | Un chien ne court pas après deux os. | On ne court pas deux lièvres à la fois. | W |
@@ -198,6 +206,32 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 | Sa ki andan tchò gnanm, a kouto oun so ki savé. | Ce qu'il y a dans le cœur de l'igname, seul le couteau le sait. | On ne connaît vraiment que ce qu'on ouvre. | L |
 | Mo sa féy tayòv, larozé pa ka touché mo. | Je suis une feuille de taro, la rosée ne me mouille pas. | Les moqueries glissent sur moi. | L |
 | Dilo tombé pa gen ranmasé. | L'eau renversée ne se ramasse pas. | Ce qui est fait est fait. | L |
+| Kabrit li ka monté ròch, li désann. | La chèvre qui monte sur le rocher doit en redescendre. | Qui est en haut un jour peut être en bas le lendemain. | H |
+| Pou manjé, tout bon ; pou palé, pa tout palò. | Pour manger, tout est bon ; pour parler, pas toute parole. | Il y a des choses qu'on garde pour soi. | H |
+| Sa tourt di laro bwa, a pa sa li di anba trap. | Ce que la tourterelle dit en haut de l'arbre, elle ne le dit pas sous le piège. | On fait le fier tant qu'il n'y a pas de danger. | L |
+| Si koulèv oulé viv, li pa pronminen gran chimen. | Si la couleuvre veut vivre, elle ne se promène pas sur le grand chemin. | Pour durer, mieux vaut rester discret. | H |
+| Poul sasé pangnen, pangnen kouvri li. | La poule a cherché le panier, le panier l'a recouverte. | Qui cherche les ennuis les trouve. | L |
+| Ago pa géri maleng. | Pardon ne guérit pas la plaie. | S'excuser ne répare pas tout. | H |
+| Piti moun ka kouri, yé pa savé séré. | Les petits courent, ils ne savent pas se cacher. | Cacher son jeu, ça s'apprend. | L |
+| Sa ki gadé gran bwa yé kòlè pa brilé yé. | Celui qui regarde la forêt avec des yeux en colère ne la brûle pas. | La colère seule ne change rien. | H |
+| A pa kou oun manman kòlè, li ka bat so pitit. | Ce n'est pas parce qu'une mère est en colère qu'elle bat son enfant. | Une menace n'est pas toujours suivie d'effet. | L |
+| Piti pa kouté so manman, li ka mouri gran solèy midi. | Le petit qui n'écoute pas sa mère meurt au grand soleil de midi. | Il faut écouter ceux qui savent. | H |
+| Gran kouté piti, piti kouté gran. | Les grands écoutent les petits, les petits écoutent les grands. | On apprend toujours des autres. | M |
+
+## Les masak
+
+Un masak est une devinette guyanaise. Le meneur demande "Masak masak ?", la table répond "Kanm !", puis la question tombe. Entre deux donnes, une fois par partie au plus, le joueur choisit parmi trois réponses. La carte est sous le bouton "Donne suivante" pour ne retarder personne.
+
+| Question | Traduction | Réponse | Traduction | Source |
+|---|---|---|---|---|
+| Ti koulan anba pon ? | Un petit courant sous un pont ? | Lang | la langue | Q |
+| Mo ka sabré divan, dèyè ka bouché ? | Je coupe devant, ça se referme derrière ? | Zégwi ké fil | l'aiguille et le fil | R |
+| Mo isi, mo laba ? | Je suis ici, je suis là-bas ? | Wéy | l'œil | Q |
+| Pou mo tchenbé dibout, fodré mo vant plen ? | Pour tenir debout, il me faut le ventre plein ? | Sak | le sac | R |
+| Dilo monté morn ? | De l'eau qui a grimpé la colline ? | Koko | la noix de coco | Q |
+| Trou san fon ? | Un trou sans fond ? | Bag | la bague | D |
+| Roun ranmyé ka chanté asou trwa montangn ? | Un ramier chante sur trois montagnes ? | Chodyè | la marmite, sur ses trois pierres | R |
+| Mo ka maché, li ka maché. Mo rété, li rété ? | Je marche, il marche. Je m'arrête, il s'arrête ? | Mo lonb | mon ombre | J |
 
 ## Dans les niveaux
 
@@ -218,7 +252,7 @@ Ces phrases figurent dans le texte des niveaux et des dédicaces, avec leur sens
 
 ## Ajouter ou corriger une phrase
 
-1. Ouvrir `build/code/creole.js`. Une réplique s'écrit `['créole', 'français', 'source']`, un dolo `['créole', 'traduction', 'sens', 'source']`.
+1. Ouvrir `build/code/creole.js`. Une réplique s'écrit `['créole', 'français', 'source']`, un dolo `['créole', 'traduction', 'sens', 'source']`, un masak `['question', 'traduction', 'réponse', 'traduction', 'source']`.
 2. Reporter la phrase dans les tableaux de cette page.
 3. Reconstruire avec `python3 -I build/construire.py`.
 4. Lancer `node tests/creole.js` : il vérifie que chaque phrase tient dans sa bulle sur tous les écrans, et qu'elle figure ici.
@@ -226,7 +260,8 @@ Ces phrases figurent dans le texte des niveaux et des dédicaces, avec leur sens
 ## À relire
 
 - **Les phrases notées J** : la grammaire est juste d'après les sources, l'usage à table reste à confirmer par quelqu'un qui le parle.
-- **Les deux dolos notés G et les trois notés L** : leur orthographe mérite un contrôle, comme le sens donné à celui de la feuille de taro.
+- **Les dolos notés G, H et L** : les sources H et L datent de 1885 et des années 1930. Leur orthographe a été modernisée, et mérite un contrôle. Le sens de "Piti moun ka kouri, yé pa savé séré" est une lecture du jeu.
+- **Le masak de l'ombre et celui de la bague** : la question vient d'un texte en français, la version créole est composée.
 - **"Séparé !" pour distribuer** : le lexique donne "couper en plusieurs parties égales". L'emploi aux cartes est supposé.
 - **"Gnanpwen" suivi d'un chiffre** : les deux mots sont attestés, la formule est composée.
 - **Les expressions de ta table** : aucune source écrite ne rapporte ce qui se criait vraiment dans les cours de lycée. C'est la meilleure contribution possible.

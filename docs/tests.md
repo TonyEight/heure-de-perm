@@ -31,6 +31,8 @@ La suite complète prend plusieurs minutes. Chaque fichier peut aussi se lancer 
 | `parcours.js` | des parties entières, par appuis et glissers, dans six formules : `domino`, `equipes`, `belote`, `contree`, `course`, `treize` |
 | `modes.js` | tournoi entier, partie du jour, copie et reprise de la progression |
 | `confort.js` | ancienne sauvegarde, quatre vitesses, accélération au toucher, pause, points affichés, reprise d'un coup, choix guidé des combinaisons |
+| `fluidite.js` | rien ne dépasse ni ne se cache sur six tailles d'écran, la main et les visages bougent sans être reconstruits, "Compléter", masak, la table répond après "Rejouer" |
+| `session.js` | une session entière par les seuls boutons visibles : inscription, trois niveaux, parties libres quittées, reprises et rejouées, partie du jour, tournoi |
 | `creole.js` | chaque phrase tient dans sa bulle sur quatre formats d'écran, fréquence selon le réglage, traduction, dolos, reprise des anciens réglages, liste à jour dans la documentation |
 | `horsligne.js` | le jeu redémarre serveur coupé, progression comprise |
 | `documentation.js` | liens, images et titres existants, contenu du jeu cité, typographie, absence de données privées |
@@ -40,10 +42,11 @@ La suite complète prend plusieurs minutes. Chaque fichier peut aussi se lancer 
 | Fichier | Usage |
 |---|---|
 | `ecrans.js` | photographie les écrans pour les relire : `node ecrans.js dossier tel`. Formats : `tel`, `ordi`, `petit` |
+| `navigateurs.js` | joue les cinq formules dans Firefox ou WebKit, le moteur de Safari : `node navigateurs.js firefox`. Il faut le pilote du navigateur, comme indiqué en tête du fichier |
 | `images.js` | refait les images de la documentation et les icônes |
 
 ## Ce qui reste à la main
 
 - Écouter les bruits et la musique.
-- Jouer sur un vrai téléphone, puis avec Safari et Firefox.
+- Jouer sur un vrai téléphone. Firefox 162 et WebKitGTK 2.52, sur ordinateur, terminent les cinq formules sans erreur. Safari lui-même reste à essayer sur un appareil Apple.
 - Faire relire le créole par quelqu'un qui le parle, comme expliqué dans [À relire](creole.md#à-relire).

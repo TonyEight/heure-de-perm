@@ -69,7 +69,7 @@ flowchart LR
 | `build/code/belote.js` | règles et adversaires de la belote et de la contrée |
 | `build/code/domino.js` | règles et adversaires du domino |
 | `build/code/chinois.js` | règles et adversaires de la course et du treize |
-| `build/code/creole.js` | répliques et dolos, avec traduction et source, et leur affichage |
+| `build/code/creole.js` | répliques, dolos et masak, avec traduction et source, et leur affichage |
 | `build/code/donnees.js` | personnages, niveaux, petits plus, gravures, répliques en français |
 | `build/code/art.js` | cartes, dominos, décors, gravures, pictogrammes |
 | `build/code/visages.js` | têtes, coiffures, hauts, accessoires |
@@ -166,7 +166,7 @@ Tout tient dans un objet `S`, enregistré sous la clé `heure-de-perm`.
 | `st` | compteurs du bulletin |
 | `gens` | parties jouées et gagnées avec chaque personnage |
 | `grav` | gravures obtenues, avec leur date |
-| `palo`, `dolos` | phrases entendues et dolos reçus |
+| `palo`, `dolos`, `masak` | phrases entendues, dolos reçus et masak trouvés |
 | `jours`, `tournoi` | partie du jour et tournoi |
 | `partie` | partie en cours |
 | `lu`, `inscrit` | règles déjà montrées, fiche remplie |

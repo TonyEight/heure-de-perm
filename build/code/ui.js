@@ -6,7 +6,7 @@ const LIBRE = { jeu: 'domino', force: 2, chrono: 0, surge: 0, ciel: 'auto', gens
   belote: { mode: 'classique', cible: 501, donnes: 0, annonces: true, sansTout: true, pisser: false, defausseLibre: true },
   domino: { table: '3', manches: 3, points: 0, chire: true, depart: 'gagnant', egalite: 'nulle' },
   chinois: { variante: 'course', joueurs: 4, toutes: false, fin: 'd5', retour: true, brelan: true, basses: false, couleurHaut: true, derniere: true, double: true, deuxCher: false, gagnantCommence: false, bonus: true } };
-const VIDE = () => ({ v: 1, nom: '', av: { g: 'n', p: '#7a4a2e', c: 'vanilles', k: '#1a0f0c', t: 'capuche', h: '#ffb321', a: ['ecouteurs'] }, r: { ...REGL }, libre: copie(LIBRE), notes: {}, st: {}, gens: {}, grav: {}, jours: {}, tournoi: null, partie: null, lu: {}, palo: {}, dolos: {}, inscrit: 0 });
+const VIDE = () => ({ v: 1, nom: '', av: { g: 'n', p: '#7a4a2e', c: 'vanilles', k: '#1a0f0c', t: 'capuche', h: '#ffb321', a: ['ecouteurs'] }, r: { ...REGL }, libre: copie(LIBRE), notes: {}, st: {}, gens: {}, grav: {}, jours: {}, tournoi: null, partie: null, lu: {}, palo: {}, dolos: {}, masak: {}, inscrit: 0 });
 const complete = (b, x) => { for (const k in b) if (x[k] === undefined || x[k] === null && b[k] !== null) x[k] = b[k]; else if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && k !== 'av') complete(b[k], x[k]); return x; };
 const rajeunit = x => { // reprend les visages et réglages d'une sauvegarde plus ancienne
   const a = x.av; if (!a.g) { a.g = 'n'; a.t = 'tee'; if (a.c === 'foulard') { a.c = 'court'; a.a = [...a.a, 'foulard']; } a.a = a.a.filter(q => q !== 'soleil'); } const vu = new Set(); a.a = a.a.filter(q => { const p = placeDe(q); if (!p || vu.has(p)) return false; vu.add(p); return true; });

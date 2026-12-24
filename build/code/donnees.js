@@ -128,7 +128,7 @@ const APPRE = [
 ];
 
 const GRAVURES = [ // id, nom, condition écrite
-  ['oreille', 'Dòkò', 'Entendre trente phrases de créole à table'], ['dolo', 'Potomitan', 'Réunir tous les dolos dans ton carnet'],
+  ['oreille', 'Dòkò', 'Entendre trente phrases de créole à table'], ['dolo', 'Potomitan', 'Réunir tous les dolos dans ton carnet'], ['masak', 'Kanm !', 'Trouver les huit masak de la table'],
   ['premier', 'Ma première', 'Gagner une partie'], ['cochon1', 'Groin', 'Mettre ton premier cochon'], ['cochon10', 'La porcherie', 'Mettre dix cochons'], ['doublecochon', 'Deux d\'un coup', 'Mettre deux cochons dans la même partie'],
   ['cochonmoi', 'Beau joueur', 'Finir cochon toi-même'], ['bloque5', 'Serrurier', 'Gagner cinq manches bloquées'], ['chire', 'Chiré', 'Vivre une partie chirée'], ['claque', 'Table fendue', 'Claquer cinquante dominos'],
   ['capot', 'Capot', 'Prendre les huit plis à la belote'], ['belote5', 'Couple royal', 'Annoncer cinq fois belote et rebelote'], ['carre', 'Carré', 'Annoncer un carré'], ['dedans10', 'Dedans', 'Mettre dix fois l\'équipe d\'en face dedans'],

@@ -24,8 +24,9 @@ const ADIEU = [['A ounòt solèy !', 'À la prochaine !', 'P'], ['Maché byen !'
 const KRIK = [['Krik !', 'Le conteur appelle.', 'P'], ['Krak !', 'Le public répond.', 'P'], ['Mésyékrik !', 'Le conteur appelle plus fort.', 'P'], ['Mésyékrak !', 'Le public répond plus fort.', 'P'], ['Aboubou !', 'Le conteur relance.', 'P'], ['Bya !', 'Le public est toujours là.', 'P']];
 const CHIF = ['zéro', 'roun', 'dé', 'trwa', 'kat', 'senk', 'sis']; // les chiffres d'un domino
 
-// Les dolos, proverbes guyanais : [créole, traduction, sens, source]. C : La Guyane des proverbes, d'Auxence Contout, cité par Kaseko. G : blog guyancaravel. L : Jean-Paul Lidois, orthographe modernisée.
+// Les dolos, proverbes guyanais : [créole, traduction, sens, source]. C : La Guyane des proverbes, d'Auxence Contout, cité par Kaseko. G : blog guyancaravel. L : Jean-Paul Lidois, H : Lafcadio Hearn, orthographe modernisée. M : page de Kaseko sur un mariage en créole.
 const DOLOS = [
+  ['Tout jwé sa jwé, mé bwa la zòrè, sa pa jwé.', 'Tout jeu est un jeu, mais un bout de bois dans l\'oreille, ce n\'est pas jouer.', 'On peut rire de tout, sauf de ce qui fait mal.', 'H'],
   ['A grenn douri ka plen sak douri.', 'C\'est grain par grain que le riz remplit le sac.', 'Petit à petit, on y arrive.', 'W'],
   ['Roun lanmen lavé ròt.', 'Une main lave l\'autre.', 'Il faut s\'entraider.', 'W'],
   ['Roun chyen pa ka kouri dèyè dé zo.', 'Un chien ne court pas après deux os.', 'On ne court pas deux lièvres à la fois.', 'W'],
@@ -47,7 +48,30 @@ const DOLOS = [
   ['Ou pa ka lésé djòl tanbou pou bat la so gogo.', 'On ne laisse pas la peau du tambour pour frapper sur son derrière.', 'Il faut s\'adresser à la bonne personne.', 'C'],
   ['Sa ki andan tchò gnanm, a kouto oun so ki savé.', 'Ce qu\'il y a dans le cœur de l\'igname, seul le couteau le sait.', 'On ne connaît vraiment que ce qu\'on ouvre.', 'L'],
   ['Mo sa féy tayòv, larozé pa ka touché mo.', 'Je suis une feuille de taro, la rosée ne me mouille pas.', 'Les moqueries glissent sur moi.', 'L'],
-  ['Dilo tombé pa gen ranmasé.', 'L\'eau renversée ne se ramasse pas.', 'Ce qui est fait est fait.', 'L']
+  ['Dilo tombé pa gen ranmasé.', 'L\'eau renversée ne se ramasse pas.', 'Ce qui est fait est fait.', 'L'],
+  ['Kabrit li ka monté ròch, li désann.', 'La chèvre qui monte sur le rocher doit en redescendre.', 'Qui est en haut un jour peut être en bas le lendemain.', 'H'],
+  ['Pou manjé, tout bon ; pou palé, pa tout palò.', 'Pour manger, tout est bon ; pour parler, pas toute parole.', 'Il y a des choses qu\'on garde pour soi.', 'H'],
+  ['Sa tourt di laro bwa, a pa sa li di anba trap.', 'Ce que la tourterelle dit en haut de l\'arbre, elle ne le dit pas sous le piège.', 'On fait le fier tant qu\'il n\'y a pas de danger.', 'L'],
+  ['Si koulèv oulé viv, li pa pronminen gran chimen.', 'Si la couleuvre veut vivre, elle ne se promène pas sur le grand chemin.', 'Pour durer, mieux vaut rester discret.', 'H'],
+  ['Poul sasé pangnen, pangnen kouvri li.', 'La poule a cherché le panier, le panier l\'a recouverte.', 'Qui cherche les ennuis les trouve.', 'L'],
+  ['Ago pa géri maleng.', 'Pardon ne guérit pas la plaie.', 'S\'excuser ne répare pas tout.', 'H'],
+  ['Piti moun ka kouri, yé pa savé séré.', 'Les petits courent, ils ne savent pas se cacher.', 'Cacher son jeu, ça s\'apprend.', 'L'],
+  ['Sa ki gadé gran bwa yé kòlè pa brilé yé.', 'Celui qui regarde la forêt avec des yeux en colère ne la brûle pas.', 'La colère seule ne change rien.', 'H'],
+  ['A pa kou oun manman kòlè, li ka bat so pitit.', 'Ce n\'est pas parce qu\'une mère est en colère qu\'elle bat son enfant.', 'Une menace n\'est pas toujours suivie d\'effet.', 'L'],
+  ['Piti pa kouté so manman, li ka mouri gran solèy midi.', 'Le petit qui n\'écoute pas sa mère meurt au grand soleil de midi.', 'Il faut écouter ceux qui savent.', 'H'],
+  ['Gran kouté piti, piti kouté gran.', 'Les grands écoutent les petits, les petits écoutent les grands.', 'On apprend toujours des autres.', 'M']
+];
+
+// Les masak, devinettes guyanaises : [question, traduction, réponse, traduction, source]. Q : Auxence Contout cité par A nou Kapel. R : Krakemanto. D : Léon-Gontran Damas.
+const MASAK = [
+  ['Ti koulan anba pon ?', 'Un petit courant sous un pont ?', 'Lang', 'la langue', 'Q'],
+  ['Mo ka sabré divan, dèyè ka bouché ?', 'Je coupe devant, ça se referme derrière ?', 'Zégwi ké fil', 'l\'aiguille et le fil', 'R'],
+  ['Mo isi, mo laba ?', 'Je suis ici, je suis là-bas ?', 'Wéy', 'l\'œil', 'Q'],
+  ['Pou mo tchenbé dibout, fodré mo vant plen ?', 'Pour tenir debout, il me faut le ventre plein ?', 'Sak', 'le sac', 'R'],
+  ['Dilo monté morn ?', 'De l\'eau qui a grimpé la colline ?', 'Koko', 'la noix de coco', 'Q'],
+  ['Trou san fon ?', 'Un trou sans fond ?', 'Bag', 'la bague', 'D'],
+  ['Roun ranmyé ka chanté asou trwa montangn ?', 'Un ramier chante sur trois montagnes ?', 'Chodyè', 'la marmite, sur ses trois pierres', 'R'],
+  ['Mo ka maché, li ka maché. Mo rété, li rété ?', 'Je marche, il marche. Je m\'arrête, il s\'arrête ?', 'Mo lonb', 'mon ombre', 'J']
 ];
 
 const kr = () => ['non', 'peu', 'souvent', 'partout'].indexOf(S.r.creole); // 0 : aucun créole, 3 : presque partout
@@ -69,6 +93,18 @@ function doloDuJour() { // à la fin d'une partie, un proverbe de plus dans le c
   if (!kr()) return ''; const neufs = DOLOS.filter(d => !S.dolos[d[0]]), l = neufs.length ? neufs : DOLOS, d = l[neufs.length ? 0 : Math.random() * l.length | 0]; S.dolos[d[0]] = 1; if (Object.keys(S.dolos).length >= DOLOS.length) grave('dolo'); const a = ADIEU[Math.random() * ADIEU.length | 0]; entend(a);
   return `<div class="dolo"><small>${neufs.length ? 'Un dolo de plus dans ton carnet' : 'Le dolo de la table'}</small><p lang="gcr">${d[0]}</p><span>${d[1]} <i>${d[2]}</i></span><small class="adieu"><b lang="gcr">${a[0]}</b> ${a[1]}</small></div>`;
 }
+function masakHTML() { // une fois par partie au plus, entre deux donnes : un masak à deviner, sous le bouton pour ne retarder personne
+  if (!kr() || S.r.repliques === 'aucune' || S.r.suite || P.masak !== undefined || Math.random() > [0, .2, .4, .6][kr()]) return ''; const l = placeGens().filter(j => P.gens[j] !== 'touloulou'); if (!l.length) return '';
+  const j = l.sort((a, b) => (BAGOU[P.gens[b]] || 1) - (BAGOU[P.gens[a]] || 1))[0], neufs = MASAK.map((_, i) => i).filter(i => !S.masak[MASAK[i][0]]), i = neufs.length ? neufs[0] : Math.random() * MASAK.length | 0, m = MASAK[i]; P.masak = i;
+  const choix = [i, ...MASAK.map((_, k) => k).filter(k => k !== i).sort(() => Math.random() - .5).slice(0, 2)].sort(() => Math.random() - .5);
+  return `<div class="masak" id="masak"><small>${qui(j).nom} lance une devinette</small><p class="appel" lang="gcr"><b>Masak masak ?</b> <span>Kanm !</span></p><p lang="gcr">${colle(m[0])}</p>${S.r.trad ? `<small>${colle(m[1])}</small>` : ''}<div class="choix">${choix.map(k => `<button data-m="${k}"><b lang="gcr">${MASAK[k][2]}</b><small>${MASAK[k][3]}</small></button>`).join('')}</div><p class="mot" role="status"></p></div>`;
+}
+function brancheMasak() {
+  const b = $('#masak'); if (!b) return; const m = MASAK[P.masak]; b.querySelectorAll('[data-m]').forEach(x => x.onclick = () => {
+    const ok = +x.dataset.m === P.masak; b.querySelectorAll('[data-m]').forEach(y => { y.disabled = true; y.className = +y.dataset.m === P.masak ? 'bon' : y === x ? 'faux' : ''; }); SON.joue(ok ? 'gagne' : 'clic'); vibre(12);
+    b.querySelector('.mot').innerHTML = ok ? `<b lang="gcr">${colle('Bidjoul !')}</b> Trouvé, c'est noté dans ton carnet.` : `<b lang="gcr">${colle('Awa !')}</b> C'était ${m[3]}.`; if (ok) { S.masak[m[0]] = 1; if (Object.keys(S.masak).length >= MASAK.length) grave('masak'); } garde();
+  });
+}
 function annonceBoude(j) { // au domino, on dit ce qu'on n'a pas : "Gnanpwen trwa, gnanpwen sis !"
   const l = [...new Set(P.e.bouts)]; if (!kr() || S.r.repliques === 'aucune' || P.gens[j] === 'touloulou' || !parleCreole(j)) return parle(j, 'boude', .5); const x = l.map(n => 'gnanpwen ' + CHIF[n]).join(', ') + ' !', f = 'Pas de ' + l.join(', pas de ') + ' !'; dit(j, creoleHTML([x[0].toUpperCase() + x.slice(1), f]), false, 2300);
 }
@@ -76,7 +112,7 @@ const bi = (creole, fr) => kr() === 3 ? `<span class="bi"><b lang="gcr">${colle(
 const aToiHTML = fr => kr() > 1 ? `<span class="dit kr"><b lang="gcr">A to pou jwé !</b><small>${fr}</small></span>` : `<span class="dit">${fr}</span>`;
 const bonjour = () => { const h = new Date().getHours(), soir = h >= 12 || h < 4; return `<b lang="gcr">${soir ? 'Bonswè' : 'Bonjou'}</b>`; }; // en Guyane, on dit bonsoir dès midi
 const carnetCreole = () => {
-  const toutes = [...new Map([...Object.values(PALO).flat(), ...ADIEU, ...KRIK].map(x => [x[0], x])).values()], vus = toutes.filter(x => S.palo[x[0]]), nd = DOLOS.filter(d => S.dolos[d[0]]);
-  return `<h2>Le créole de la table</h2><p>Chaque partie finie apporte un dolo, un proverbe guyanais. Les phrases entendues à table se notent ici.</p><h3>Dolos, ${nd.length} sur ${DOLOS.length}</h3>${nd.length ? nd.map(d => `<div class="dolo"><p lang="gcr">${d[0]}</p><span>${d[1]} <i>${d[2]}</i></span></div>`).join('') : '<p>Aucun pour l\'instant. Termine une partie.</p>'}<h3>Entendu à table, ${vus.length} sur ${toutes.length}</h3>${vus.length ? `<table class="tab mots">${vus.map(x => `<tr><td lang="gcr"><b>${colle(x[0])}</b></td><td>${colle(x[1])}</td></tr>`).join('')}</table>` : '<p>Tends l\'oreille, ça parle.</p>'}
+  const toutes = [...new Map([...Object.values(PALO).flat(), ...ADIEU, ...KRIK].map(x => [x[0], x])).values()], vus = toutes.filter(x => S.palo[x[0]]), nd = DOLOS.filter(d => S.dolos[d[0]]), nm = MASAK.filter(m => S.masak[m[0]]);
+  return `<h2>Le créole de la table</h2><p>Chaque partie finie apporte un dolo, un proverbe guyanais. Les phrases entendues à table se notent ici.</p><h3>Dolos, ${nd.length} sur ${DOLOS.length}</h3>${nd.length ? nd.map(d => `<div class="dolo"><p lang="gcr">${d[0]}</p><span>${d[1]} <i>${d[2]}</i></span></div>`).join('') : '<p>Aucun pour l\'instant. Termine une partie.</p>'}<h3>Masak, ${nm.length} sur ${MASAK.length}</h3>${nm.length ? `<table class="tab mots">${nm.map(m => `<tr><td lang="gcr"><b>${colle(m[0])}</b><br>${m[2]}</td><td>${colle(m[1])}<br>${m[3]}</td></tr>`).join('')}</table>` : '<p>Entre deux donnes, quelqu\'un lance parfois "Masak masak ?". La table répond "Kanm !", puis il faut deviner.</p>'}<h3>Entendu à table, ${vus.length} sur ${toutes.length}</h3>${vus.length ? `<table class="tab mots">${vus.map(x => `<tr><td lang="gcr"><b>${colle(x[0])}</b></td><td>${colle(x[1])}</td></tr>`).join('')}</table>` : '<p>Tends l\'oreille, ça parle.</p>'}
 <h3>Compter ses dominos</h3><div class="chif">${CHIF.map((x, i) => `<span>${dominoSVG(i, i, S.r.bois)}<b lang="gcr">${x}</b></span>`).join('')}</div><h3>Pour s'y retrouver</h3><table class="tab mots">${[['mo, to, li', 'je, tu, il ou elle'], ['nou, zòt, yé', 'nous, vous, ils ou elles'], ['Mo ka jwé', 'Je joue, je suis en train de jouer'], ['Mo ké jwé', 'Je jouerai'], ['Mo té ka jwé', 'Je jouais'], ['Mo pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Mo kart', 'Ma carte'], ['Kart-a, kart-ya', 'La carte, les cartes']].map(x => `<tr><td lang="gcr"><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table>`;
 };
