@@ -4,6 +4,7 @@
 - [Dans le jeu](#dans-le-jeu)
 - [Les collections](#les-collections)
 - [Les langues et leurs sources](#les-langues-et-leurs-sources)
+- [Les gros mots](#les-gros-mots)
 - [Ajouter ou corriger une phrase](#ajouter-ou-corriger-une-phrase)
 - [À relire](#à-relire)
 
@@ -53,7 +54,7 @@ La langue par défaut. Elle a ses propres formes : "mo" pour je, "to" pour tu, "
 
 | Lettre | Source |
 |---|---|
-| P | [Programme de créole guyanais, collège](https://www.education.gouv.fr/sites/default/files/document/annexe-13-programme-de-creole-guyanais-pour-les-classes-de-college-516449.pdf) et son [projet d'avril 2025](https://www.education.gouv.fr/sites/default/files/2025-04/projets-de-programmes-de-cr-ole-guyanais---coll-ge-439722.pdf), ministère de l'Éducation nationale. Il contient les mots du jeu, "a to pou jwè", "voyé dé" et "kawka" |
+| P | [Programme de créole guyanais, collège](https://www.education.gouv.fr/sites/default/files/document/annexe-13-programme-de-creole-guyanais-pour-les-classes-de-college-516449.pdf) et son [projet d'avril 2025](https://www.education.gouv.fr/sites/default/files/2025-04/projets-de-programmes-de-cr-ole-guyanais---coll-ge-439722.pdf), ministère de l'Éducation nationale. Il contient les mots du jeu, "a to pou jwè" et "voyé dé" |
 | B | [Programme de créole, collège, bulletin officiel du 15 septembre 2011](https://www.education.gouv.fr/sites/default/files/document/BO_MEN_15-09-11_193994.pdf-289176.pdf), colonne Guyane. Il contient des formules "au cours d'un jeu" |
 | S | [Chants de Guyane](https://kaseko.fr/Chants/Graje/Chants_Graje.html) transcrits par Kaseko, 70 pages lues en entier. De Man Sérotte, Laëtitia Torvic, Valérie Joinville, Alexina Vélinon, Iliana Bannis, Émilie Sébéloué, Josy Masse, Jean-Luc Silo, Yves Cippe, Lova Jah, Les Lauriers Roses, et cinq phrases de chants traditionnels ou populaires. Phrases courtes, choisies par un joueur de Guyane |
 | N | [Petit lexique du créole guyanais](https://neferee.wordpress.com/2007/03/04/petit-lexique-du-creole-guyanais/), blog neferee |
@@ -108,7 +109,7 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 
 ## Les gros mots
 
-Un mode à part, coupé au départ et réservé aux adultes déclarés. Les jurons sont dans [`build/code/cru.js`](../build/code/cru.js), séparés des autres phrases : ils n'entrent ni dans le carnet, ni dans les collections. Le parcours pour l'ouvrir et le fermer est décrit dans [Fonctionnement](fonctionnel.md#les-gros-mots).
+Un mode à part, coupé au départ et réservé aux adultes déclarés. Les jurons sont dans [`build/code/cru.js`](../build/code/cru.js), séparés des autres phrases : ils n'entrent ni dans le carnet, ni dans les collections. Le parcours pour l'ouvrir et le fermer est décrit dans la [documentation fonctionnelle](fonctionnel.md#les-gros-mots).
 
 | Niveau | Ce qu'on entend | Exemple martiniquais |
 |---|---|---|

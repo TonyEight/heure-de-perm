@@ -15,6 +15,7 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte son numé
 - **Fiche d'un niveau** : le bouton pour jouer reste visible en bas de l'écran.
 - **Dominos chantés** : une seule voix à la fois, même en rythme "Éclair".
 - **Niveaux** : personnages du carnaval, douceurs et rythmes de Guyane entrent dans l'histoire.
+- **Poker chinois** : la table annonce "paire d'as" au lieu de "paire de as".
 
 ## 2026-12-24
 

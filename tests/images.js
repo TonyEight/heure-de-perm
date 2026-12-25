@@ -1,12 +1,12 @@
-// Fabrique les images du README et les icônes, avec les dessins et les polices du jeu. node tests/images.js, ou node tests/images.js icones
+// Fabrique les images du README avec les dessins et les polices du jeu : node tests/images.js. Les icônes à part : node tests/images.js icones
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), D = path.join(R, 'docs/images');
 const STYLE = `<style>.im{position:relative;overflow:hidden;box-sizing:border-box;width:1280px;color:#fff;background:var(--bas)}.im h1{font-weight:400}
 #ban{height:640px;border-bottom:10px solid var(--mangue)}#ban>svg{position:absolute;left:0;top:-290px;width:1700px;height:940px}#ban div{position:absolute;left:56px;top:56px}#ban h1{font-size:112px;line-height:.86;text-shadow:0 6px 0 rgba(35,19,29,.55)}#ban p{font:700 25px/1.3 Figtree;margin:30px 0 0;background:var(--papier);color:var(--encre);border-radius:14px;padding:12px 20px;width:max-content}
 #ecr{padding:40px 36px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;background:linear-gradient(var(--mur) 0 34%,var(--craie) 34% calc(34% + 6px),var(--bas) calc(34% + 6px))}#ecr figure{margin:0;text-align:center}#ecr img{width:100%;display:block;border-radius:20px;border:4px solid var(--papier);box-sizing:border-box}#ecr figcaption{font:400 28px/1.1 Shrikhand;margin-top:16px}
 #cla{padding:34px 30px 28px;display:grid;grid-template-columns:repeat(7,1fr);gap:22px 12px;background:var(--mur)}#cla figure{margin:0;text-align:center}#cla svg{width:132px;height:auto;display:block;margin:auto}#cla figcaption{background:var(--papier);color:var(--encre);border-radius:12px;font:800 20px/1.2 Figtree;padding:6px 4px;margin:-8px 4px 0;position:relative}</style>`;
 const VUES = [ // titre, jeu, règles, gens, heure, coups joués, réplique, donne
-  ['Domino', 'domino', { joueurs: 3, chire: true }, ['wesley', 'edmond'], 'matin', 5, [2, 'dernier', 0], 21], ['Belote', 'belote', { cible: 501, annonces: true }, ['jordan', 'naomie', 'stacy'], 'soir', 4, [1, 'passe', 5], 9],
-  ['Poker chinois', 'chinois', { variante: 'course', donnes: 5 }, ['meilin', 'tou', 'rosangela'], 'midi', 3, [1, 'bon', 4], 5]];
+  ['Domino', 'domino', { joueurs: 3, chire: true }, ['wesley', 'edmond'], 'matin', 5, [2, 'dernier', 0], 21], ['Belote', 'belote', { cible: 501, annonces: true }, ['jordan', 'naomie', 'stacy'], 'soir', 4, [2, 'bon', 5], 9],
+  ['Poker chinois', 'chinois', { variante: 'course', donnes: 5 }, ['meilin', 'tou', 'rosangela'], 'midi', 1, [1, 'bon', 7], 6]];
 // les icônes, à partir de build/icone.svg. La ronde remplit tout le carré : iPhone et Android la découpent eux-mêmes
 const icones = async b => { const svg = fs.readFileSync(path.join(R, 'build/icone.svg'), 'utf8'), p = await b.newPage(); for (const [n, t, r] of [['icone-512', 512, 104], ['icone-192', 192, 39], ['icone-ronde', 512, 0]]) { await p.setViewportSize({ width: t, height: t }); await p.setContent(`<style>body{margin:0;background:transparent}svg{display:block;width:${t}px;height:${t}px;border-radius:${r}px}</style>${svg}`); await p.screenshot({ path: `${R}/${n}.png`, omitBackground: true }); } await p.close(); };
 (async () => {
@@ -26,6 +26,6 @@ const icones = async b => { const svg = fs.readFileSync(path.join(R, 'build/icon
   await p.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]));
   for (const [id, nom] of [['ban', 'banniere'], ['ecr', 'ecrans'], ['cla', 'classe']]) await p.locator('#' + id).screenshot({ path: `${D}/${nom}.jpg`, type: 'jpeg', quality: 80 });
   await p.evaluate(() => { document.body.innerHTML = `<div id="jou" style="display:inline-block;padding:4px 4px 10px;background:transparent"><b class="btn" style="font:400 26px/1 Shrikhand;padding:16px 34px 14px">Jouer maintenant</b></div>`; document.documentElement.style.background = document.body.style.background = 'transparent'; }); await p.locator('#jou').screenshot({ path: `${D}/jouer.png`, omitBackground: true });
-  await p.close(); await icones(b);
-  await b.close(); console.log('Images : bannière, écrans, classe, bouton et trois icônes');
+  await p.close();
+  await b.close(); console.log('Images : bannière, écrans, classe, bouton');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -90,9 +90,9 @@ Deux équipes identiques jouent les mêmes donnes, puis échangent leurs places.
 
 | Règle qui change selon les tables | Où la changer | Valable aussi dans le parcours |
 |---|---|---|
-| Battre ou seulement couper | Réglages, partie Table | oui |
-| Qui donne au poker chinois | Réglages, partie Table | oui |
-| Sens du jeu | Réglages, partie Table | oui |
+| Battre ou seulement couper | Réglages, "Règles de la maison" | oui |
+| Qui donne au poker chinois | Réglages, "Règles de la maison" | oui |
+| Sens du jeu | Réglages, "Règles de la maison" | oui |
 | Domino : nombre de joueurs, manches, chiré, qui ouvre, égalité quand c'est bloqué | Partie libre | non |
 | Poker chinois : passes, brelans, petites suites, cartes qui comptent double, qui commence | Partie libre | non |
 | Belote : annonces, contrée, obligation de couper | Partie libre | non |

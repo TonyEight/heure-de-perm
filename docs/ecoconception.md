@@ -11,7 +11,7 @@ Le jeu suit les critères de base du [référentiel général de l'écoconceptio
 
 | Mesure | Valeur |
 |---|---|
-| Première visite, tout compris | 305 Ko compressés, six fichiers |
+| Première visite, tout compris | 302 Ko compressés, six fichiers |
 | Budget | 310 Ko, contrôlé par `node tests/documentation.js` |
 | Requêtes pendant une partie | aucune |
 | Processeur au repos, accueil ou à toi de jouer | moins de 0,1 % |
@@ -32,7 +32,7 @@ Mesures faites avec Chromium sur ordinateur, en format téléphone. Un télépho
 | 2.10 et 4.4 Services tiers | aucun |
 | 4.1 Lecture automatique | musique coupée au départ, bruits en réponse au jeu. Les mouvements s'arrêtent avec le réglage "Animations" ou celui de l'appareil, et la pluie se fige après 14 secondes |
 | 4.2 Défilement infini | aucun |
-| 4.7 Choix du plus sobre | dessins en SVG et bruits de cartes et musique calculés. Sept secondes d'enregistrements, 39 Ko, pour les bruits que le calcul rendait mal |
+| 4.7 Choix du plus sobre | dessins en SVG et bruits de cartes et musique calculés. Sept secondes d'enregistrements, 38 Ko, pour les bruits que le calcul rendait mal |
 | 4.8 Polices | trois familles, 62 Ko en tout |
 | 4.13 et 4.14 Notifications et procédés manipulatoires | aucune notification, aucune relance. Une partie se quitte et se reprend quand on veut |
 | 6.1 Poids et requêtes | le budget ci-dessus |
@@ -45,7 +45,7 @@ Les familles vidéo, serveur et apprentissage automatique (5.3 à 5.5, 7 et 9) n
 ## Ce qui n'est pas atteint
 
 - **Hébergement, famille 8** : GitHub Pages est gratuit et suffisant, mais ses indicateurs n'ont pas été évalués.
-- **3.6 Mises à jour incrémentielles** : une nouvelle version fait recharger toute la page, soit 240 Ko.
+- **3.6 Mises à jour incrémentielles** : une nouvelle version fait recharger toute la page, soit 235 Ko.
 - **4.8 Polices** : une seule famille suffirait. Les deux autres portent l'identité du jeu, les titres peints et l'écriture d'écolier.
 - **1.1 et 1.4 Utilité et revues régulières** : aucune démarche formelle pour ce projet personnel.
 

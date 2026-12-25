@@ -11,7 +11,7 @@
 Le jeu est en français et en créole guyanais. Un réglage le fait passer en créole guadeloupéen ou martiniquais. Il se joue seul, sans réseau, sans compte et sans publicité.
 
 <p align="center">
-  <img src="docs/images/ecrans.jpg" width="100%" alt="Quatre écrans du jeu : une partie de domino à trois, un pli de belote, une donne de poker chinois et l'agenda des niveaux notés sur 20.">
+  <img src="docs/images/ecrans.jpg" width="100%" alt="Quatre écrans du jeu : une partie de domino à trois, un pli de belote, une donne de poker chinois et la liste des niveaux notés sur 20. Le visage du joueur est en bas à gauche.">
 </p>
 
 ## Ce qu'on peut y faire
@@ -20,6 +20,7 @@ Le jeu est en français et en créole guyanais. Un réglage le fait passer en cr
 - **Prendre à la belote** : classique ou contrée, avec un partenaire qui suit ton jeu.
 - **Vider sa main au poker chinois** : la course, où le 2 est la carte la plus forte.
 - **Passer trois années de lycée** : 60 niveaux notés sur 20, de la rentrée en seconde aux épreuves du bac.
+- **S'asseoir à la table** : ton visage est face aux autres, réagit à tes coups et prend un groin quand tu finis cochon.
 - **Cacher le jeu** : quand les clés du surgé tintent, il reste trois secondes pour tout glisser sous les cahiers.
 - **Tendre l'oreille** : les camarades parlent créole, avec la traduction en petit. Ils chantent les chiffres en claquant leurs dominos, et chaque partie apporte un proverbe de la langue jouée.
 
@@ -42,6 +43,7 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 | Autres modes | partie libre, tournoi du foyer, partie du jour |
 | Adversaires | 14 personnages, 5 forces. Ils ne voient jamais les cartes cachées |
 | Créole | 352 phrases et proverbes, avec leurs sources |
+| Gros mots | un mode à part pour adultes, coupé au départ, en Guadeloupe et en Martinique |
 | À collectionner | 38 gravures, 14 dédicaces, 82 proverbes et 25 devinettes |
 | À personnaliser | visage, cartes, dominos, nappe, décor, sons, vitesses, taille du texte |
 
@@ -73,26 +75,35 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 
 Il faut Python 3.9 ou plus récent, sans rien installer d'autre.
 
-1. Changer le code dans `build/`.
-2. Reconstruire la page :
+1. Une seule fois après avoir copié le dépôt, activer le numéro de version automatique :
+
+   ```bash
+   git config core.hooksPath build/hooks
+   ```
+
+2. Changer le code dans `build/`.
+3. Reconstruire la page :
 
    ```bash
    python3 -I build/construire.py
    ```
 
-3. Lancer les [tests](docs/tests.md).
+4. Lancer les [tests](docs/tests.md).
+
+Chaque commit reconstruit aussi le jeu et choisit le [numéro de version](docs/technique.md#numéro-de-version) suivant.
 
 `index.html` est un fichier produit : une modification faite directement dedans disparaît à la construction suivante.
 
 ## Signaler une erreur
 
-Une règle qui ne correspond pas à ta table, une phrase de créole qui sonne faux, un bouton qui ne répond pas : ouvrir un ticket dans l'onglet "Issues", avec le jeu concerné et ce qui était attendu. Les tickets sont publics : retirer tout prénom des captures.
+Une règle qui ne correspond pas à ta table, une phrase de créole qui sonne faux, un bouton qui ne répond pas : ouvrir un ticket dans l'onglet "Issues", avec le jeu concerné, ce qui était attendu et le numéro de version, écrit en bas des réglages. Les tickets sont publics : retirer tout prénom des captures.
 
 Le créole attend encore des relectures, en Guyane, en Guadeloupe et en Martinique. La page [À relire](docs/creole.md#à-relire) liste les phrases incertaines, et chaque correction est bienvenue.
 
 ## Licences
 
-- **Code, dessins, textes et sons du jeu** : © 2026 TonyEight, [licence GNU GPL 3](LICENSE). On peut les utiliser, les modifier et les partager, à condition de garder la même licence, de signaler ses changements et de fournir le code source. Le jeu est fourni sans garantie.
+- **Code, dessins, textes, musique et bruits de cartes** : © 2026 TonyEight, [licence GNU GPL 3](LICENSE). On peut les utiliser, les modifier et les partager, à condition de garder la même licence, de signaler ses changements et de fournir le code source. Le jeu est fourni sans garantie.
+- **Autres bruits** : extraits d'enregistrements de logiciels libres, licence GNU GPL 2 ou ultérieure, [cités un par un](docs/licences.md#les-enregistrements).
 - **Polices** : Shrikhand, Figtree et Playwrite FR Moderne, licence OFL 1.1.
 - **Proverbes et expressions** : patrimoine oral de Guyane, de Guadeloupe et de Martinique, cité avec ses sources dans [Les créoles du jeu](docs/creole.md).
 

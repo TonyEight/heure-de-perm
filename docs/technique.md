@@ -22,7 +22,7 @@
 
 | Sujet | Choix |
 |---|---|
-| Livrable | un fichier `index.html` d'environ 550 Ko, polices et sons compris, 240 Ko une fois compressé |
+| Livrable | un fichier `index.html` d'environ 550 Ko, polices et sons compris, 235 Ko une fois compressé |
 | Langage | HTML, CSS et JavaScript sans bibliothèque ni étape de compilation |
 | Dessins | SVG écrits par le code : cartes, dominos, visages, décors, pictogrammes |
 | Sons | Web Audio : cartes et musique calculées, autres bruits montés à partir de sept secondes d'enregistrements |
@@ -39,7 +39,7 @@ flowchart LR
   S[build/style.css] --> C
   J[build/code] --> C
   P[build/polices] --> C
-  S[build/sons] --> C
+  E[build/sons] --> C
   C --> I[index.html]
   I --> N[Navigateur]
   W[sw.js] --> N
@@ -96,7 +96,7 @@ flowchart LR
 python3 -I build/construire.py
 ```
 
-Le script réunit les fichiers de `build/code/` dans un ordre fixe, au sein d'une seule balise `script` : les moteurs d'abord, puis les langues et le créole, les données, les dessins, le son, la table et les écrans. Il inclut le style et les polices, inscrit la date de version, et refuse un code qui contiendrait une balise fermante.
+Le script réunit les fichiers de `build/code/` dans un ordre fixe, au sein d'une seule balise `script` : les moteurs d'abord, puis les langues et le créole, les données, les dessins, le son, la table et les écrans. Il inclut le style et les polices, inscrit le [numéro de version](#numéro-de-version), et refuse un code qui contiendrait une balise fermante.
 
 ## Numéro de version
 
@@ -165,6 +165,7 @@ Il ne lit jamais les mains réelles. Le [test des moteurs](tests.md) mesure la d
 - `presse()` avance ce qui est en cours quand on touche la table.
 - `RD`, `RY`, `RG` et `RP` donnent les durées de distribution, de réflexion, de mouvement et de lecture du pli.
 - `parle()` choisit une réplique, `parole()` la garde en mémoire et `dit()` l'affiche dans une bulle, pendant la durée calculée par `lecture()`.
+- `dessineGens()` dessine les camarades, et `dessineMoi()` le joueur en bas à gauche. `humeur()` change une expression, celle du joueur comprise.
 - `noteDe()` calcule la note sur 20 et son détail.
 
 ## Les créoles
@@ -245,7 +246,7 @@ Pour une autre adresse, changer celle des balises `og:` dans `build/gabarit.html
 | Changer la force d'un niveau | le cinquième argument de `N(...)`, de 0 à 4 |
 | Ajouter un bruit | une ligne dans `RECETTE` et son volume dans `FORT`, puis `SON.joue('nom')` |
 | Ajouter une gravure | une ligne dans `GRAVURES`, un tracé dans `COUTEAU`, un appel à `grave()` |
-| Refaire les images | `node tests/images.js`, puis réduire les icônes à 64 couleurs. Le test de documentation refuse un ensemble trop lourd |
+| Refaire les images | `node tests/images.js`. Pour les icônes, `node tests/images.js icones`, puis les réduire à 64 couleurs. Le test de documentation refuse un ensemble trop lourd |
 
 ## Choix assumés et dette
 

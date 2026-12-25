@@ -2183,7 +2183,7 @@ function cibles(c, seul) {
 }
 
 /* ----- Poker chinois, la course ----- */
-const RP1 = { V: 'valets', D: 'dames', R: 'rois', A: 'as' }, nomCombi = (l, q) => { const r = c => CHI.R[c >> 2], pl = x => RP1[x] || x, h = l.slice().sort((a, b) => a - b), m = r(h[h.length - 1]), c3 = r(h[2]); return q.k === 1 ? `${{ V: 'valet', D: 'dame', R: 'roi', A: 'as' }[m] || m} de ${NOMSC[h[0] & 3].toLowerCase()}` : q.k === 2 ? `paire de ${pl(m)}` : q.k === 3 ? `brelan de ${pl(m)}` : q.k === 's' ? `suite jusqu'${{ V: 'au valet', D: 'à la dame', R: 'au roi', A: 'à l\'as' }[m] || 'au ' + m}` : q.k === 'c' ? `couleur à ${NOMSC[h[0] & 3].toLowerCase()}` : q.k === 'f' ? `full aux ${pl(c3)}` : q.k === 'q' ? `carré de ${pl(c3)}` : 'quinte flush'; };
+const RP1 = { V: 'valets', D: 'dames', R: 'rois', A: 'as' }, nomCombi = (l, q) => { const r = c => CHI.R[c >> 2], pl = x => RP1[x] || x, dp = x => x === 'A' ? 'd\'as' : 'de ' + pl(x), h = l.slice().sort((a, b) => a - b), m = r(h[h.length - 1]), c3 = r(h[2]); return q.k === 1 ? `${{ V: 'valet', D: 'dame', R: 'roi', A: 'as' }[m] || m} de ${NOMSC[h[0] & 3].toLowerCase()}` : q.k === 2 ? `paire ${dp(m)}` : q.k === 3 ? `brelan ${dp(m)}` : q.k === 's' ? `suite jusqu'${{ V: 'au valet', D: 'à la dame', R: 'au roi', A: 'à l\'as' }[m] || 'au ' + m}` : q.k === 'c' ? `couleur à ${NOMSC[h[0] & 3].toLowerCase()}` : q.k === 'f' ? `full aux ${pl(c3)}` : q.k === 'q' ? `carré ${dp(c3)}` : 'quinte flush'; };
 function motCourse() { // ce qu'il faut battre, ou ce que vaut la sélection
   const e = P.e, v = vue.sel?.length && aToi() ? CHI.valide(e, vue.sel) : null; if (v?.ok) return `<b class="ok">${nomCombi(vue.sel, v.q)}</b>`; if (v && vue.sel.length >= (e.table?.q.n || 2)) return `<b class="ko">${v.x}</b>`;
   if (aToi() && CHI.alerte(e)) return '<b class="ko">Ton voisin n\'a plus qu\'une carte : pas de petite carte seule.</b>';
@@ -2537,7 +2537,7 @@ ${pli('ambiance', 'Temps, surgé et décor', [L.chrono ? N(T, L.chrono) + ' par 
   reglages(s = '') { // une liste de sept lignes, chacune ouvre une page courte
     const r = S.r, K = (k, l, t = '') => seg(l, r[k], `data-k="${k}" ${t}`), refait = () => garder(() => VUES.reglages(s)); sousR = s; const P0 = PARTIES_R.find(x => x[0] === s);
     if (!P0) {
-      page('Réglages', `<div class="feuille liste">${PARTIES_R.map(([k, t, p, etat]) => `<button data-s="${k}"><span class="jp">${pic(p)}</span><span><b>${t}</b><small>${etat()}</small></span>${pic('retour')}</button>`).join('')}</div><p class="mentions"><b>Version 1.0.0</b><br>Aucune donnée ne quitte l'appareil.<br>© 2026 TonyEight, licence GNU GPL 3, sans garantie. <a href="https://github.com/TonyEight/heure-de-perm" target="_blank" rel="noopener">Code source</a></p>`);
+      page('Réglages', `<div class="feuille liste">${PARTIES_R.map(([k, t, p, etat]) => `<button data-s="${k}"><span class="jp">${pic(p)}</span><span><b>${t}</b><small>${etat()}</small></span>${pic('retour')}</button>`).join('')}</div><p class="mentions"><b>Version 1.0.1</b><br>Aucune donnée ne quitte l'appareil.<br>© 2026 TonyEight, licence GNU GPL 3, sans garantie. <a href="https://github.com/TonyEight/heure-de-perm" target="_blank" rel="noopener">Code source</a></p>`);
       document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { SON.joue('clic'); vers('reglages', b.dataset.s); }); return;
     }
     const h = {

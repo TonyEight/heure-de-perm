@@ -8,6 +8,7 @@
 - [Les couleurs](#les-couleurs)
 - [La typographie](#la-typographie)
 - [Le mouvement](#le-mouvement)
+- [L'icône](#licône)
 - [Le son](#le-son)
 - [Lisibilité et confort](#lisibilité-et-confort)
 - [Ce qu'on évite](#ce-quon-évite)
@@ -58,6 +59,8 @@ Quatre principes :
 | Le touloulou | robe, gants, masque, pas un mot |
 
 La classe ressemble à la Guyane : plusieurs communautés, plusieurs accents, et aucune réduite à un cliché. L'origine situe un personnage, son caractère le fait exister.
+
+Le joueur compose son propre visage, avec les mêmes pièces que la classe. Il s'assoit en bas à gauche de la table, face aux autres, et réagit comme eux.
 
 ## La voix
 

@@ -31,7 +31,7 @@
 | `jour` | Partie du jour | la même donne toute la journée |
 | `carnet` | Carnet | bulletin, classe et dédicaces, créole, gravures |
 | `regles` | Règles | une page par jeu |
-| `reglages` | Réglages | sept lignes qui disent où on en est, une page courte derrière chacune |
+| `reglages` | Réglages | sept lignes qui disent où on en est, une page courte derrière chacune. Le numéro de version est en bas |
 | `epilogue` | Photo de classe | la fin de l'histoire |
 
 ### Se déplacer

@@ -35,13 +35,13 @@ Chaque fichier peut aussi se lancer seul, par exemple `node creole.js` après un
 | `gestes.js` | battre, couper, préparer son coup, clavier, donnes enchaînées, reprise après une erreur |
 | `parcours.js` | des parties entières, par appuis et glissers, dans six formules : `domino`, `equipes`, `belote`, `contree`, `course`, `treize` |
 | `modes.js` | tournoi entier, partie du jour, copie et reprise de la progression |
-| `confort.js` | ancienne sauvegarde, quatre vitesses, accélération au toucher, pause, points affichés, reprise d'un coup, choix guidé des combinaisons, progression collée sans code possible, bruits et musique indépendants |
+| `confort.js` | ancienne sauvegarde, quatre vitesses, accélération au toucher, pause, points affichés, reprise d'un coup, choix guidé des combinaisons, progression collée sans code possible, visage du joueur à table et sur le bulletin, bruits et musique indépendants |
 | `fluidite.js` | rien ne dépasse ni ne se cache sur six tailles d'écran, la main et les visages bougent sans être reconstruits, "Compléter", masak, la table répond après "Rejouer" |
 | `session.js` | une session entière par les seuls boutons visibles : inscription, trois niveaux, parties libres quittées, reprises et rejouées, partie du jour, tournoi |
 | `creole.js` | chaque phrase tient dans sa bulle sur quatre formats d'écran, mêmes rubriques dans les trois langues sans mot de la voisine, fréquence selon le réglage, temps de lecture, indices et explications des devinettes, traduction, chiffres chantés, collections séparées, reprise des anciennes sauvegardes, source expliquée pour chaque phrase |
 | `cru.js` | gros mots coupés au départ, deux accords pour les ouvrir, un geste pour les couper, niveau et créole respectés, rien dans une progression copiée, bulles lisibles, sources expliquées |
 | `horsligne.js` | le jeu redémarre serveur coupé, progression comprise, même après la visite d'une page de documentation. L'installation est proposée au bon moment, avec les étapes de chaque appareil, et une progression copiée se reprend |
-| `documentation.js` | liens, images et titres existants, contenu du jeu cité, typographie, absence de données privées, budget de poids |
+| `documentation.js` | liens, images et titres existants, contenu du jeu cité, typographie, absence de données privées, numéro de version, budget de poids |
 
 ## Les outils
 
@@ -49,7 +49,7 @@ Chaque fichier peut aussi se lancer seul, par exemple `node creole.js` après un
 |---|---|
 | `ecrans.js` | photographie les écrans pour les relire : `node ecrans.js dossier tel`. Formats : `tel`, `ordi`, `petit` |
 | `navigateurs.js` | joue les cinq formules dans Firefox ou WebKit, le moteur de Safari : `node navigateurs.js firefox`. Il faut le pilote du navigateur, comme indiqué en tête du fichier |
-| `images.js` | refait les images de la documentation et les icônes. `node tests/images.js icones` ne refait que les icônes |
+| `images.js` | `node tests/images.js` refait les images de la documentation, `node tests/images.js icones` refait les icônes |
 
 ## Ce qui reste à la main
 
