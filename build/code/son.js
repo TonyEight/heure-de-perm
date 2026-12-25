@@ -1,16 +1,16 @@
 /* ---------- Son : de vrais enregistrements pour les chocs, le reste est fabriqué par le navigateur ---------- */
 const SON = (() => {
-  let c = null, sortie, piece, mus, eff, bruitB, minut = null, veille = 0, pas = 0, prochain = 0, pluie = null, enPluie = false, enNuit = false;
+  let c = null, sortie, piece, mus, eff, eau, bruitB, minut = null, veille = 0, pas = 0, prochain = 0, pluie = null, enPluie = false, enNuit = false;
   const ouvre = () => {
     if (c) { if (c.state === 'suspended') c.resume().catch(() => {}); return c; }
     try { c = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) { return null; }
     F = c.sampleRate; sortie = c.createDynamicsCompressor(); sortie.threshold.value = -5; sortie.knee.value = 5; sortie.ratio.value = 8; sortie.attack.value = .002; sortie.release.value = .12; sortie.connect(c.destination); // seulement un garde-fou : les claques gardent leur attaque
-    mus = c.createGain(); eff = c.createGain(); mus.connect(sortie); eff.connect(sortie); charge(); piece = c.createGain(); piece.connect(eff); // la pièce : un court écho de préau autour des bruits
+    mus = c.createGain(); eff = c.createGain(); eau = c.createGain(); eau.connect(sortie); mus.connect(sortie); eff.connect(sortie); charge(); piece = c.createGain(); piece.connect(eff); // la pièce : un court écho de préau autour des bruits
     const echo = c.createConvolver(), doux = c.createGain(), n = F * .22 | 0, ir = c.createBuffer(2, n, F); for (const k of [0, 1]) { const d = ir.getChannelData(k); for (let i = F * .006 | 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / F * 26) * .5; for (const t of [.011, .019, .031]) d[(t + k * .0017) * F | 0] += .7; } echo.buffer = ir; doux.gain.value = .16; piece.connect(echo); echo.connect(doux); doux.connect(eff);
     bruitB = c.createBuffer(1, c.sampleRate, c.sampleRate); const d = bruitB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     regle(); return c;
   };
-  const regle = () => { if (!c) return; demarre(); const r = S.r, t = c.currentTime; mus.gain.setTargetAtTime(r.muet ? 0 : r.musique / 100 * .5, t, .05); eff.gain.setTargetAtTime(r.muet ? 0 : r.effets / 100, t, .05); };
+  const regle = () => { if (!c) return; demarre(); const r = S.r, t = c.currentTime; mus.gain.setTargetAtTime(r.muet ? 0 : r.musique / 100 * .5, t, .05); eff.gain.setTargetAtTime(r.muet ? 0 : r.effets / 100, t, .05); eau.gain.setTargetAtTime(r.muet ? 0 : r.pluie / 100, t, .05); climat(dernier); }; // trois volumes qui ne se mélangent pas : musique, bruits de table, pluie
   const env = (g, t, v, a, d) => { g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
   function note(f, t, d, v, type = 'triangle', o = eff, f2 = 0, coupe = 0) {
     const s = c.createOscillator(), g = c.createGain(); s.type = type; s.frequency.setValueAtTime(f, t); if (f2) s.frequency.exponentialRampToValueAtTime(f2, t + d); env(g, t, v, .005, d);
@@ -65,10 +65,10 @@ const SON = (() => {
   }
   function lit1(nom, v, t = c.currentTime, x = 0, o = piece) { const s = c.createBufferSource(), g = c.createGain(); s.buffer = tampon(nom); if (RECETTE[nom]) s.playbackRate.value = al(.96, 1.04); g.gain.value = v; s.connect(g); if (x && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = x; g.connect(p); p.connect(o); } else g.connect(o); s.start(t); }
   const FORT = { donne: .3, prend: .26, carte: .55, claque: .95, paquet: .45, riffle: .5, pli: .45, tuile: .35, brasse: .5, boude: .8, fort: .85, clic: .16, alerte: .45, cloche: .5, cles: .5, grave: .5, groin: .75 };
-  const air = (l, dt, v) => l.forEach((n, i) => lit1(String(n), v, c.currentTime + i * dt));
-  const fx = { pose: (v = .4, x) => lit1(v > .7 ? 'pose2' : v > .4 ? 'pose1' : 'pose0', .3 + .7 * Math.min(1, v), undefined, x), gagne: () => air([72, 76, 79, 84, 79, 84, 88], .11, .34), perd: () => air([69, 67, 64, 60], .17, .3) };
+  const air = (l, dt, v) => l.forEach((n, i) => lit1(String(n), v, c.currentTime + i * dt, 0, mus)); // un air, c'est de la musique : il suit son volume
+  const fx = { pose: (v = .4, x) => lit1(v > .7 ? 'pose2' : v > .4 ? 'pose1' : 'pose0', .3 + .7 * Math.min(1, v), undefined, x), gagne: () => air([72, 76, 79, 84, 79, 84, 88], .11, 1.55), perd: () => air([69, 67, 64, 60], .17, 1.37) };
   // nom du bruit, force pour un domino, et côté de la table d'où il vient, de -1 à 1
-  const joue = (n, v, x) => { if (S.r.muet || !S.r.effets || document.hidden || !ouvre()) return; if (!bande && !joue.tard) { joue.tard = 1; chargement.then(() => joue(n, v, x)); return; } try { fx[n] ? fx[n](v, x) : lit1(n, FORT[n], undefined, x); if (n === 'grave') lit1('81', .25, c.currentTime + .55); } catch (e) {} clearTimeout(veille); veille = setTimeout(() => { if (!musique() && !pluie) c?.suspend().catch(() => {}); }, 15000); }; // sans musique, le son se met en veille
+  const joue = (n, v, x) => { if (S.r.muet || !(n === 'gagne' || n === 'perd' ? S.r.musique : S.r.effets) || document.hidden || !ouvre()) return; if (!bande && !joue.tard) { joue.tard = 1; chargement.then(() => joue(n, v, x)); return; } try { fx[n] ? fx[n](v, x) : lit1(n, FORT[n], undefined, x); if (n === 'grave' && musique()) lit1('81', 1.1, c.currentTime + .55, 0, mus); } catch (e) {} clearTimeout(veille); veille = setTimeout(() => { if (!musique() && !pluie) c?.suspend().catch(() => {}); }, 15000); }; // sans musique, le son se met en veille
   /* La musique : un zouk lent écrit pour ce jeu. Quatre accords, tibwa, basse, un air qui varie. */
   const ACC = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 60, 64], [55, 59, 62, 65]], AIR = [76, 74, 72, 69, 67, 72, 74, 79], hz = m => 440 * 2 ** ((m - 69) / 12);
   function temps(t, p) {
@@ -80,20 +80,21 @@ const SON = (() => {
     if ([0, 6, 8, 14].includes(s)) note(hz(a[0] - 24 + (s === 14 ? 7 : 0)), t, d * 2.6, .5, 'triangle', mus, 0, 700);
     if ([2, 6, 10, 13].includes(s)) a.slice(1).forEach((n, i) => note(hz(n + 12), t + i * .008, .16, .085, 'sawtooth', mus, 0, 1500));
     if (sec && m % 2 === 0 ? [0, 3, 6, 10, 12].includes(s) : sec && [2, 5, 8].includes(s)) { const n = AIR[(m * 3 + s * 5 + (sec > 1 ? 3 : 0)) % 8]; lit1(String(n), .3, t, -.2, mus); }
-    if (enNuit && s === 0 && m % 2) for (let i = 0; i < 5; i++) note(3100, t + i * .07, .04, .02, 'sine', eff);
+    if (enNuit && s === 0 && m % 2) for (let i = 0; i < 5; i++) note(3100, t + i * .07, .04, .09, 'sine', mus);
   }
   function tourne() { if (!c || c.state !== 'running') return; const d = 60 / 92 / 4; if (prochain < c.currentTime) prochain = c.currentTime + .05; while (prochain < c.currentTime + .5) { temps(prochain, pas); pas++; prochain += d; } }
   const musique = () => S.r.musique && !S.r.muet && !document.hidden;
   function demarre() { // son coupé ou page cachée : rien ne tourne
-    if (S.r.muet || document.hidden) { clearInterval(minut); minut = null; c?.suspend().catch(() => {}); return; } if (!ouvre()) return;
+    if (S.r.muet || document.hidden || !(S.r.musique || S.r.effets || S.r.pluie)) { clearInterval(minut); minut = null; c?.suspend().catch(() => {}); return; } if (!ouvre()) return;
     if (musique()) minut ||= setInterval(tourne, 200); else { clearInterval(minut); minut = null; }
   }
   function climat(ciel) {
-    dernier = ciel; enNuit = ciel === 'nuit' || ciel === 'fusee'; const v = ciel === 'pluie'; if (!c || v === enPluie && !!pluie === v) { enPluie = v; return; } enPluie = v;
+    dernier = ciel; enNuit = ciel === 'nuit' || ciel === 'fusee'; const v = ciel === 'pluie' && S.r.pluie > 0; if (!c || v === enPluie && !!pluie === v) { enPluie = v; return; } enPluie = v;
     if (pluie) { try { pluie.g.gain.setTargetAtTime(0, c.currentTime, .4); const s = pluie.s; setTimeout(() => s.stop(), 2000); } catch (x) {} pluie = null; }
     if (v && !bande) { enPluie = !v; chargement.then(() => { if (bande && !pluie) climat(dernier); }); return; }
-    if (v) { const s = c.createBufferSource(), g = c.createGain(); s.buffer = tampon('pluie'); s.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(.17, c.currentTime, .8); s.connect(g); g.connect(eff); s.start(); pluie = { s, g }; }
+    if (v) { const s = c.createBufferSource(), g = c.createGain(); s.buffer = tampon('pluie'); s.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(.17, c.currentTime, .8); s.connect(g); g.connect(eau); s.start(); pluie = { s, g }; }
   }
-  return { joue, regle, demarre, climat, fabrique, charge: () => ouvre() && chargement, noms: Object.keys(RECETTE), ouvert: () => !!c };
+  const mesure = async ms => { if (!c || c.state !== 'running') return 0; const a = c.createAnalyser(), d = new Float32Array(a.fftSize = 16384); sortie.connect(a); let m = 0; for (let t = 0; t < ms; t += 100) { await new Promise(k => setTimeout(k, 100)); a.getFloatTimeDomainData(d); m = Math.max(m, Math.sqrt(d.reduce((s, v) => s + v * v, 0) / d.length)); } sortie.disconnect(a); return m; }; // le niveau vraiment envoyé aux haut-parleurs, pour les tests
+  return { joue, regle, mesure, demarre, climat, fabrique, charge: () => ouvre() && chargement, noms: Object.keys(RECETTE), ouvert: () => !!c };
 })();
 const vibre = m => { if (S.r.vibre) try { navigator.vibrate && navigator.vibrate(m); } catch (x) {} };

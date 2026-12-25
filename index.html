@@ -26,7 +26,7 @@
 :root{color-scheme:light;--mur:#17908e;--bas:#0b5f66;--nuit:#083f49;--mangue:#ffb321;--mangue2:#c9760a;--ibis:#e0302a;--encre:#23131d;--papier:#fffdf6;--bleu:#23308a;--stylo:#c81e2b;--gris:#6b5a62;--craie:#fff3d6;--e0:#d8232a;--e1:#1c1420;--e2:#d8232a;--e3:#1c1420;--titre:Shrikhand,"Cooper Black",Georgia,serif;--main:"Playwrite FR Moderne","Segoe Script",cursive;--t:1}
 .quatre{--e0:#d9660b;--e1:#187a45}
 /* Les enseignes changent de teinte avec le fond : claires sur sombre, foncées sur jaune */
-.info,.panneau{--e0:#ff7d72;--e2:#ff7d72;--e1:#fff;--e3:#fff}.quatre .info,.quatre .panneau{--e0:#ffa04d;--e1:#7fe0a6}
+.info,.panneau,.ardoise,.role.pris.role.pris.role.pris{--e0:#ff7d72;--e2:#ff7d72;--e1:#fff;--e3:#fff}.quatre .info,.quatre .panneau,.quatre .ardoise,.quatre .role.pris.role.pris.role.pris{--e0:#ffa04d;--e1:#7fe0a6}
 .panneau .seg button,.btn.blanc.btn{--e0:#d8232a;--e1:#1c1420;--e2:#d8232a;--e3:#1c1420}.quatre .panneau .seg button,.quatre .btn.blanc{--e0:#d9660b;--e1:#187a45}
 .btn,.bulle.fort,.assis.actif .plaque,.panneau .seg button[aria-pressed=true]{--e0:#a8101c;--e2:#a8101c}.quatre .btn,.quatre .bulle.fort,.quatre .assis.actif .plaque,.quatre .panneau .seg button[aria-pressed=true]{--e0:#8f3a00;--e1:#0c5a30}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -104,12 +104,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--bas)}input[type=text
 .camp.moi,.camp.c0{background:rgba(23,144,142,.75)}.camp.devant b{color:#ffcf5c}.camp.risque{box-shadow:inset 0 0 0 2px #f58ba5}.mil{display:grid;align-content:center;justify-items:center;padding:0 4px;font-size:.92em}.mil small{font-size:.82em;opacity:.85}
 .jg{display:block;width:100%;height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.jg i{display:block;height:100%;background:#ffcf5c;transition:width .5s}
 .pts{display:flex;gap:4px;min-height:1.1em;align-items:center}.pts i{width:11px;height:11px;border-radius:50%;border:2px solid rgba(255,255,255,.75)}.pts i.ok{background:#ffcf5c;border-color:#ffcf5c}
-.ce{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 5px;font-size:.84em;font-weight:600;white-space:nowrap;overflow:hidden}.ce>span:only-child{margin:auto}.ctr{padding:0;margin-top:-3px;font-size:.84em}.ctr b.ok{color:#8ff0b0}.ctr b.ko{color:#ffa79d}.jeuP{min-width:64px}.jeuP:last-child{text-align:right}.jeuP b{font-size:1.3em;font-variant-numeric:tabular-nums}.jeuP.prend b{color:#ffcf5c}.jeuP em{font-size:1em}
+.ce{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 5px;font-size:.84em;font-weight:600;white-space:nowrap;overflow:hidden}.ce>span:only-child{margin:auto}.ctr{padding:0;margin-top:-3px;font-size:.84em}.prems{justify-content:center}.prems b{color:#ffcf5c}.ctr b.ok{color:#8ff0b0}.ctr b.ko{color:#ffa79d}.jeuP{min-width:64px}.jeuP:last-child{text-align:right}.jeuP b{font-size:1.3em;font-variant-numeric:tabular-nums}.jeuP.prend b{color:#ffcf5c}.jeuP em{font-size:1em}
 .bouge{animation:bouge .5s}@keyframes bouge{35%{transform:scale(1.35)}}
 .gens{position:relative;z-index:4;pointer-events:none;display:flex;justify-content:space-evenly;padding:0 6px;max-width:860px;width:100%;margin:auto}
 .jr{position:relative;display:grid;justify-items:center;width:112px}.jr>svg{height:clamp(78px,16vh,190px);width:auto;margin-bottom:-14px;transition:transform .25s}.jr.actif>svg{transform:translateY(-5px) scale(1.05)}
 .plaque{position:relative;z-index:3;background:var(--papier);border-radius:10px;padding:3px 9px 4px;font-weight:800;font-size:.86em;line-height:1.2;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.28);min-width:76px;max-width:118px}.plaque small{display:flex;gap:6px;justify-content:center;font-weight:700;color:var(--gris);font-size:.94em;align-items:center}.actif .plaque{background:var(--mangue)}.actif .plaque small{color:var(--encre)}.plaque .eq{color:var(--bas)}
-.reste{display:inline-flex;align-items:center;gap:4px}.reste i{width:10px;height:14px;border-radius:2px;background:var(--bas);box-shadow:2px -1px 0 -.5px #7fb0b3}.reste i.dm{height:16px;width:9px;background:linear-gradient(#6b5a62 46%,#fffdf6 46% 54%,#6b5a62 54%);box-shadow:none}.reste b{font-size:1.15em;color:var(--encre);font-variant-numeric:tabular-nums}.reste.peu b{color:#fff;background:var(--ibis);border-radius:7px;padding:0 7px}.role{white-space:nowrap}
+.reste{display:inline-flex;align-items:center;gap:4px}.reste i{width:10px;height:14px;border-radius:2px;background:var(--bas);box-shadow:2px -1px 0 -.5px #7fb0b3}.reste i.dm{height:16px;width:9px;background:linear-gradient(#6b5a62 46%,#fffdf6 46% 54%,#6b5a62 54%);box-shadow:none}.reste b{font-size:1.15em;color:var(--encre);font-variant-numeric:tabular-nums}.reste.peu b{color:#fff;background:var(--ibis);border-radius:7px;padding:0 7px}.role{white-space:nowrap}.role.pris,.role.prem{border-radius:7px;padding:0 7px;color:#fff}.role.pris{background:var(--encre)}.role.prem{background:var(--bas)}.info.contrat{border:2px solid rgba(255,255,255,.55)}.info.contrat.nous{background:var(--bas)}.info.contrat.eux{background:#7c2320}.ctr2{text-align:center}
 .bulle{position:absolute;z-index:9;top:calc(100% + 7px);left:50%;transform:translateX(-50%);background:#fff;border:2.5px solid var(--encre);border-radius:14px;padding:6px 11px;font-weight:700;font-size:.9em;line-height:1.2;width:max-content;max-width:170px;text-align:center;pointer-events:none}.bulle:before{content:"";position:absolute;top:-9px;left:50%;width:13px;height:13px;background:#fff;border:solid var(--encre);border-width:2.5px 0 0 2.5px;transform:translateX(-50%) rotate(45deg)}.bulle.fort{background:var(--mangue);font-size:1.02em;font-weight:800}.bulle.fort:before{background:var(--mangue)}
 .jr:first-child .bulle{left:0;transform:none}.jr:last-child:not(:first-child) .bulle{left:auto;right:0;transform:none}.jr:first-child .bulle:before{left:50px}.jr:last-child:not(:first-child) .bulle:before{left:auto;right:42px}.jr:only-child .bulle{left:50%;transform:translateX(-50%)}
 .plateau{position:absolute;z-index:1;left:-4%;right:-4%;bottom:-10px;border-radius:26px 26px 0 0;border-top:7px solid rgba(255,255,255,.4);box-shadow:0 -5px 0 rgba(0,0,0,.25)}
@@ -121,7 +121,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--bas)}input[type=text
 @keyframes tremble{20%{transform:translate(-5px,4px) rotate(-.5deg)}45%{transform:translate(5px,-3px) rotate(.5deg)}70%{transform:translate(-3px,2px)}}
 .bas{position:relative;z-index:5;padding:4px 8px calc(10px + env(safe-area-inset-bottom))}
 .pied{display:flex;align-items:center;gap:6px;max-width:760px;margin:0 auto 4px}.pied .agir{flex:1;margin:0}.pied>.rond{flex:none}.agir .rond{flex:none}.agir .btn.petit{padding-inline:16px}
-.assis{position:relative;align-self:flex-end;flex:none;width:52px;height:54px;pointer-events:none}.assis>svg{position:absolute;left:50%;bottom:8px;height:66px;width:auto;translate:-50% 0;transition:transform .25s}.assis.actif>svg{transform:translateY(-4px) scale(1.05)}.assis .plaque{position:absolute;left:50%;bottom:-4px;translate:-50% 0;min-width:46px;padding:1px 7px 2px;font-size:.78em;white-space:nowrap}.assis .plaque small:empty{display:none}
+.assis{position:relative;align-self:flex-end;flex:none;width:52px;height:54px;pointer-events:none}.assis>svg{position:absolute;left:50%;bottom:8px;height:66px;width:auto;translate:-50% 0;transition:transform .25s}.assis.actif>svg{transform:translateY(-4px) scale(1.05)}.assis .plaque{position:absolute;left:50%;bottom:-4px;translate:-50% 0;min-width:46px;padding:1px 7px 2px;font-size:.78em;white-space:nowrap}.assis .plaque small:empty{display:none}.assis .plaque:has(.role){left:0;translate:0}
 @media(min-width:700px) and (min-height:561px){.assis{width:84px}.assis>svg{height:104px}.assis .plaque{font-size:.86em;min-width:64px;padding:3px 9px 4px}}
 @media(max-width:599px){.pied{position:relative}.pied:has(.panneau) .assis{position:absolute;left:0;bottom:calc(100% + 6px)}}@media(max-width:400px){.long{display:none}}
 .bulletin{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:2px 0 6px}.bulletin svg{height:104px;width:auto;margin-bottom:-2px}.bulletin .note{align-self:center}
@@ -197,7 +197,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--bas)}input[type=text
 @media(max-width:385px){.assis{width:46px}.pied{gap:5px}.pied .agir{gap:5px}.pied .agir .btn.petit{padding-inline:11px}}
 @media(max-width:345px){.pied:has(.agir .rond) .assis{position:absolute;left:0;bottom:calc(100% + 4px)}.pied:has(#pret) .assis{display:none}#mot,.info.pli{left:auto!important;right:0;transform:none!important;max-width:calc(100% - 52px)}}
 @media(max-width:345px) and (max-height:620px){.pied:has(.panneau) .assis{display:none}}
-@media(max-height:560px){.assis>svg{height:54px}.assis{margin-left:2px}.info.pli,#mot{left:58px!important;max-width:36%}}
+@media(max-height:560px){.assis>svg{height:54px}.assis{margin-left:2px}.info.pli,#mot{left:58px!important;max-width:36%}.info.pli{left:102px!important;font-size:.8em;padding:5px 9px}}
 
 </style>
 </head>
@@ -1714,17 +1714,17 @@ const portrait = (av, hum, co, cl = '') => `<svg class="${cl}" viewBox="0 -16 12
 
 /* ---------- Son : de vrais enregistrements pour les chocs, le reste est fabriqué par le navigateur ---------- */
 const SON = (() => {
-  let c = null, sortie, piece, mus, eff, bruitB, minut = null, veille = 0, pas = 0, prochain = 0, pluie = null, enPluie = false, enNuit = false;
+  let c = null, sortie, piece, mus, eff, eau, bruitB, minut = null, veille = 0, pas = 0, prochain = 0, pluie = null, enPluie = false, enNuit = false;
   const ouvre = () => {
     if (c) { if (c.state === 'suspended') c.resume().catch(() => {}); return c; }
     try { c = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) { return null; }
     F = c.sampleRate; sortie = c.createDynamicsCompressor(); sortie.threshold.value = -5; sortie.knee.value = 5; sortie.ratio.value = 8; sortie.attack.value = .002; sortie.release.value = .12; sortie.connect(c.destination); // seulement un garde-fou : les claques gardent leur attaque
-    mus = c.createGain(); eff = c.createGain(); mus.connect(sortie); eff.connect(sortie); charge(); piece = c.createGain(); piece.connect(eff); // la pièce : un court écho de préau autour des bruits
+    mus = c.createGain(); eff = c.createGain(); eau = c.createGain(); eau.connect(sortie); mus.connect(sortie); eff.connect(sortie); charge(); piece = c.createGain(); piece.connect(eff); // la pièce : un court écho de préau autour des bruits
     const echo = c.createConvolver(), doux = c.createGain(), n = F * .22 | 0, ir = c.createBuffer(2, n, F); for (const k of [0, 1]) { const d = ir.getChannelData(k); for (let i = F * .006 | 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / F * 26) * .5; for (const t of [.011, .019, .031]) d[(t + k * .0017) * F | 0] += .7; } echo.buffer = ir; doux.gain.value = .16; piece.connect(echo); echo.connect(doux); doux.connect(eff);
     bruitB = c.createBuffer(1, c.sampleRate, c.sampleRate); const d = bruitB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     regle(); return c;
   };
-  const regle = () => { if (!c) return; demarre(); const r = S.r, t = c.currentTime; mus.gain.setTargetAtTime(r.muet ? 0 : r.musique / 100 * .5, t, .05); eff.gain.setTargetAtTime(r.muet ? 0 : r.effets / 100, t, .05); };
+  const regle = () => { if (!c) return; demarre(); const r = S.r, t = c.currentTime; mus.gain.setTargetAtTime(r.muet ? 0 : r.musique / 100 * .5, t, .05); eff.gain.setTargetAtTime(r.muet ? 0 : r.effets / 100, t, .05); eau.gain.setTargetAtTime(r.muet ? 0 : r.pluie / 100, t, .05); climat(dernier); }; // trois volumes qui ne se mélangent pas : musique, bruits de table, pluie
   const env = (g, t, v, a, d) => { g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
   function note(f, t, d, v, type = 'triangle', o = eff, f2 = 0, coupe = 0) {
     const s = c.createOscillator(), g = c.createGain(); s.type = type; s.frequency.setValueAtTime(f, t); if (f2) s.frequency.exponentialRampToValueAtTime(f2, t + d); env(g, t, v, .005, d);
@@ -1779,10 +1779,10 @@ const SON = (() => {
   }
   function lit1(nom, v, t = c.currentTime, x = 0, o = piece) { const s = c.createBufferSource(), g = c.createGain(); s.buffer = tampon(nom); if (RECETTE[nom]) s.playbackRate.value = al(.96, 1.04); g.gain.value = v; s.connect(g); if (x && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = x; g.connect(p); p.connect(o); } else g.connect(o); s.start(t); }
   const FORT = { donne: .3, prend: .26, carte: .55, claque: .95, paquet: .45, riffle: .5, pli: .45, tuile: .35, brasse: .5, boude: .8, fort: .85, clic: .16, alerte: .45, cloche: .5, cles: .5, grave: .5, groin: .75 };
-  const air = (l, dt, v) => l.forEach((n, i) => lit1(String(n), v, c.currentTime + i * dt));
-  const fx = { pose: (v = .4, x) => lit1(v > .7 ? 'pose2' : v > .4 ? 'pose1' : 'pose0', .3 + .7 * Math.min(1, v), undefined, x), gagne: () => air([72, 76, 79, 84, 79, 84, 88], .11, .34), perd: () => air([69, 67, 64, 60], .17, .3) };
+  const air = (l, dt, v) => l.forEach((n, i) => lit1(String(n), v, c.currentTime + i * dt, 0, mus)); // un air, c'est de la musique : il suit son volume
+  const fx = { pose: (v = .4, x) => lit1(v > .7 ? 'pose2' : v > .4 ? 'pose1' : 'pose0', .3 + .7 * Math.min(1, v), undefined, x), gagne: () => air([72, 76, 79, 84, 79, 84, 88], .11, 1.55), perd: () => air([69, 67, 64, 60], .17, 1.37) };
   // nom du bruit, force pour un domino, et côté de la table d'où il vient, de -1 à 1
-  const joue = (n, v, x) => { if (S.r.muet || !S.r.effets || document.hidden || !ouvre()) return; if (!bande && !joue.tard) { joue.tard = 1; chargement.then(() => joue(n, v, x)); return; } try { fx[n] ? fx[n](v, x) : lit1(n, FORT[n], undefined, x); if (n === 'grave') lit1('81', .25, c.currentTime + .55); } catch (e) {} clearTimeout(veille); veille = setTimeout(() => { if (!musique() && !pluie) c?.suspend().catch(() => {}); }, 15000); }; // sans musique, le son se met en veille
+  const joue = (n, v, x) => { if (S.r.muet || !(n === 'gagne' || n === 'perd' ? S.r.musique : S.r.effets) || document.hidden || !ouvre()) return; if (!bande && !joue.tard) { joue.tard = 1; chargement.then(() => joue(n, v, x)); return; } try { fx[n] ? fx[n](v, x) : lit1(n, FORT[n], undefined, x); if (n === 'grave' && musique()) lit1('81', 1.1, c.currentTime + .55, 0, mus); } catch (e) {} clearTimeout(veille); veille = setTimeout(() => { if (!musique() && !pluie) c?.suspend().catch(() => {}); }, 15000); }; // sans musique, le son se met en veille
   /* La musique : un zouk lent écrit pour ce jeu. Quatre accords, tibwa, basse, un air qui varie. */
   const ACC = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 60, 64], [55, 59, 62, 65]], AIR = [76, 74, 72, 69, 67, 72, 74, 79], hz = m => 440 * 2 ** ((m - 69) / 12);
   function temps(t, p) {
@@ -1794,21 +1794,22 @@ const SON = (() => {
     if ([0, 6, 8, 14].includes(s)) note(hz(a[0] - 24 + (s === 14 ? 7 : 0)), t, d * 2.6, .5, 'triangle', mus, 0, 700);
     if ([2, 6, 10, 13].includes(s)) a.slice(1).forEach((n, i) => note(hz(n + 12), t + i * .008, .16, .085, 'sawtooth', mus, 0, 1500));
     if (sec && m % 2 === 0 ? [0, 3, 6, 10, 12].includes(s) : sec && [2, 5, 8].includes(s)) { const n = AIR[(m * 3 + s * 5 + (sec > 1 ? 3 : 0)) % 8]; lit1(String(n), .3, t, -.2, mus); }
-    if (enNuit && s === 0 && m % 2) for (let i = 0; i < 5; i++) note(3100, t + i * .07, .04, .02, 'sine', eff);
+    if (enNuit && s === 0 && m % 2) for (let i = 0; i < 5; i++) note(3100, t + i * .07, .04, .09, 'sine', mus);
   }
   function tourne() { if (!c || c.state !== 'running') return; const d = 60 / 92 / 4; if (prochain < c.currentTime) prochain = c.currentTime + .05; while (prochain < c.currentTime + .5) { temps(prochain, pas); pas++; prochain += d; } }
   const musique = () => S.r.musique && !S.r.muet && !document.hidden;
   function demarre() { // son coupé ou page cachée : rien ne tourne
-    if (S.r.muet || document.hidden) { clearInterval(minut); minut = null; c?.suspend().catch(() => {}); return; } if (!ouvre()) return;
+    if (S.r.muet || document.hidden || !(S.r.musique || S.r.effets || S.r.pluie)) { clearInterval(minut); minut = null; c?.suspend().catch(() => {}); return; } if (!ouvre()) return;
     if (musique()) minut ||= setInterval(tourne, 200); else { clearInterval(minut); minut = null; }
   }
   function climat(ciel) {
-    dernier = ciel; enNuit = ciel === 'nuit' || ciel === 'fusee'; const v = ciel === 'pluie'; if (!c || v === enPluie && !!pluie === v) { enPluie = v; return; } enPluie = v;
+    dernier = ciel; enNuit = ciel === 'nuit' || ciel === 'fusee'; const v = ciel === 'pluie' && S.r.pluie > 0; if (!c || v === enPluie && !!pluie === v) { enPluie = v; return; } enPluie = v;
     if (pluie) { try { pluie.g.gain.setTargetAtTime(0, c.currentTime, .4); const s = pluie.s; setTimeout(() => s.stop(), 2000); } catch (x) {} pluie = null; }
     if (v && !bande) { enPluie = !v; chargement.then(() => { if (bande && !pluie) climat(dernier); }); return; }
-    if (v) { const s = c.createBufferSource(), g = c.createGain(); s.buffer = tampon('pluie'); s.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(.17, c.currentTime, .8); s.connect(g); g.connect(eff); s.start(); pluie = { s, g }; }
+    if (v) { const s = c.createBufferSource(), g = c.createGain(); s.buffer = tampon('pluie'); s.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(.17, c.currentTime, .8); s.connect(g); g.connect(eau); s.start(); pluie = { s, g }; }
   }
-  return { joue, regle, demarre, climat, fabrique, charge: () => ouvre() && chargement, noms: Object.keys(RECETTE), ouvert: () => !!c };
+  const mesure = async ms => { if (!c || c.state !== 'running') return 0; const a = c.createAnalyser(), d = new Float32Array(a.fftSize = 16384); sortie.connect(a); let m = 0; for (let t = 0; t < ms; t += 100) { await new Promise(k => setTimeout(k, 100)); a.getFloatTimeDomainData(d); m = Math.max(m, Math.sqrt(d.reduce((s, v) => s + v * v, 0) / d.length)); } sortie.disconnect(a); return m; }; // le niveau vraiment envoyé aux haut-parleurs, pour les tests
+  return { joue, regle, mesure, demarre, climat, fabrique, charge: () => ouvre() && chargement, noms: Object.keys(RECETTE), ouvert: () => !!c };
 })();
 const vibre = m => { if (S.r.vibre) try { navigator.vibrate && navigator.vibrate(m); } catch (x) {} };
 
@@ -1860,13 +1861,13 @@ function dessineGens() {
   const g = $('#gens'), l = placeGens(); if ([...g.children].map(x => x.dataset.j).join() !== l.join()) g.innerHTML = l.map(j => `<div class="jr" data-j="${j}"><svg viewBox="0 -16 120 150" aria-hidden="true"></svg><div class="plaque"></div></div>`).join('');
   l.forEach((j, i) => { // seul ce qui a changé est redessiné : les visages glissent au lieu de sauter
     const b = g.children[i], h = humeurs(j), co = !!vue.cochon?.includes(j), nb = e.o.variante === 'treize' ? '' : vue.nb?.[j] ?? e.mains[j].length;
-    const x = nb === '' ? '' : `<span class="reste ${nb < 3 && P.jeu !== 'belote' && !vue.distr ? 'peu' : ''}" aria-label="${nb} ${P.jeu === 'domino' ? 'domino' : 'carte'}${nb > 1 ? 's' : ''}"><i class="${P.jeu === 'domino' ? 'dm' : ''}"></i><b class="nb">${nb}</b></span>` + (P.jeu === 'belote' ? (j === e.preneur && e.atout >= 0 ? `<span class="role">prend ${e.atout < 4 ? enseigne(e.atout) : ''}</span>` : j === e.donneur ? '<span class="role">donne</span>' : '') : '');
+    const x = nb === '' ? '' : `<span class="reste ${nb < 3 && P.jeu !== 'belote' && !vue.distr ? 'peu' : ''}" aria-label="${nb} ${P.jeu === 'domino' ? 'domino' : 'carte'}${nb > 1 ? 's' : ''}"><i class="${P.jeu === 'domino' ? 'dm' : ''}"></i><b class="nb">${nb}</b></span>` + (P.jeu === 'belote' ? roleB(e, j) : '');
     const q = `<span class="${estEquipe(e) && j === 2 ? 'eq' : ''}">${qui(j).nom.replace('Tatie ', '')}</span><small>${x}</small>`;
     if (b.vis !== h + co) { b.vis = h + co; b.children[0].innerHTML = visage(qui(j).av, h, co); } if (b.pl !== q || !vue.sig) { b.pl = q; b.children[1].innerHTML = q; } b.classList.toggle('actif', act === j);
   }); vue.sig = 1; dessineMoi(act);
 }
 function dessineMoi(act) { // ton visage, assis de ton côté de la table : il réagit comme les autres
-  const b = $('#moi'), e = P.e, h = humeurs(0), co = !!vue.cochon?.includes(0), r = P.jeu !== 'belote' ? '' : e.preneur === 0 && e.atout >= 0 ? `prends ${e.atout < 4 ? enseigne(e.atout) : ''}` : e.donneur === 0 ? 'donnes' : '';
+  const b = $('#moi'), e = P.e, h = humeurs(0), co = !!vue.cochon?.includes(0), r = P.jeu !== 'belote' ? '' : roleB(e, 0);
   if (b.vis !== h + co) { b.vis = h + co; b.children[0].innerHTML = visage(S.av, h, co); } if (b.pl !== r) { b.pl = r; b.querySelector('small').innerHTML = r; } b.classList.toggle('actif', act === 0);
 }
 const ptsVus = j => P.e.scores[j] - (P.e.o.variante === 'treize' && P.e.resu && !vue.montre ? P.e.resu.s[j] : 0); // le total attend que les cartes soient retournées
@@ -1889,6 +1890,14 @@ const cote = j => { const l = placeGens(), i = l.indexOf(j); return i < 0 ? 0 : 
 const FORCE = () => ({ douce: .45, normale: 1, forte: 1.35 })[S.r.claque];
 function secoue(v) { if (v > .55 && !calme()) { const t = $('#tapis'), p = $('#plateau'); for (const q of [t, p]) { q.classList.remove('tremble'); void q.offsetWidth; q.classList.add('tremble'); } } vibre(v > .6 ? [18, 20, 30] : 8); }
 /* ----- Tableau de score : partie, jeu en cours, objectif ----- */
+const NOMA = ['', '', '', '', 'sans-atout', 'tout-atout'], premier = e => (e.donneur + 1) % 4, avantJeu = e => ['prise1', 'prise2', 'encheres'].includes(e.phase); // qui sort au premier pli, tant que l'atout se décide
+const sortPremier = e => { const j = premier(e); return j ? `${court(j)} sort en premier` : 'Tu sors en premier'; };
+const contratHTML = e => `${valeurC(e)} ${e.contrat.c < 4 ? enseigne(e.contrat.c) : NOMA[e.contrat.c]} par ${e.contrat.j ? court(e.contrat.j) : 'toi'}`;
+const valeurC = e => e.contrat ? `${e.contrat.v === 250 ? 'capot' : e.contrat.v}${e.mult > 1 ? ' x' + e.mult : ''}` : '';
+function roleB(e, j) { // sous chaque nom : qui a pris et à quoi, qui donne, qui sort en premier
+  if (j === e.preneur && e.atout >= 0) return `<span class="role pris">${valeurC(e) || (j ? 'prend' : 'prends')} ${e.atout < 4 ? enseigne(e.atout) : NOMA[e.atout].slice(0, 4)}</span>`;
+  return avantJeu(e) && j === premier(e) ? `<span class="role prem">${j ? 'sort' : 'sors'} 1er</span>` : j === e.donneur ? `<span class="role">${j ? 'donne' : 'donnes'}</span>` : '';
+}
 const court = j => j ? qui(j).nom.replace(/^(Tatie|M\.|Le) /, '').replace(/^t/, 'T') : 'Toi';
 function objectif(e) { // points de cartes à faire pour l'équipe qui a pris
   const a = e.preneur % 2, d = 1 - a, vu = e.nbPlis > 0 || e.phase !== 'jeu', B = q => (e.belDit && e.bel % 2 === q ? 20 : 0) + (vu ? e.annE[q] : 0); if (e.contrat?.v === 250) return { a, plis: 8, B };
@@ -1900,7 +1909,7 @@ function ardoise() {
     const joue = e.preneur >= 0 && (e.phase === 'jeu' || vue.pli || e.resu), o = joue ? objectif(e) : null, but = e.o.donnes ? 0 : e.o.cible;
     h = [0, 1].map(q => `<span class="camp c${q} ${e.scores[q] > e.scores[1 - q] ? 'devant' : ''}"><small>${q ? 'Eux' : 'Nous'}</small><b>${e.scores[q]}</b>${but ? `<i class="jg"><i style="width:${Math.min(100, e.scores[q] / but * 100)}%"></i></i>` : ''}</span>`); h.splice(1, 0, `<span class="mil"><small>${but ? 'partie en' : 'donne'}</small><b>${but || `${e.donne}/${e.o.donnes}`}</b></span>`); h = `<span class="lig duo">${h.join('')}</span>`;
     const J2 = q => { const p = o.B(q); return `<span class="jeuP ${o.a === q ? 'prend' : ''}"><b>${e.pts[q]}</b>${p ? `<em> +${p}</em>` : ''}</span>`; };
-    bas = o ? `${J2(0)}<span><i class="moyen">ce jeu, </i>pli ${Math.min(8, e.nbPlis + (vue.pli || e.phase !== 'jeu' ? 0 : 1))}/8</span>${J2(1)}</span><span class="ce ctr">${etatContrat(e, o)}` : `<span>Donne ${e.donne}, ${e.phase === 'encheres' ? 'les annonces' : 'qui prend ?'}</span>`;
+    bas = o ? `${J2(0)}<span><i class="moyen">ce jeu, </i>pli ${Math.min(8, e.nbPlis + (vue.pli || e.phase !== 'jeu' ? 0 : 1))}/8</span>${J2(1)}</span><span class="ce ctr">${etatContrat(e, o)}` : `<span>${e.contrat ? `Contrat : ${contratHTML(e)}` : `<i class="moyen">Donne ${e.donne}. </i>Donneur : ${e.donneur ? court(e.donneur) : 'toi'}`}</span></span><span class="ce ctr prems"><b>${sortPremier(e)}</b>`;
   } else {
     const dom = P.jeu === 'domino', eq = dom && e.o.equipes, l = eq ? [0, 1] : [0, ...placeGens()], pt = dom && e.o.points, V = j => dom ? (pt ? e.totaux[j] : (vue.avantChire || e.victoires)[j]) : ptsVus(j), v = l.map(V), bas1 = !dom && e.o.variante === 'course', top = bas1 ? Math.min(...v) : Math.max(...v), egal = v.every(x => x === v[0]), presque = dom && !pt && v.some(x => x === e.o.manches - 1);
     h = `<span class="lig l${l.length}">${l.map((j, i) => { const risque = presque && !v[i] && e.o.manches > 1; return `<span class="camp ${j === 0 ? 'moi' : ''} ${!egal && v[i] === top ? 'devant' : ''} ${risque ? 'risque' : ''}"><small>${eq ? (j ? `${court(1)}, ${court(3)}` : `Toi, ${court(2)}`) : court(j)}</small>${dom && !pt && e.o.manches <= 5 ? `<b class="pts" aria-label="${v[i]} sur ${e.o.manches}">${suite(e.o.manches).map(q => `<i class="${q < v[i] ? 'ok' : ''}"></i>`).join('')}</b>` : `<b>${v[i]}${dom && !pt ? `<em>/${e.o.manches}</em>` : ''}</b>`}</span>`; }).join('')}</span>`;
@@ -1909,7 +1918,7 @@ function ardoise() {
   const x = `${h}<span class="ce">${bas}</span>`; if (z.dataset.h === x) return; const av = [...z.querySelectorAll('.camp b')].map(b => b.innerHTML); z.innerHTML = x; z.dataset.h = x; if (av.length) z.querySelectorAll('.camp b').forEach((b, i) => { if (av[i] !== undefined && av[i] !== b.innerHTML) b.classList.add('bouge'); });
 }
 function etatContrat(e, o) { // où en est l'équipe qui a pris
-  const nous = o.a === 0, k = e.contrat, dit = k ? ` ${k.v === 250 ? 'capot' : k.v}${e.mult > 1 ? ' x' + e.mult : ''}` : '', deb = k ? `${nous ? 'Votre' : 'Leur'}${dit}` : `${nous ? 'Vous avez' : 'Ils ont'} pris`; if (e.resu) return `<span>${deb}</span>`;
+  const j = e.preneur, deb = e.contrat ? `${valeurC(e)} par ${j ? court(j) : 'toi'}` : j ? `${court(j)} a pris` : 'Tu as pris'; if (e.resu) return `<span>${deb}</span>`;
   if (o.plis) return `<span>${deb} : ${e.plis[1 - o.a] ? '<b class="ko">raté</b>' : `<b>${8 - e.plis[o.a]} plis</b> à faire`}</span>`; const r = o.n - e.pts[o.a], dehors = 162 - e.pts[0] - e.pts[1]; return `<span>${deb} : ${r <= 0 ? '<b class="ok">c\'est fait</b>' : r > dehors ? '<b class="ko">c\'est perdu</b>' : `encore <b>${r}</b><i class="large"> point${r > 1 ? 's' : ''}</i>`}</span>`;
 }
 function envole(txt, q) { // les points du pli montent vers le tableau
@@ -2041,7 +2050,7 @@ function raisonBelote(c) { const e = P.e, d = e.pli[0].c >> 3, m = e.mains[0]; i
 /* ----- Déroulé ----- */
 function coup(m, v = .4) {
   clearTimeout(vue.tour); vue.suite = null; stoppeChrono(); ciblesOte(); const e = P.e, j = e.tour, depuis = j === 0 ? rectMain(m) : null; if (j === 0) { vue.sel = []; vue.vise = null; P.reste = 0; } P.coups++;
-  if (j === 0 && e.phase !== 'range') { const f = copie(P.f); P.avant = { e: copie(e), f, coups: P.coups - 1 }; }
+  if (j === 0 && e.phase !== 'range' && !vue.office) { const f = copie(P.f); P.avant = { e: copie(e), f, coups: P.coups - 1 }; }
   const mains = /^prise|encheres/.test(e.phase) ? e.mains.map(x => x.slice()) : null, ev = J.joue(e, m); let att = 260; vue.der = { j, depuis, m, v };
   if (j === 0 && P.jeu === 'domino' && v > .6 && m.t !== undefined) { P.f.claques++; S.st.claques = (S.st.claques || 0) + 1; if (S.st.claques >= 50) grave('claque'); }
   for (const x of ev) {
@@ -2090,11 +2099,15 @@ function pense(e, j, n) { // une évidence se joue vite, un vrai choix prend du 
 }
 function tonTour() {
   const e = P.e; if (vue.sel?.length && e.phase === 'jeu') { const c = vue.sel; if (P.jeu !== 'chinois') { if (!J.coups(e).some(m => (m.t ?? m.c) === c[0])) vue.sel = []; } else if (e.table && !CHI.valide(e, c).ok) { const l = J.coups(e).filter(m => m.l && c.every(x => m.l.includes(x))).sort((a, b) => CHI.lit(a.l, e.o).f - CHI.lit(b.l, e.o).f); vue.sel = !l.length ? [] : e.table.q.n < 5 ? l[0].l.slice() : c; } } // un coup préparé en avance se garde tant qu'il peut aboutir
+  const l1 = S.r.auto && e.phase === 'jeu' ? J.coups(e) : [];
+  if (l1.length === 1) { // pas de choix : le coup part tout seul, si le joueur l'a demandé
+    const m = l1[0]; vue.sel = []; if (e.force >= 0) vue.vise = [e.force]; dessine(); agir(`<span class="dit">${m.passe ? (P.jeu === 'domino' ? 'Rien ne passe' : 'Rien au-dessus') : m.pioche ? 'Rien ne passe, tu pioches' : P.jeu === 'domino' ? 'Ton seul domino possible' : m.l?.length > 1 ? 'Ton seul coup possible' : 'Ta seule carte possible'}</span>`);
+    const va = () => tour(() => { if (tiroir || prise || $('.surge')) return va(); vue.office = 1; jeJoue(m); vue.office = 0; }, 700 * RY()); return va(); // une feuille ouverte ou le surveillant le font patienter
+  }
   dessine(); vibre(12);
-  if (P.jeu === 'belote' && e.phase === 'jeu' && S.r.auto && e.mains[0].length === 1) return tour(() => jeJoue({ c: e.mains[0][0] }), 420 * RY()); // la dernière carte part toute seule
-  if (P.jeu === 'domino') { const l = J.coups(e); if (l[0].passe) { if (S.r.auto) { agir('<span class="dit">Rien ne passe</span>'); return tour(() => jeJoue({ passe: 1 }), 700 * RY()); } agir('<button class="btn rouge" id="boude">Boudé</button>'); $('#boude').onclick = () => jeJoue({ passe: 1 }); } else if (l[0].pioche) { agir('<button class="btn" id="pioche">Piocher</button>'); $('#pioche').onclick = () => jeJoue({ pioche: 1 }); } else agir(aToiHTML(e.force >= 0 ? 'Tu ouvres avec ton plus fort domino' : !e.pose ? 'Tu ouvres, choisis un domino' : 'À toi')); if (e.force >= 0) { vue.vise = [e.force]; dessineMain(); } else if (vue.sel.length) cibles(vue.sel[0]); }
+  if (P.jeu === 'domino') { const l = J.coups(e); if (l[0].passe) { agir('<button class="btn rouge" id="boude">Boudé</button>'); $('#boude').onclick = () => jeJoue({ passe: 1 }); } else if (l[0].pioche) { agir('<button class="btn" id="pioche">Piocher</button>'); $('#pioche').onclick = () => jeJoue({ pioche: 1 }); } else agir(aToiHTML(e.force >= 0 ? 'Tu ouvres avec ton plus fort domino' : !e.pose ? 'Tu ouvres, choisis un domino' : 'À toi')); if (e.force >= 0) { vue.vise = [e.force]; dessineMain(); } else if (vue.sel.length) cibles(vue.sel[0]); }
   if (P.jeu === 'belote' && e.phase === 'jeu') agir(aToiHTML(e.pli.length ? 'À toi' : 'À toi d\'entamer'));
-  if (P.jeu === 'chinois' && e.phase === 'jeu') { if (S.r.auto && J.coups(e)[0].passe) { agir('<span class="dit">Rien au-dessus</span>'); return tour(() => jeJoue({ passe: 1 }), 700 * RY()); } boutonsCourse(); }
+  if (P.jeu === 'chinois' && e.phase === 'jeu') boutonsCourse();
   if (P.chrono && e.phase !== 'range') lanceChrono(P.reste || P.chrono);
   vue.att = plus(() => { if (e.tour === 0 && !vue.pause) parle(placeGens()[Math.random() * (e.n - 1) | 0], 'attente', .7); }, 16000);
 }
@@ -2128,12 +2141,12 @@ const POSB = { 0: [0, 1], 1: [1, 0], 2: [0, -1], 3: [-1, 0] };
 function vueBelote() {
   const e = P.e, t = $('#tapis'), W = t.clientWidth, H = t.clientHeight, anti = S.r.sens !== 'horaire';
   const bas = H < 200, w = bas ? Math.min(76, (H - 6) / 1.5, W / 4.4) : Math.min(96, W * .2, (H - 44) / 3.1), pli = vue.pli || e.pli, d = vue.der;
-  let h = pli.map(({ j, c }, i) => { let [x, y] = POSB[j]; if (!anti) x = -x; const [gx, gy, r] = bas ? [(x ? x * 1.5 : -y * .5) * w * 1.08, 0, 0] : [x * w * 1.12, y * w * .78, x * 7 + (i % 2 ? 2 : -2)]; return `<div class="c" data-p="${c}" style="width:${w}px;left:${W / 2 - w / 2 + gx}px;top:${(bas ? H / 2 : (H - 38) / 2) - w * .72 + gy}px;transform:rotate(${r}deg);z-index:${i + 1}">${face(c)}</div>`; }).join('');
+  let h = pli.map(({ j, c }, i) => { let [x, y] = POSB[j]; if (!anti) x = -x; const [gx, gy, r] = bas ? [(x ? x * 1.5 : -y * .5) * w * 1.08, 0, 0] : [x * w * 1.12, y * w * .78, x * 7 + (i % 2 ? 2 : -2)]; return `<div class="c" data-p="${c}" style="width:${w}px;left:${W / 2 - w / 2 + gx}px;top:${bas && W < 420 ? H - w * 1.4 - 2 : (bas ? H / 2 : (H - 38) / 2) - w * .72 + gy}px;transform:rotate(${r}deg);z-index:${i + 1}">${face(c)}</div>`; }).join('');
   if (pli.length) { const m = BEL.maitre(pli, e.atout), g = pli[m], v = vue.pli ? vue.pliV : somme(pli.map(x => BEL.pts(x.c, e.atout))), nm = g.j ? qui(g.j).nom : 'toi'; h = h.replace(`class="c" data-p="${g.c}"`, `class="c maitre" data-p="${g.c}"`) + `<div class="info pli ${g.j % 2 ? 'eux' : 'nous'}"><b>${v}</b> point${v > 1 ? 's' : ''} ${vue.pli ? `pour ${nm}` : `au pli, ${nm} ${g.j ? 'tient' : 'tiens'}`.replace('toi tiens', 'tu tiens')}</div>`; }
-  if (e.atout >= 0) h += `<div class="info" style="right:0;top:6px">${e.atout < 4 ? enseigne(e.atout) : ''}<span>${e.atout < 4 ? 'Atout' : e.atout === 4 ? 'Sans-atout' : 'Tout-atout'}${e.contrat ? ` ${e.contrat.v === 250 ? 'capot' : e.contrat.v}${e.mult > 1 ? ' x' + e.mult : ''}` : ''}<br><small>${S.r.memoire && e.atout < 4 ? `${8 - e.vus.filter(c => c >> 3 === e.atout).length - e.mains[0].filter(c => c >> 3 === e.atout).length} dehors` : e.preneur === 0 ? 'toi' : qui(e.preneur).nom.replace('Tatie ', '')}</small></span></div><button class="info" id="derpli" style="left:0;top:6px;min-height:44px" ${e.dernier ? '' : 'hidden'}>Dernier pli</button>`;
-  if (!vue.distr && (e.phase === 'prise1' || e.phase === 'prise2')) h += `<div class="c" style="width:${w * 1.25}px;left:${W / 2 - w * .62}px;top:${Math.max(4, H / 2 - w * .95)}px">${face(e.retourne)}</div><div class="info" style="left:50%;transform:translateX(-50%);bottom:0;white-space:nowrap">${e.phase === 'prise1' ? 'Premier tour' : 'Deuxième tour'}</div>`;
-  if (e.phase === 'encheres' && !vue.distr) h += `<div style="position:absolute;inset:0;display:grid;place-items:center"><div class="panneau"><b>${e.contrat ? `Contrat : ${e.contrat.v === 250 ? 'capot' : e.contrat.v} ${e.contrat.c < 4 ? enseigne(e.contrat.c) : e.contrat.c === 4 ? 'sans-atout' : 'tout-atout'} par ${e.contrat.j ? qui(e.contrat.j).nom : 'toi'}${e.mult > 1 ? ', coinché' : ''}` : 'Qui annonce ?'}</b></div></div>`;
-  t.innerHTML = h; if ($('#derpli')) $('#derpli').onclick = () => { if (!e.dernier || vue.pli) return; feuille(`<h2>Dernier pli</h2><div class="seg" style="gap:10px">${e.dernier.map(x => `<div style="width:66px;text-align:center"><div class="cc">${face(x.c)}</div><small>${x.j ? qui(x.j).nom : 'Toi'}</small></div>`).join('')}</div><div class="actions"><button class="btn" data-ferme>Fermer</button></div>`); };
+  if (e.atout >= 0) h += `<div class="info contrat ${e.preneur % 2 ? 'eux' : 'nous'}" style="right:0;top:6px">${e.atout < 4 ? enseigne(e.atout) : ''}<span><b>${valeurC(e) || 'Atout'}</b>${e.atout < 4 ? '' : ' ' + NOMA[e.atout]}<br>par ${e.preneur ? court(e.preneur) : 'toi'}${S.r.memoire && e.atout < 4 ? `<br><small>${8 - e.vus.filter(c => c >> 3 === e.atout).length - e.mains[0].filter(c => c >> 3 === e.atout).length} dehors</small>` : ''}</span></div><button class="info" id="derpli" style="left:0;top:6px;min-height:44px" ${e.dernier ? '' : 'hidden'}>Dernier pli</button>`;
+  if (!vue.distr && (e.phase === 'prise1' || e.phase === 'prise2')) h += `<div class="c" style="width:${w * 1.25}px;left:${W / 2 - w * .62}px;top:${Math.max(4, H / 2 - w * .95)}px">${face(e.retourne)}</div>${bas ? '' : `<div class="info" style="left:50%;transform:translateX(-50%);bottom:0;white-space:nowrap"><span class="ctr2"><b>${sortPremier(e)}</b><br><small>${e.phase === 'prise1' ? 'Premier tour' : 'Deuxième tour'}</small></span></div>`}`;
+  if (e.phase === 'encheres' && !vue.distr) h += `<div style="position:absolute;inset:0;display:grid;place-items:center"><div class="panneau"><b>${e.contrat ? `Contrat : ${contratHTML(e)}` : 'Qui annonce ?'}</b><span>${sortPremier(e)}</span></div></div>`;
+  t.innerHTML = h; if ($('#derpli')) $('#derpli').onclick = () => { if (!e.dernier || vue.pli) return; const g = e.dernier[BEL.maitre(e.dernier, e.atout)]; feuille(`<h2>Dernier pli</h2><p>${g.j ? `Remporté par ${qui(g.j).nom}` : 'Tu l\'as remporté'}, ${somme(e.dernier.map(x => BEL.pts(x.c, e.atout)))} points.</p><div class="seg" style="gap:10px">${e.dernier.map(x => `<div style="width:66px;text-align:center"><div class="cc">${face(x.c)}</div><small>${x.j ? qui(x.j).nom : 'Toi'}</small></div>`).join('')}</div><div class="actions"><button class="btn" data-ferme>Fermer</button></div>`); };
   if (d && d.m.c !== undefined && e.phase !== 'encheres') { const c = t.querySelector(`[data-p="${d.m.c}"]`); if (c) vole(c, d.depuis?.[0] || $(`.jr[data-j="${d.j}"]`)?.getBoundingClientRect(), d.v); }
   if (e.tour === 0 && !vue.pli) encheres(); else if (e.phase !== 'jeu') agir('');
 }
@@ -2311,7 +2324,7 @@ function pause() {
   if ($('#annule')) $('#annule').onclick = () => { const a = P.avant; P.e = a.e; P.f = a.f; P.coups = a.coups; P.f.conseils++; P.avant = null; vue = { gravees: vue.gravees, lus: vue.lus }; gardePartie(); reprise(); };
 }
 function feuilleRythme() {
-  suspend(); const f = () => { feuille(`<h2>Rythme et son</h2>${reglesRythme()}${reglesSon()}<div class="actions"><button class="btn" id="reprend">Continuer</button></div>`, true); brancheRythme(f); brancheSon(f); $('#reprend').onclick = reprise; }; f();
+  suspend(); const f = () => { feuille(`<h2>Rythme et son</h2>${reglesRythme()}${office()}${reglesSon()}<div class="actions"><button class="btn" id="reprend">Continuer</button></div>`, true); brancheRythme(f); brancheSon(f); $('[data-i=auto]').onclick = () => { S.r.auto = !S.r.auto; SON.joue('clic'); garde(); f(); }; $('#reprend').onclick = reprise; }; f();
 }
 function bref(jeu, o, depuisPause) { const k = jeu === 'chinois' ? (o?.variante === 'treize' ? 'treize' : 'course') : jeu === 'belote' && o?.contree ? 'contree' : jeu; fermeFeuille(); feuille(`<h2>${BREF[k][0]}</h2><ul class="puces">${BREF[k][1].map(x => `<li>${x}</li>`).join('')}</ul><div class="actions"><button class="btn" id="vu">${depuisPause ? 'Retour' : bi('jwe', 'On joue')}</button></div>`, true); $('#vu').onclick = () => { fermeFeuille(); if (depuisPause) pause(); else debutDonne(); }; }
 function feuille(h, ferme) { fermeFeuille(); const v = document.createElement('div'); v.className = 'voile'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.innerHTML = `<div class="feuille">${h}</div>`; ($('#jeu') || $('#app')).append(v); v.onclick = ev => { if (ev.target.closest('[data-ferme]') || (!ferme && ev.target === v && !$('#suivante'))) fermeFeuille(); }; tiroir = v; v.querySelector('.btn')?.focus({ preventScroll: true }); }
@@ -2370,7 +2383,7 @@ function feuilleReprise() {
 }
 
 /* ---------- Mise à jour ---------- */
-const VERSION = '1.1.0'; let nouvelle = '', vueMaj = 0;
+const VERSION = '1.2.0'; let nouvelle = '', vueMaj = 0;
 const plusRecente = (a, b) => { const [x, y] = [a, b].map(v => v.split('.').map(Number)); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
 // le jeu redemande sa propre page. Inchangée, le serveur répond en quelques octets. Jamais pendant une partie, et une fois toutes les dix minutes au plus
 async function chercheMaj(force) {
@@ -2391,7 +2404,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) cher
 /* ---------- Mémoire, écrans, réglages ---------- */
 const $ = s => document.querySelector(s), ech = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' })[c]);
 const CLE = 'heure-de-perm', NOMJ = { belote: 'Belote', domino: 'Domino', chinois: 'Poker chinois' };
-const REGL = { vitesse: 1, geste: 1, donne: 1, pli: 1, lire: 1, memoire: false, muet: false, musique: 0, effets: 80, vibre: true, anim: 'auto', texte: 'normal', dos: 0, bois: 0, nappe: 0, couleurs: 'deux', ciel: 'auto', repliques: 'normal', langue: 'gf', creole: 'souvent', trad: true, surge: 'niveau', reflexe: 'normal', aide: true, direct: false, tri: 'force', claque: 'normale', rangs: 'auto', sens: 'anti', auto: false, melange: 'table', quiDonne: 'perdant', couper: true, suite: false };
+const REGL = { vitesse: 1, geste: 1, donne: 1, pli: 1, lire: 1, memoire: false, muet: false, musique: 0, effets: 80, pluie: 0, vibre: true, anim: 'auto', texte: 'normal', dos: 0, bois: 0, nappe: 0, couleurs: 'deux', ciel: 'auto', repliques: 'normal', langue: 'gf', creole: 'souvent', trad: true, surge: 'niveau', reflexe: 'normal', aide: true, direct: false, tri: 'force', claque: 'normale', rangs: 'auto', sens: 'anti', auto: false, melange: 'table', quiDonne: 'perdant', couper: true, suite: false };
 const LIBRE = { jeu: 'domino', force: 2, chrono: 0, surge: 0, ciel: 'auto', gens: ['', '', ''],
   belote: { mode: 'classique', cible: 501, donnes: 0, annonces: true, sansTout: true, pisser: false, defausseLibre: true },
   domino: { table: '3', manches: 3, points: 0, chire: true, depart: 'gagnant', egalite: 'nulle' },
@@ -2474,14 +2487,17 @@ function brancheChamps(o, f) { // met à jour l'objet o quand un réglage change
   document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const v = b.dataset.v, k = b.dataset.k; o[k] = v === 'true' ? true : v === 'false' ? false : v !== '' && !isNaN(v) && b.dataset.t !== 's' ? +v : v; SON.joue('clic'); garde(); f(k); });
   document.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { o[b.dataset.i] = !o[b.dataset.i]; SON.joue('clic'); garde(); f(b.dataset.i); });
 }
-const silence = () => S.r.muet || !S.r.effets && !S.r.musique;
+const niveauSon = k => S.r.muet || !S.r[k] ? 'coupé' : S.r[k] + ' %';
+const silence = () => S.r.muet || !S.r.effets && !S.r.musique && !S.r.pluie;
 const reglesRythme = () => { // un rythme d'ensemble, puis chaque vitesse à part
   const r = S.r, K = (k, l) => seg(l, r[k], `data-ry="${k}"`), a = rythmeActuel();
   return champ('Rythme', a < 0 ? 'Sur mesure' : 'Tu peux aussi toucher la table pour accélérer', seg(RYTHMES.map((x, i) => [i, x[0]]), a, 'data-ry="tout"')) + champ('Temps pour lire les bulles', 'Ce que disent tes camarades', K('lire', [[0, 'Court'], [1, 'Normal'], [2, 'Long']])) + `<details class="fin" ${a < 0 || vue.fin ? 'open' : ''}><summary>Régler chaque vitesse</summary>` + champ('Distribution', '', K('donne', [[0, 'Lente'], [1, 'Normale'], [2, 'Rapide'], [3, 'Immédiate']])) + champ('Réflexion des adversaires', '', K('vitesse', [[0, 'Longue'], [1, 'Normale'], [2, 'Courte'], [3, 'Éclair']])) + champ('Mouvement des cartes et des dominos', '', K('geste', [[0, 'Lent'], [1, 'Normal'], [2, 'Rapide'], [3, 'Éclair']])) + champ('Pli laissé sur la table', 'À la belote', K('pli', [[0, 'Longtemps'], [1, 'Normal'], [2, 'Bref'], [3, 'J\'appuie']])) + '</details>';
 };
-const reglesSon = () => inter('Bruits de table', 'Cartes, dominos, sonnerie', 'effets', !S.r.muet && S.r.effets) + inter('Musique', 'Un zouk lent, en fond', 'musique', !S.r.muet && S.r.musique);
-function brancheSon(f) { // deux interrupteurs indépendants : jouer sans musique garde les bruits, et inversement
-  [['effets', 80, 'musique'], ['musique', 35, 'effets']].forEach(([k, v, autre]) => { $(`[data-i=${k}]`).onclick = () => { const r = S.r; if (r.muet) { r.muet = false; r[autre] = 0; r[k] = r[k] || v; } else r[k] = r[k] ? 0 : v; SON.regle(); SON.joue('carte'); garde(); f(); }; });
+const SONS = [['effets', 80, 'Bruits de table', 'Cartes, dominos, cloche, clés'], ['musique', 35, 'Musique', 'Le zouk et les airs de fin de partie'], ['pluie', 80, 'Pluie', 'Quand il y a une averse']]; // réglage, volume quand on l'allume
+const reglesSon = () => SONS.map(([k, , t, x]) => inter(t, x, k, !S.r.muet && S.r[k])).join('');
+const office = () => inter('Jouer d\'office le seul coup possible', 'La seule carte ou le seul domino permis part sans attendre', 'auto', S.r.auto);
+function brancheSon(f) { // des interrupteurs indépendants : jouer sans musique garde les bruits, et inversement
+  SONS.forEach(([k, v]) => { $(`[data-i=${k}]`).onclick = () => { const r = S.r; if (r.muet) { r.muet = false; for (const [q] of SONS) if (q !== k) r[q] = 0; r[k] = r[k] || v; } else r[k] = r[k] ? 0 : v; SON.regle(); SON.joue('carte'); garde(); f(); }; });
 }
 function brancheRythme(f) { document.querySelectorAll('[data-ry]').forEach(b => b.onclick = () => { const k = b.dataset.ry, v = +b.dataset.v; if (k === 'tout') rythme(v); else S.r[k] = v; vue.fin = !!$('.fin')?.open; SON.joue('clic'); garde(); f(); }); }
 const garder = f => { const s = $('.ecran'), y = s?.scrollTop || 0, a = document.activeElement?.outerHTML.slice(0, 60); f(); const n = $('.ecran'); if (n) n.scrollTop = y; if (a) [...document.querySelectorAll('button')].find(b => b.outerHTML.slice(0, 60) === a)?.focus({ preventScroll: true }); };
@@ -2560,14 +2576,14 @@ ${pli('ambiance', 'Temps et ambiance', [L.chrono ? N(T, L.chrono) + ' par coup' 
   reglages(s = '') { // une liste de sept lignes, chacune ouvre une page courte
     const r = S.r, K = (k, l, t = '') => seg(l, r[k], `data-k="${k}" ${t}`), refait = () => garder(() => VUES.reglages(s)); sousR = s; const P0 = PARTIES_R.find(x => x[0] === s);
     if (!P0) {
-      page('Réglages', `${zoneMaj()}<div class="feuille liste">${PARTIES_R.map(([k, t, p, etat]) => `<button data-s="${k}"><span class="jp">${pic(p)}</span><span><b>${t}</b><small>${etat()}</small></span>${pic('retour')}</button>`).join('')}</div><p class="mentions"><b>Version 1.1.0</b>${enSite() ? '<br><button class="lien" id="cherche">Chercher une mise à jour</button>' : ''}<br>Aucune donnée ne quitte l'appareil.<br>© 2026 TonyEight, licence GNU GPL 3, sans garantie. <a href="https://github.com/TonyEight/heure-de-perm" target="_blank" rel="noopener">Code source</a></p>`);
+      page('Réglages', `${zoneMaj()}<div class="feuille liste">${PARTIES_R.map(([k, t, p, etat]) => `<button data-s="${k}"><span class="jp">${pic(p)}</span><span><b>${t}</b><small>${etat()}</small></span>${pic('retour')}</button>`).join('')}</div><p class="mentions"><b>Version 1.2.0</b>${enSite() ? '<br><button class="lien" id="cherche">Chercher une mise à jour</button>' : ''}<br>Aucune donnée ne quitte l'appareil.<br>© 2026 TonyEight, licence GNU GPL 3, sans garantie. <a href="https://github.com/TonyEight/heure-de-perm" target="_blank" rel="noopener">Code source</a></p>`);
       document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { SON.joue('clic'); vers('reglages', b.dataset.s); }); brancheMaj(); return;
     }
     const h = {
       rythme: () => reglesRythme() + inter('Enchaîner les donnes', 'La suivante part seule après cinq secondes', 'suite', r.suite),
-      confort: () => champ('Texte', '', K('texte', [['normal', 'Normal'], ['grand', 'Grand']])) + champ('Couleurs des cartes', '', K('couleurs', [['deux', 'Deux couleurs'], ['quatre', 'Quatre couleurs']])) + champ('Grande main sur téléphone', 'Au poker chinois', K('rangs', [['auto', 'Selon l\'écran'], ['une', 'Une rangée'], ['deux', 'Deux rangées']])) + champ('Animations', '', K('anim', [['auto', 'Comme l\'appareil'], ['oui', 'Toujours'], ['non', 'Aucune']])) + inter('Griser ce qui ne se joue pas', '', 'aide', r.aide) + inter('Compter pour moi', 'Atouts encore dehors, chiffres déjà posés, 2 qui restent', 'memoire', r.memoire) + inter('Jouer en un seul toucher', 'Sinon, on touche une fois pour choisir, une fois pour jouer', 'direct', r.direct) + inter('Jouer seul quand il n\'y a pas le choix', 'Passer quand rien ne va, poser la dernière carte', 'auto', r.auto),
+      confort: () => champ('Texte', '', K('texte', [['normal', 'Normal'], ['grand', 'Grand']])) + champ('Couleurs des cartes', '', K('couleurs', [['deux', 'Deux couleurs'], ['quatre', 'Quatre couleurs']])) + champ('Grande main sur téléphone', 'Au poker chinois', K('rangs', [['auto', 'Selon l\'écran'], ['une', 'Une rangée'], ['deux', 'Deux rangées']])) + champ('Animations', '', K('anim', [['auto', 'Comme l\'appareil'], ['oui', 'Toujours'], ['non', 'Aucune']])) + inter('Griser ce qui ne se joue pas', '', 'aide', r.aide) + inter('Compter pour moi', 'Atouts encore dehors, chiffres déjà posés, 2 qui restent', 'memoire', r.memoire) + inter('Jouer en un seul toucher', 'Sinon, on touche une fois pour choisir, une fois pour jouer', 'direct', r.direct) + office(),
       table: () => `<div class="entete moi">${portrait(S.av, 'content')}<div><h2>${ech(S.nom || 'Élève sans nom')}</h2><button class="btn blanc petit" id="fiche">Changer mon prénom et mon visage</button></div></div>${editTable()}${champ('Décor', '', K('ciel', CIELN))}`,
-      son: () => champ('Musique', '', `<input type="range" id="mus" min="0" max="100" value="${r.musique}" aria-label="Volume de la musique">`) + champ('Bruits de table', '', `<input type="range" id="eff" min="0" max="100" value="${r.effets}" aria-label="Volume des bruits">`) + inter('Tout couper', '', 'muet', r.muet) + champ('Force des claques', 'Quand un domino arrive sur la table', K('claque', [['douce', 'Douce'], ['normale', 'Normale'], ['forte', 'À fendre la table']])) + inter('Vibrations', 'Sur les téléphones qui le permettent', 'vibre', r.vibre),
+      son: () => SONS.map(([k, , t, x]) => champ(t, `${x}<b id="v-${k}">${niveauSon(k)}</b>`, `<input type="range" id="s-${k}" min="0" max="100" value="${r[k]}" aria-label="Volume, ${t.toLowerCase()}" ${r.muet ? 'disabled' : ''}>`)).join('') + inter('Tout couper', '', 'muet', r.muet) + champ('Force des claques', 'Quand un domino arrive sur la table', K('claque', [['douce', 'Douce'], ['normale', 'Normale'], ['forte', 'À fendre la table']])) + inter('Vibrations', 'Sur les téléphones qui le permettent', 'vibre', r.vibre),
       parler: () => champ('Créole de la table', `Les phrases, les devinettes et les proverbes à réunir viennent ${idiome().de}`, K('langue', LANGUES.map(l => [l, KREYOL[l].pays]))) + champ('Créole à table', 'Dans la bouche de tes camarades, sur les écrans et les boutons', K('creole', [['non', 'Aucun'], ['peu', 'Un peu'], ['souvent', 'Souvent'], ['partout', 'Presque tout']])) + inter('Traduire le créole', 'En petit, sous chaque phrase', 'trad', r.trad) + champ('Bavardages', '', K('repliques', [['normal', 'Bavards'], ['rare', 'Discrets'], ['aucune', 'Silence']])) + champCru(),
       maison: () => champ('Sens du jeu', '', K('sens', [['anti', 'Vers la droite'], ['horaire', 'Vers la gauche']])) + champ('Qui donne au poker chinois', 'À la course, après chaque donne', K('quiDonne', [['perdant', 'Le perdant'], ['gagnant', 'Le gagnant'], ['tour', 'Chacun son tour']])) + champ('Mélange entre deux donnes', { table: 'Chacun bat à sa façon. Des cartes rangées ensemble restent ensemble', coupe: 'On coupe sans battre : les plis restent presque entiers', battu: 'Longtemps battu, les plis laissent très peu de traces', parfait: 'Chaque donne repart de zéro' }[r.melange], K('melange', [['table', 'Comme à table'], ['coupe', 'Juste coupé'], ['battu', 'Bien battu'], ['parfait', 'Hasard pur']])) + inter('Battre et couper à mon tour', 'Entre deux donnes', 'couper', r.couper) + champ('Le surveillant', '', K('surge', [['niveau', 'Fait ses rondes'], ['absent', 'En réunion']])) + champ('Temps pour cacher le jeu', '', K('reflexe', [['normal', 'Normal'], ['long', 'Long']])),
       partie: () => `<h2>Garder ma progression</h2><p>${memoire ? 'Elle reste sur cet appareil. Copie ce texte pour la garder ailleurs ou changer de téléphone.' : 'Ce navigateur ne garde rien en mémoire. Copie ta progression avant de fermer.'}</p><div class="actions"><button class="btn blanc petit" id="exp">Copier ma progression</button></div>${champ('Reprendre une progression', '', '<textarea id="imp" rows="2" placeholder="Colle ici le texte copié"></textarea><button class="btn blanc petit" id="impb">Reprendre</button>')}<div class="actions"><button class="btn rouge petit" id="zero">Tout effacer</button></div>${pose() ? '<h2 style="margin-top:26px">Installé</h2><p>Tu joues depuis ton écran d\'accueil, même sans réseau.</p>' : aInstaller() ? '<div class="entete" style="margin-top:26px"><img src="icone-192.png" alt=""><div><h2>Sur ton écran d\'accueil</h2><p>Le jeu s\'ouvre d\'une touche, même sans réseau.</p></div></div><div class="actions"><button class="btn" id="inst">Installer le jeu</button></div>' : ''}`
@@ -2575,7 +2591,7 @@ ${pli('ambiance', 'Temps et ambiance', [L.chrono ? N(T, L.chrono) + ' par coup' 
     if (s === 'partie') { brancheInvitation(); $('#exp').onclick = () => copieTexte(exporte()); $('#impb').onclick = () => reprendTexte($('#imp').value);
       $('#zero').onclick = () => { feuille('<h2>Tout effacer ?</h2><p>Notes, dédicaces, gravures et réglages disparaissent de cet appareil.</p><div class="actions"><button class="btn rouge" id="oui">Tout effacer</button><button class="btn blanc" data-ferme>Garder</button></div>'); $('#oui').onclick = () => { S = VIDE(); garde(); SON.regle(); vers('accueil'); }; }; return; }
     if (s === 'parler') brancheCru(refait); brancheChamps(r, () => { habille(); SON.regle(); refait(); }); if (s === 'rythme') brancheRythme(refait); if (s === 'table') { brancheTable(refait); $('#fiche').onclick = () => vers('inscription'); }
-    if (s === 'son') for (const [i, k] of [['mus', 'musique'], ['eff', 'effets']]) { $('#' + i).oninput = () => { r[k] = +$('#' + i).value; SON.regle(); }; $('#' + i).onchange = () => { garde(); SON.joue('pose', .5); }; }
+    if (s === 'son') for (const [k] of SONS) { const c = $('#s-' + k); c.oninput = () => { r[k] = +c.value; $('#v-' + k).textContent = niveauSon(k); SON.regle(); }; c.onchange = () => { garde(); if (k === 'effets') SON.joue('pose', .5); }; }
   },
   regles(t = 'domino') {
     const O = [['domino', 'Domino'], ['belote', 'Belote'], ['contree', 'Contrée'], ['course', 'Poker chinois'], ['treize', 'Le treize']], C = (l, j) => `<div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0">${l.map(([r, c]) => `<div style="width:52px">${carteSVG(r, c, S.r.couleurs)}</div>`).join('')}</div>`; let x = '';
@@ -2595,8 +2611,8 @@ const nomDe = (l, i) => l[i].nom || l[i], PARTIES_R = [
   ['rythme', 'Rythme', 'vite', () => rythmeActuel() < 0 ? 'Sur mesure' : RYTHMES[rythmeActuel()][0]],
   ['parler', 'Créole et bavardages', 'bulle', () => { const c = { non: '', peu: 'un peu', souvent: 'souvent', partout: 'presque partout' }[S.r.creole]; return (c ? `Créole ${idiome().nom}, ${c}` : 'Sans créole') + (S.cru && c ? ', gros mots activés' : ''); }],
   ['table', 'Mon visage et ma table', 'visage', () => `Nappe ${nomDe(NAPPES, S.r.nappe).toLowerCase()}, dominos ${nomDe(BOIS, S.r.bois).toLowerCase()}`],
-  ['son', 'Son et vibrations', 'son', () => silence() ? 'Tout est coupé' : `Bruits ${S.r.effets ? 'activés' : 'coupés'}, musique ${S.r.musique ? 'activée' : 'coupée'}`],
-  ['confort', 'Lecture et aides', 'main', () => [S.r.texte === 'grand' && 'Grand texte', S.r.couleurs === 'quatre' && 'quatre couleurs', S.r.memoire && 'compte pour toi', S.r.direct && 'un seul toucher'].filter(Boolean).join(', ') || 'Texte, couleurs, comptage, toucher'],
+  ['son', 'Son et vibrations', 'son', () => silence() ? 'Tout est coupé' : `Bruits ${S.r.effets ? 'activés' : 'coupés'}, musique ${S.r.musique ? 'activée' : 'coupée'}${S.r.pluie ? ', pluie activée' : ''}`],
+  ['confort', 'Lecture et aides', 'main', () => [S.r.texte === 'grand' && 'Grand texte', S.r.couleurs === 'quatre' && 'quatre couleurs', S.r.memoire && 'compte pour toi', S.r.direct && 'un seul toucher', S.r.auto && 'joue d\'office le seul coup'].filter(Boolean).join(', ') || 'Texte, couleurs, comptage, toucher'],
   ['maison', 'Règles de la maison', 'regles', () => ({ perdant: 'Le perdant donne', gagnant: 'Le gagnant donne', tour: 'Chacun donne à son tour' })[S.r.quiDonne] + ({ table: ', battu comme à table', coupe: ', juste coupé', battu: ', bien battu', parfait: ', hasard pur' })[S.r.melange]],
   ['partie', 'Ma progression', 'copie', () => aInstaller() ? 'La copier, la reprendre, installer le jeu' : 'La copier, la reprendre, l\'effacer']
 ];

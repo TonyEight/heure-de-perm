@@ -151,10 +151,20 @@ La partie du jour utilise le hasard pur : les donnes sont les mêmes pour tout l
 |---|---|
 | Tableau du haut | le total de chacun, le jeu en cours et l'objectif. Le toucher ouvre le détail donne par donne |
 | Bouton en haut à gauche | pause, règles, dernier coup à rejouer, retour |
-| Bouton en haut à droite | les vitesses, le temps de lecture, puis deux interrupteurs séparés : bruits de table et musique |
+| Bouton en haut à droite | les vitesses, le temps de lecture, le seul coup joué d'office, puis trois interrupteurs séparés : bruits de table, musique et pluie |
 | Au milieu | la chaîne, le pli ou la combinaison à battre, avec sa valeur en clair |
 | En bas | la main. Ce qui ne se joue pas est grisé |
 | Bouton d'aide | un conseil, avec sa raison |
+
+À la belote et à la contrée, la table montre aussi :
+
+| Moment | Ce qu'on voit |
+|---|---|
+| Avant que l'atout soit choisi | le donneur, et qui sort en premier : dans le tableau du haut, au milieu de la table et sous les noms |
+| Pendant les annonces | le contrat à battre et qui l'a annoncé |
+| Pendant les plis | en haut à droite de la table, le contrat, l'atout et qui a pris, en vert pour ton équipe et en rouge pour l'autre. Le même contrat est inscrit sous le nom du joueur |
+| Après un pli | "Dernier pli" montre les quatre cartes, qui les a jouées et qui les a remportées. Les plis d'avant ne se revoient pas |
+
 
 Un premier toucher choisit, un second joue. Un domino ou une carte peut aussi se lancer vers la table. Une partie quittée reprend où elle en était.
 
@@ -279,8 +289,9 @@ Les récompenses se gravent sur la table du fond.
 
 | Réglage | Choix |
 |---|---|
-| Musique | volume, coupée au départ |
-| Bruits de table | volume |
+| Bruits de table | volume : cartes, dominos, cloche, clés |
+| Musique | volume, coupée au départ : le zouk et les airs de fin de partie |
+| Pluie | volume, coupée au départ : elle tombe quand il y a une averse |
 | Tout couper | oui ou non |
 | Force des claques | douce, normale, à fendre la table |
 | Vibrations | oui ou non |
@@ -296,7 +307,7 @@ Les récompenses se gravent sur la table du fond.
 | Griser ce qui ne se joue pas | oui ou non |
 | Compter pour moi | atouts encore dehors, chiffres déjà posés, 2 qui restent |
 | Jouer en un seul toucher | oui ou non |
-| Jouer seul quand il n'y a pas le choix | oui ou non : passer quand rien ne va, poser la dernière carte |
+| Jouer d'office le seul coup possible | oui ou non, coupé au départ : la seule carte ou le seul domino permis part sans attendre, et on passe quand rien ne va. Se règle aussi en pleine partie |
 
 **Règles de la maison**
 

@@ -4,6 +4,10 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte son numé
 
 ## 2026-12-25
 
+- **Son** : à zéro, la musique se tait vraiment. Les airs de fin de partie suivent maintenant son volume, et la pluie a le sien, coupé au départ. Ces deux sons passaient par le volume des bruits de table.
+- **Belote et contrée** : avant le choix de l'atout, on voit qui donne et qui sort en premier. Pendant les plis, le contrat, l'atout et le nom de qui a pris restent affichés, à la couleur de l'équipe. "Dernier pli" dit aussi qui l'a remporté.
+- **Jouer d'office le seul coup possible** : un réglage, coupé au départ, valable dans tous les jeux et modifiable en pleine partie. Il remplace "Jouer seul quand il n'y a pas le choix", limité à la dernière carte et aux tours passés.
+- **Petits écrans** : les cartes du pli ne sont plus cachées par le contrat ni par "Dernier pli".
 - **Mise à jour dans le jeu** : une nouvelle version s'annonce sur l'accueil et dans les réglages, et s'applique d'un geste. La progression et la partie en cours sont gardées.
 - **Contrastes** : les enseignes s'éclaircissent sur les panneaux sombres et foncent sur le jaune. Le titre de l'accueil est cerné, et les petits textes trop pâles sont corrigés.
 - **Numéro de version** : il s'affiche en bas des réglages et avance tout seul à chaque mise en ligne.

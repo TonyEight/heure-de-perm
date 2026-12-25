@@ -147,7 +147,7 @@ Les dominos, la table, les clés, la cloche, le cochon et la pluie viennent de [
 | Surveillant, sonnerie, cochon, pluie | un trousseau, une cloche à marteau, un groin rauque, des gouttes sur la tôle |
 | Manche gagnée ou perdue | quelques notes de steel pan |
 
-La musique est un zouk lent écrit pour le jeu, avec un rythme de tibwa et un air de steel pan. Elle est coupée au départ. Bruits et musique ont chacun leur interrupteur, sur l'accueil et avec le bouton en haut à droite de la table.
+La musique est un zouk lent écrit pour le jeu, avec un rythme de tibwa et un air de steel pan. Les airs de victoire et de défaite en font partie : ils se taisent avec elle. Bruits de table, musique et pluie ont chacun leur volume dans les réglages et leur interrupteur, sur l'accueil et avec le bouton en haut à droite de la table. Musique et pluie sont coupées au départ.
 
 ## Lisibilité et confort
 

@@ -213,6 +213,8 @@ Tout tient dans un objet `S`, enregistré sous la clé `heure-de-perm`.
 
 `RECETTE` les assemble, avec trois versions par bruit pour que deux coups ne se ressemblent jamais tout à fait. Un court écho de préau et la place du joueur, à gauche ou à droite, complètent l'ensemble. `node tests/confort.js` vérifie que chaque bruit reste audible.
 
+Trois volumes séparés partent vers la sortie : `eff` pour les bruits de table, `mus` pour tout ce qui joue une mélodie, `eau` pour la pluie. Un nouveau son se branche sur celui de sa famille. `SON.mesure()` donne le niveau réellement envoyé, ce qui permet de tester qu'un volume à zéro se tait.
+
 La musique se programme par petits morceaux d'avance, ce qui évite les trous. Le son démarre au premier toucher, comme les navigateurs le demandent. Il se met en veille quand la page est cachée, quand tout est coupé, ou après 15 secondes sans bruit ni musique.
 
 ## Le hors réseau
