@@ -25,7 +25,7 @@
 | `inscription` | Fiche de rentrée | prénom facultatif et visage |
 | `agenda` | Mes niveaux | les niveaux des trois années, avec leurs notes, repliés par période |
 | `niveau` | Niveau | le lieu, les joueurs, la règle et le petit plus à tenter |
-| `table` | Table de jeu | la partie |
+| `table` | Table de jeu | la partie : les autres en face, ton visage en bas à gauche. Il réagit à tes coups et prend le groin si tu es cochon. Il revient à côté de ta note |
 | `libre` | Partie libre | l'essentiel d'abord, puis trois blocs repliés : règles de détail, joueurs, ambiance |
 | `tournoi` | Tournoi du foyer | trois tours, dans le jeu de ton choix |
 | `jour` | Partie du jour | la même donne toute la journée |
