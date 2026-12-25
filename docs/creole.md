@@ -64,7 +64,6 @@ La langue par défaut. Elle a ses propres formes : "mo" pour je, "to" pour tu, "
 | R | [Krakemanto](http://www.krakemanto.gf/masak.html), lu dans un extrait de moteur de recherche seulement |
 | G | [Dolos ou proverbes créoles](http://laguyane.unblog.fr/2009/02/14/dolos-ou-proverbes-creole/), blog guyancaravel, lu dans un extrait de moteur de recherche seulement |
 | T | [Dictionnaire des titim et sirandanes](https://www.potomitan.info/travaux/titim2.php), Potomitan, qui indique le territoire de chaque devinette |
-| F | [Français de Guyane](https://fr.wikipedia.org/wiki/Fran%C3%A7ais_de_Guyane), Wikipédia, liste de mots |
 | O | Kroukrou Péyi, magazine de créole de l'académie de Guyane, lu en entier : [n° 1](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-1-26091.pdf), [n° 2](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-2-26094.pdf), [n° 3](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-3-26097.pdf). Il donne aussi les personnages du carnaval, les douceurs et les rythmes cités dans les niveaux |
 | U | [Guyane Live](https://guyane-live.over-blog.com/article-28871507.html), blog, 2009, liste de dolos |
 | E | [Quel créole ?](https://la1ere.franceinfo.fr/guyane/journee-internationale-du-creole-quel-creole-644326.html), Guyane la 1ère, 2018, sur le parler des jeunes |
@@ -122,7 +121,7 @@ Ce qui reste dehors, même en vulgaire :
 - les insultes sur l'origine, la couleur de peau, le sexe, l'orientation ou le handicap, très présentes dans les listes trouvées en ligne ("makoumé", "tèbè", "kokobé", "bitak")
 - tout ce qui est sexuel, parce que plusieurs personnages sont lycéens. "Bonda manman'w" reste, pour son sens courant de "va te faire foutre". L'autre grande insulte sur la mère, plus crue, reste dehors
 
-La Martinique est la mieux documentée, grâce au dictionnaire de Raphaël Confiant. Pour la Guyane, ils viennent du lexique de Kaseko et du français de Guyane. Aucun n'est composé. Deux livres font référence sans être lisibles en ligne : "Sé mo manman-la" d'Hector Poullet et Jude Duranty, et "Petits et gros jurons créoles" de Marlyne Dabrion.
+La Martinique est la mieux documentée, grâce au dictionnaire de Raphaël Confiant. Aucun n'est composé. La Guyane n'en a pas pour l'instant : ceux des lexiques ne sonnaient pas guyanais à l'oreille d'un joueur de Guyane, et le réglage y est donc fermé. Deux livres font référence sans être lisibles en ligne : "Sé mo manman-la" d'Hector Poullet et Jude Duranty, et "Petits et gros jurons créoles" de Marlyne Dabrion.
 
 ### Sources cherchées et non lues
 
@@ -145,5 +144,4 @@ La Martinique est la mieux documentée, grâce au dictionnaire de Raphaël Confi
 - **Les dominos chantés des Antilles** : la source les donne pour toutes les Antilles, sans dire de quelle île vient chacune. La grammaire et l'orthographe ont été adaptées : "Cizann' ma femme" devient "Sizàn, fanm an mwen" en Guadeloupe et "Sizann, fanm-mwen" en Martinique.
 - **Les proverbes martiniquais notés S** : les accents ont été rétablis.
 - **"Séparé !" pour distribuer**, en Guyane : le lexique donne "couper en plusieurs parties égales". L'emploi aux cartes est supposé.
-- **Les jurons guyanais** : "Fokòl" vient d'une liste qui dit seulement "refus offensif" : la traduction est une interprétation. "Mach !" se dit aux chiens, l'emploi à table est supposé.
 - **Les expressions de ta table** : aucune source écrite ne rapporte ce qui se criait vraiment dans les cours de lycée. C'est la meilleure contribution possible.

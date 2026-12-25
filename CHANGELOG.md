@@ -8,7 +8,7 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 - **Rangement** : visage, cartes et nappe passent du carnet aux réglages. Les dédicaces rejoignent la page de la classe.
 - **Créole guyanais** : des phrases du magazine Kroukrou Péyi et de Guyane la 1ère remplacent une partie des phrases composées pour le jeu.
 - **Créole d'aujourd'hui** : tout ce qui venait de textes ou de recueils d'autrefois est retiré, dans les répliques, les gros mots, les proverbes, les devinettes et les niveaux.
-- **Gros mots** : plus aucun juron composé, dans les trois créoles.
+- **Gros mots** : plus aucun juron composé. La Guyane n'en a plus, en attendant des mots vraiment guyanais.
 - **Créole sur les écrans** : un mot au-dessus des titres et sur les grands boutons, dans la langue choisie.
 - **Fiche d'un niveau** : le bouton pour jouer reste visible en bas de l'écran.
 - **Dominos chantés** : une seule voix à la fois, même en rythme "Éclair".

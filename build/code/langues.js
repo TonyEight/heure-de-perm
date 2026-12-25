@@ -7,7 +7,7 @@
 const KREYOL = {
   gf: {
     code: 'gcr', nom: 'guyanais', pays: 'Guyane', de: 'de Guyane',
-    dolo: ['dolo', 'dolos', 'un proverbe guyanais'], jeu: ['masak', 'masak'], appel: ['Masak masak ?', 'Kanm !', 'Kini kini ?', 'Bwa sèk !'], trouve: 'Bidjoul !', rate: 'Awa !',
+    dolo: ['dolo', 'dolos', 'un proverbe guyanais'], jeu: ['masak', 'masak'], appel: ['Masak masak ?', 'Kanm !', 'Kini kini ?', 'Bwa sèk !'], trouve: 'A sa menm !', rate: 'Awa !',
     jou: 'Bonjou', swa: 'Bonswè', atoi: 'A to pou jwé !', jwe: 'Annou jwé !', koupe: 'Koupé !', lot: 'Séparé !', tann: 'Antann roun tibi !', pani: 'pa gen', sere: 'Séré !',
     ecrans: { libre: 'Annou jwé !', agenda: 'Lékòl', jour: 'Jodla', tournoi: 'Kouraj !', regles: 'Kouté sa !', carnet: 'Gadé !', reglages: 'Antann roun tibi !', inscription: 'Kimoun mo ?' },
     grav: ['oreille', 'dolo', 'masak'],
@@ -25,7 +25,7 @@ const KREYOL = {
     palo: {
       salut: [['A kouman to fika ?', 'Comment tu vas ?', 'P'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['Ou a ou kaz !', 'Bienvenue !', 'N'], ['Mo la pyanm-pyanm !', 'Je suis en pleine forme !', 'P'], ['Vini !', 'Viens !', 'P']],
       bat: [['Koupé !', 'Coupe !', 'K', 'k'], ['Séparé !', 'Partage, distribue !', 'K', 'k'], ['Antann roun tibi !', 'Attends un peu !', 'P'], ['Véyé !', 'Surveille !', 'P'], ['Pa kouri ! Rété trankil !', 'Ne cours pas ! Reste tranquille !', 'B'], ['Mo ka fè vit !', 'Je fais vite !', 'B']],
-      bon: [['A tchika !', 'C\'est facile !', 'N'], ['A poko dilo pou mouyé mo !', 'Ce n\'est rien du tout !', 'N'], ['I ka fè cho !', 'Il fait chaud !', 'N'], ['Bidjoul !', 'Joli !', 'K'], ['Tandé !', 'Tu vois !', 'K'], ['Chwit !', 'Délicieux !', 'K'], ['Mo pa ka watch to !', 'Je ne te regarde même pas !', 'E'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['A sa menm !', 'C\'est exactement ça !', 'B']],
+      bon: [['A tchika !', 'C\'est facile !', 'N'], ['A poko dilo pou mouyé mo !', 'Ce n\'est rien du tout !', 'N'], ['I ka fè cho !', 'Il fait chaud !', 'N'], ['Tandé !', 'Tu vois !', 'K'], ['Chwit !', 'Délicieux !', 'K'], ['Mo pa ka watch to !', 'Je ne te regarde même pas !', 'E'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['A sa menm !', 'C\'est exactement ça !', 'B']],
       claque: [['Kouté sa !', 'Écoute ça !', 'P'], ['Panga !', 'Attention !', 'P'], ['Fout !', 'Oh là là !', 'K'], ['Mo manman !', 'Oh mon Dieu !', 'K'], ['Tchouboum !', 'Boum !', 'P']],
       boude: [['Pa gen !', 'Il n\'y en a pas !', 'P'], ['Dévenn !', 'La malchance !', 'K'], ['Zen ké kròk...', 'C\'est difficile...', 'K'], ['Awa, sa pa posib !', 'Non, ce n\'est pas possible !', 'P']],
       boudeToi: [['Zafè kò !', 'Tant pis !', 'K'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['Sa pa ka fè anyen.', 'Tant pis, ce n\'est rien.', 'K'], ['Kouraj !', 'Courage !', 'B'], ['Pa kòlè !', 'Ne te fâche pas !', 'P']],
@@ -179,7 +179,7 @@ const KREYOL = {
     palo: {
       salut: [['Sa ou fè ?', 'Comment ça va ?', 'P'], ['Ki nouvel ?', 'Quoi de neuf ?', 'P'], ['Kouman ou yé ?', 'Comment tu vas ?', 'B'], ['Vini la !', 'Viens là !', 'P'], ['Sa ka maché !', 'Ça marche !', 'P'], ['Mwen la, tou dous !', 'Ça va, tranquille !', 'P']],
       bat: [['Bat kat-la !', 'Bats les cartes !', 'P', 'k'], ['Rimen domino-a !', 'Remue les dominos !', 'P', 'd'], ['Atann tibren !', 'Attends un peu !', 'B'], ['Pran gad !', 'Attention !', 'P'], ['Man ka vini !', 'J\'arrive !', 'P'], ['Pran pasians !', 'Prends patience !', 'B']],
-      bon: [['Woulo !', 'Bravo !', 'P'], ['Gadé sa !', 'Regarde ça !', 'P'], ['Nou pran yo !', 'On les tient !', 'P', 'e'], ['Sa bon menm !', 'C\'est vraiment bon !', 'B'], ['Mi bel zafè !', 'La belle affaire !', 'B'], ['Bel pasaj !', 'Joli coup !', 'B'], ['Sa fasil, menm !', 'C\'est vraiment facile !', 'P'], ['Kouté mwen !', 'Écoute-moi !', 'P'], ['Es ou asiré ?', 'C\'est sûr, ça ?', 'P'], ['Fout sa bel !', 'Que c\'est beau !', 'P'], ['Ba kò\'w balan !', 'Secoue-toi !', 'P']],
+      bon: [['Woulo !', 'Bravo !', 'P'], ['Gadé sa !', 'Regarde ça !', 'P'], ['Nou pran yo !', 'On les tient !', 'P', 'e'], ['Sa bon menm !', 'C\'est vraiment bon !', 'B'], ['Mi bel zafè !', 'La belle affaire !', 'B'], ['Bel pasaj !', 'Joli coup !', 'B'], ['Sa fasil, menm !', 'C\'est vraiment facile !', 'P'], ['Kouté mwen !', 'Écoute-moi !', 'P'], ['Es ou asiré ?', 'C\'est sûr, ça ?', 'P'], ['Bidjoul !', 'Joli !', 'C'], ['Fout sa bel !', 'Que c\'est beau !', 'P'], ['Ba kò\'w balan !', 'Secoue-toi !', 'P']],
       claque: [['Ladjé domino-a !', 'Lâche le domino !', 'P', 'd'], ['Tjouboum !', 'Boum !', 'P'], ['Blo !', 'Vlan !', 'P'], ['Wap !', 'Et hop !', 'P'], ['Fout !', 'Oh là là !', 'P'], ['Soukou !', 'Au secours !', 'P']],
       boude: [['Pa ni ayen !', 'Il n\'y a rien !', 'P'], ['Dévenn !', 'La malchance !', 'C'], ['Awa, sa pé pa fet !', 'Non, ça ne peut pas se faire !', 'P'], ['Man boudé kon an doub-sis !', 'Je boude comme un double six !', 'C', 'd'], ['Anmwé !', 'À l\'aide !', 'P']],
       boudeToi: [['Fè zafè\'w !', 'Débrouille-toi !', 'D'], ['Ou boudé kon an doub-sis !', 'Tu boudes comme un double six !', 'C', 'd'], ['Tjenbé red, pa moli !', 'Tiens bon, ne faiblis pas !', 'B'], ['Pran kouraj !', 'Prends courage !', 'B'], ['Pa ni pwoblem !', 'Pas de problème !', 'P'], ['Ki nouvel ?', 'Quoi de neuf ?', 'P']],

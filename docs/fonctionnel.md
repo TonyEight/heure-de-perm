@@ -264,7 +264,7 @@ Les récompenses se gravent sur la table du fond.
 | Créole à table | aucun, un peu, souvent, presque tout |
 | Traduire le créole | oui ou non |
 | Bavardages | bavards, discrets, silence |
-| Gros mots en créole | coupés, familier, vulgaire. [Réservé aux adultes](#les-gros-mots) |
+| Gros mots en créole | coupés, familier, vulgaire. Aucun en créole guyanais pour l'instant. [Réservé aux adultes](#les-gros-mots) |
 
 **Mon visage et ma table**
 

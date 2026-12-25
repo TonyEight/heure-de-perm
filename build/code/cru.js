@@ -2,16 +2,7 @@
 // S.cru : 0 coupés, 1 familier, 2 vulgaire. Rien d'autre n'est gardé, ni âge ni date de naissance.
 // [créole, français, source, niveau]. Restent dehors : origine, couleur de peau, sexe, orientation, handicap et tout ce qui est sexuel. Règle et sources dans docs/creole.md.
 const JURONS = {
-  gf: {
-    rage: [['Fanndjen !', 'Bon sang !', 'K', 1], ['Anfan-djen !', 'Bon sang !', 'K', 1], ['Mo manman latò !', 'Oh mon Dieu !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1], ['Fontdjenn !', 'Bordel !', 'K', 2], ['Fonngars !', 'Bordel !', 'K', 2]],
-    boude: [['Fonngars !', 'Bordel !', 'K', 2], ['Fanndjen !', 'Bon sang !', 'K', 1]],
-    perd: [['Kòkòdò !', 'Vaurien !', 'K', 1], ['Fonngars !', 'Bordel !', 'K', 2]],
-    gagne: [['Mach !', 'Dégage ! Ça se dit aux chiens.', 'K', 1]],
-    attente: [['Kapon !', 'Trouillard !', 'F', 1], ['Parsou !', 'Feignasse !', 'K', 1]],
-    passe: [['Fokòl !', 'Va te faire voir !', 'F', 2], ['Malapri !', 'Mal élevé !', 'K', 1]],
-    boudeToi: [['Kapon !', 'Trouillard !', 'F', 1]],
-    reproche: [['Malapri !', 'Mal élevé !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1]]
-  },
+  gf: { rage: [], boude: [], perd: [], gagne: [], attente: [], passe: [], boudeToi: [], reproche: [] }, // vide exprès : ceux des lexiques ne sonnaient pas guyanais
   gp: {
     rage: [['Tonnè !', 'Tonnerre !', 'P', 1], ['Tonnè di so !', 'Tonnerre du sort !', 'E', 1], ['Tonnè di dyé !', 'Tonnerre de Dieu !', 'E', 1], ['Anfandlapatri !', 'Salaud !', 'C', 2], ['Bonda manman\'w !', 'Va te faire foutre !', 'V', 2]],
     boude: [['Tonnè !', 'Tonnerre !', 'P', 1]],
@@ -33,7 +24,7 @@ const JURONS = {
     reproche: [['Mal-mouton !', 'Imbécile !', 'C', 1], ['Fout ou kouyon !', 'Qu\'est-ce que t\'es con !', 'C', 2], ['Pé djel-ou !', 'Ferme ta gueule !', 'C', 2]]
   }
 };
-const cru = () => kr() && S.cru; // créole coupé, plus de jurons
+const sansCru = () => !Object.values(JURONS[langue()]).flat().length, cru = () => kr() && S.cru && !sansCru(); // créole coupé, ou pas de jurons dans cette langue : personne ne jure
 const GROSSIER = { jordan: 1.5, wesley: 1.4, sergino: 1.4, stacy: 1.3, fabrice: .5, meilin: .5, georgette: .5, edmond: .4 }; // qui jure le plus
 function juron(j, cat) { // parfois, selon le caractère, avec un temps mort entre deux. La liste s'épuise avant de se répéter
   const l = cru() ? (JURONS[langue()][cat] || []).filter(x => x[3] <= S.cru) : []; if (!l.length || Date.now() - (vue.juron || 0) < 9000 || Math.random() > (cat === 'rage' ? .8 : .4) * (GROSSIER[P.gens[j]] || 1)) return false;
@@ -45,7 +36,7 @@ function rage(p, ms = 600) { // un beau coup du joueur ou de son équipe fait r�
 let cruDit = false;
 function rappelCru() { if (cru() && !cruDit) { cruDit = true; toast('Gros mots activés. Tu peux les couper dans la pause.', 4000); } } // une fois par ouverture du jeu, pour qui reprend le téléphone d'un autre
 /* Accepter demande deux gestes volontaires, couper n'en demande qu'un. Couper efface aussi la déclaration */
-const champCru = () => S.cru ? champ('Gros mots en créole', kr() ? 'Réservé aux adultes. Couper efface ta déclaration de majorité' : 'Le créole à table est coupé : personne ne jure tant qu\'il l\'est', seg([[0, 'Coupés'], [1, 'Familier'], [2, 'Vulgaire']], S.cru, 'data-cru')) : champ('Gros mots en créole', 'Réservé aux adultes. Coupés au départ', '<button class="btn blanc petit" id="cru">Voir et activer</button>');
+const champCru = () => sansCru() ? champ('Gros mots en créole', `Aucun en créole ${idiome().nom} pour l'instant`, '') : S.cru ? champ('Gros mots en créole', kr() ? 'Réservé aux adultes. Couper efface ta déclaration de majorité' : 'Le créole à table est coupé : personne ne jure tant qu\'il l\'est', seg([[0, 'Coupés'], [1, 'Familier'], [2, 'Vulgaire']], S.cru, 'data-cru')) : champ('Gros mots en créole', 'Réservé aux adultes. Coupés au départ', '<button class="btn blanc petit" id="cru">Voir et activer</button>');
 function brancheCru(f) { if ($('#cru')) $('#cru').onclick = () => accordCru(f); document.querySelectorAll('[data-cru]').forEach(b => b.onclick = () => { const n = +b.dataset.v; if (n === S.cru) return; SON.joue('clic'); if (n > S.cru) return monteCru(f); if (!n) return coupeCru(f); S.cru = n; garde(); f(); }); }
 function accordCru(f) {
   feuille(`<h2>Gros mots en créole</h2><p>Réservé aux adultes. Quand la partie s'échauffe, tes camarades lâchent parfois un juron en créole ${idiome().nom}.</p><fieldset class="accord"><legend>Jusqu'où ?</legend><label><input type="radio" name="crun" value="1" checked><span><b>Familier</b><small>Jurons légers, du genre "couillon"</small></span></label><label><input type="radio" name="crun" value="2"><span><b>Vulgaire</b><small>Insultes, même contre toi ou ta mère</small></span></label></fieldset><fieldset class="accord"><legend>Tes deux accords</legend><label><input type="checkbox" id="cru18"><span>J'ai 18 ans ou plus</span></label><label><input type="checkbox" id="cruoui"><span>Je veux voir des gros mots</span></label></fieldset><p class="aide">Aucune insulte raciste, sexiste, homophobe ou sur le handicap. Tu coupes tout d'une touche, ici ou dans la pause. Ta réponse reste sur cet appareil.</p><div class="actions"><button class="btn" id="cruok" disabled>Activer</button><button class="btn blanc" data-ferme>Non merci</button></div>`);
