@@ -2537,7 +2537,7 @@ ${pli('ambiance', 'Temps, surgé et décor', [L.chrono ? N(T, L.chrono) + ' par 
   reglages(s = '') { // une liste de sept lignes, chacune ouvre une page courte
     const r = S.r, K = (k, l, t = '') => seg(l, r[k], `data-k="${k}" ${t}`), refait = () => garder(() => VUES.reglages(s)); sousR = s; const P0 = PARTIES_R.find(x => x[0] === s);
     if (!P0) {
-      page('Réglages', `<div class="feuille liste">${PARTIES_R.map(([k, t, p, etat]) => `<button data-s="${k}"><span class="jp">${pic(p)}</span><span><b>${t}</b><small>${etat()}</small></span>${pic('retour')}</button>`).join('')}</div><p class="mentions">Heure de perm, version du 25/12/2026. Aucune donnée ne quitte l'appareil.<br>© 2026 TonyEight, licence GNU GPL 3, sans garantie. <a href="https://github.com/TonyEight/heure-de-perm" target="_blank" rel="noopener">Code source</a></p>`);
+      page('Réglages', `<div class="feuille liste">${PARTIES_R.map(([k, t, p, etat]) => `<button data-s="${k}"><span class="jp">${pic(p)}</span><span><b>${t}</b><small>${etat()}</small></span>${pic('retour')}</button>`).join('')}</div><p class="mentions"><b>Version 1.0.0</b><br>Aucune donnée ne quitte l'appareil.<br>© 2026 TonyEight, licence GNU GPL 3, sans garantie. <a href="https://github.com/TonyEight/heure-de-perm" target="_blank" rel="noopener">Code source</a></p>`);
       document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { SON.joue('clic'); vers('reglages', b.dataset.s); }); return;
     }
     const h = {

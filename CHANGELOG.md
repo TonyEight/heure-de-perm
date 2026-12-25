@@ -1,9 +1,10 @@
 # Journal des changements
 
-Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date de construction en bas de l'écran "Réglages".
+Les changements visibles, du plus récent au plus ancien. Le jeu porte son numéro de version en bas de l'écran "Réglages".
 
 ## 2026-12-25
 
+- **Numéro de version** : il s'affiche en bas des réglages et avance tout seul à chaque mise en ligne.
 - **Ton visage à table** : tu te vois en bas à gauche pendant la partie, avec les mêmes réactions que les autres, puis à côté de ta note.
 - **Menus** : quatre onglets fixes en bas. Les réglages tiennent en sept lignes, la partie libre et la fiche montrent l'essentiel d'abord, et les niveaux se replient par période.
 - **Rangement** : visage, cartes et nappe passent du carnet aux réglages. Les dédicaces rejoignent la page de la classe.

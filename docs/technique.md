@@ -4,6 +4,7 @@
 - [Architecture](#architecture)
 - [Les fichiers](#les-fichiers)
 - [Construire le jeu](#construire-le-jeu)
+- [Numéro de version](#numéro-de-version)
 - [Les moteurs de jeu](#les-moteurs-de-jeu)
 - [Le hasard et le paquet](#le-hasard-et-le-paquet)
 - [Les adversaires](#les-adversaires)
@@ -63,7 +64,8 @@ flowchart LR
 
 | Fichier | Rôle |
 |---|---|
-| `build/construire.py` | assemble la page |
+| `build/construire.py` | assemble la page et calcule son numéro de version |
+| `build/hooks/pre-commit` | reconstruit le jeu à chaque commit |
 | `build/gabarit.html` | squelette de la page |
 | `build/style.css` | tout l'habillage |
 | `build/polices/` | trois polices et leur licence |
@@ -91,11 +93,26 @@ flowchart LR
 ## Construire le jeu
 
 ```bash
-python3 -I build/construire.py              # date du jour
-python3 -I build/construire.py 2026-12-24   # date choisie
+python3 -I build/construire.py
 ```
 
 Le script réunit les fichiers de `build/code/` dans un ordre fixe, au sein d'une seule balise `script` : les moteurs d'abord, puis les langues et le créole, les données, les dessins, le son, la table et les écrans. Il inclut le style et les polices, inscrit la date de version, et refuse un code qui contiendrait une balise fermante.
+
+## Numéro de version
+
+Il s'affiche en bas des réglages, avec les mêmes règles que Carton plein. À chaque commit, le hook `build/hooks/pre-commit` reconstruit le jeu, compare la page à celle en ligne (`origin/main`) et choisit le numéro suivant. Il s'active une fois par copie du dépôt :
+
+```bash
+git config core.hooksPath build/hooks
+```
+
+| Part de la page modifiée | Numéro | Exemple |
+|---|---|---|
+| moins de 0,1 %, ou documentation seule | correction | 1.0.0 devient 1.0.1 |
+| de 0,1 à 10 % | nouveauté | 1.0.1 devient 1.1.0 |
+| 10 % ou plus | refonte | 1.1.0 devient 2.0.0 |
+
+Le numéro avance une seule fois par mise en ligne, même après plusieurs commits. Un changement fait depuis le site de GitHub ne passe pas par le hook.
 
 ## Les moteurs de jeu
 
