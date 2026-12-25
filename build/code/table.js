@@ -287,11 +287,11 @@ function tonTour() {
 function lanceChrono(s) { vue.finChr = Date.now() + s * 1000; $('#temps').innerHTML = `<div class="chrono"><i style="animation-duration:${P.chrono}s!important;animation-delay:-${P.chrono - s}s!important"></i></div>`; vue.chr = plus(() => { if (P.e.tour !== 0 || vue.pause) return; toast('Trop tard, la table joue pour toi.'); const l = J.coups(P.e), m = l.find(x => x.passe) || (P.jeu === 'chinois' ? l[0] : J.ia(P.e, 1)); fermeFeuille(); lachePrise(); jeJoue(m); }, s * 1000); }
 function stoppeChrono() { for (const k of ['chr', 'att']) { clearTimeout(vue[k]); vue[k] = 0; } vue.finChr = 0; const t = $('#temps'); if (t) t.innerHTML = ''; }
 
-/* ----- Le surgé ----- */
+/* ----- Le surveillant ----- */
 function tireSurge() {
   const n = S.r.surge === 'absent' ? 0 : P.surge || 0, e = P.e; if (!n || e.phase !== 'jeu' || P.coups - P.dernierSurge < 14 || Math.random() > [0, .012, .03, .055][n]) return false;
   P.dernierSurge = P.coups; stoppe(); stoppeChrono(); SON.joue('cles'); vibre([30, 50, 30, 50, 30]); const s = S.r.reflexe === 'long' ? 7 : [0, 4, 3.4, 2.8][n], d = document.createElement('div'); d.className = 'surge';
-  d.innerHTML = `<div class="h">${portrait(GENS.blaise.av, 'fache')}<div class="plaque">M. Blaise<small>le surgé</small></div></div><h2>${kr() ? sortPalo('surge')[0] + ' ' : ''}Le surgé arrive !</h2><div class="temps"><i style="animation-duration:${s}s!important"></i></div><button class="btn rouge" id="planque">${bi('sere', 'Planque le jeu')}</button>`; $('#jeu').append(d); $('#planque').focus({ preventScroll: true });
+  d.innerHTML = `<div class="h">${portrait(GENS.blaise.av, 'fache')}<div class="plaque">M. Blaise<small>le surveillant</small></div></div><h2>${kr() ? sortPalo('surge')[0] + '<br>' : ''}Le surveillant arrive !</h2><div class="temps"><i style="animation-duration:${s}s!important"></i></div><button class="btn rouge" id="planque">${bi('sere', 'Planque le jeu')}</button>`; $('#jeu').append(d); $('#planque').focus({ preventScroll: true });
   const fin = ok => { clearTimeout(t); d.remove(); if (!P) return; if (ok) { P.f.echappe++; S.st.echappe = (S.st.echappe || 0) + 1; if (S.st.echappe >= 10) grave('surge10'); } else { P.f.pris++; S.st.pris = (S.st.pris || 0) + 1; if (S.st.pris >= 3) grave('colle'); }
     const c = document.createElement('div'); c.className = 'cahiers'; c.innerHTML = ok ? cahiers() : ''; $('#jeu').append(c); SON.joue(ok ? 'claque' : 'perd'); const l = ok ? SURGE_OK : SURGE_NON; toast((ok ? '' : 'Pris ! 2 points de moins. ') + loc(l[Math.random() * l.length | 0])); gardePartie(); plus(() => { c.remove(); avance(); }, 1900); };
   const t = plus(() => fin(false), s * 1000); $('#planque').onclick = () => fin(true); return true;
@@ -462,7 +462,7 @@ function noteDe() { // la note sur 20, avec son détail
   if (f.gagne) { n = 12; d.push(['Partie gagnée', 12]); const b = Math.min(4, Math.round(marge * 5)); if (b) { n += b; d.push(['Belle avance', b]); } }
   else if (place === 2 && e.n === 4 || place === 2 && P.jeu === 'chinois' && e.n > 2) { n = marge < .3 ? 11 : 10; d.push(['Deuxième place', n]); } else if (P.jeu === 'domino' && !e.o.points && e.o.manches > 1 && e.victoires[0] === e.o.manches - 1) { n = 10; d.push(['Perdu d\'une seule manche', 10]); } else { n = Math.max(3, Math.round(9 - marge * 6)); d.push([place < 9 ? `Place ${place}` : 'Partie perdue', n]); }
   if (P.but && BUTS[P.but][1](f)) { n += 2; d.push([BUTS[P.but][0], 2]); P.butOk = true; } if (!f.conseils && !P.sansConseil && f.gagne && P.but !== 'seul') { n += 1; d.push(['Sans aucun conseil', 1]); } if (P.sansConseil && f.gagne) { n += 1; d.push(['Conditions d\'examen', 1]); }
-  if (f.pris) { n -= 2 * f.pris; d.push([f.pris > 1 ? `Pris ${f.pris} fois par le surgé` : 'Pris par le surgé', -2 * f.pris]); }
+  if (f.pris) { n -= 2 * f.pris; d.push([f.pris > 1 ? `Pris ${f.pris} fois par le surveillant` : 'Pris par le surveillant', -2 * f.pris]); }
   return { n: Math.max(0, Math.min(20, n)), d };
 }
 function bilan(h) {

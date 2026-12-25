@@ -16,6 +16,7 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte son numé
 - **Dominos chantés** : une seule voix à la fois, même en rythme "Éclair".
 - **Niveaux** : personnages du carnaval, douceurs et rythmes de Guyane entrent dans l'histoire.
 - **Poker chinois** : la table annonce "paire d'as" au lieu de "paire de as".
+- **M. Blaise** : il est maintenant "le surveillant", comme on disait au lycée, et la dernière épreuve de belote se joue dans le bureau du CPE.
 
 ## 2026-12-24
 
@@ -26,7 +27,7 @@ Première version complète.
 - **Trois jeux** : belote classique ou contrée, domino, poker chinois à la course. Le treize se joue en partie libre.
 - **Trois années** : 60 niveaux notés sur 20, plus la partie libre, le tournoi et la partie du jour.
 - **Trois créoles** : la Guyane par défaut, la Guadeloupe et la Martinique au choix, avec 34 proverbes et huit devinettes chacun.
-- **Une vraie table** : cartes ramassées, battues et coupées, dominos claqués et chantés, partie chirée, cochon, surgé qui passe.
+- **Une vraie table** : cartes ramassées, battues et coupées, dominos claqués et chantés, partie chirée, cochon, surveillant qui passe.
 
 ### Dernières améliorations
 

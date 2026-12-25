@@ -31,7 +31,7 @@
 | Domino posé, claqué, brassé | `tile-fall-board.ogg`, `tile-fall-tile.ogg`, `tile-touch.ogg`, des tuiles de mah-jong | [KMahjongg](https://github.com/KDE/kmahjongg) et [KShisen](https://github.com/KDE/kshisen), projet KDE |
 | Boudé, table qui sonne | `Knock.wav` | Orage, projet Xfce |
 | Cloche du lycée | `School2.wav` | LinCity-NG |
-| Clés du surgé | `keys.wav`, `keys2.wav` du Cessna 172P | FlightGear |
+| Clés du surveillant | `keys.wav`, `keys2.wav` du Cessna 172P | FlightGear |
 | Cochon | `pig.ogg` | Tux Paint, Bill Kendrick |
 | Pluie | `rain.wav` | FlightGear |
 

@@ -10,7 +10,7 @@
 - [Le treize](#le-treize)
 - [Battre, couper, donner](#battre-couper-donner)
 - [Pendant une partie](#pendant-une-partie)
-- [Le surgé](#le-surgé)
+- [Le surveillant](#le-surveillant)
 - [Les adversaires](#les-adversaires)
 - [Les autres modes](#les-autres-modes)
 - [Les gravures](#les-gravures)
@@ -63,7 +63,7 @@ Chaque année compte 20 niveaux répartis sur cinq périodes. Le jeu en contient
 | Petit plus réussi | 2 de plus |
 | Partie gagnée sans aucun conseil | 1 de plus |
 | Partie gagnée en conditions d'examen | 1 de plus |
-| Pris par le surgé | 2 de moins à chaque fois |
+| Pris par le surveillant | 2 de moins à chaque fois |
 
 La meilleure note d'un niveau est gardée.
 
@@ -80,7 +80,7 @@ La meilleure note d'un niveau est gardée.
 | `cinq` | Poser un full ou mieux |
 | `triple` | Gagner les trois rangées contre un adversaire |
 | `seul` | Finir sans demander de conseil |
-| `calme` | Ne jamais te faire prendre par le surgé |
+| `calme` | Ne jamais te faire prendre par le surveillant |
 
 ## Le domino
 
@@ -164,7 +164,7 @@ Un premier toucher choisit, un second joue. Un domino ou une carte peut aussi se
 - **En fin de donne** : les cartes et dominos restés en main sont montrés.
 - **En pause** : le temps par coup s'arrête, et reprend là où il en était.
 
-## Le surgé
+## Le surveillant
 
 Dans certains niveaux, M. Blaise fait sa ronde. Ses clés tintent, puis il reste trois à quatre secondes pour toucher "Planque le jeu", ou sept avec le réglage "Long". Se faire prendre coûte deux points sur la note. "En réunion" le retire du jeu.
 
@@ -193,7 +193,7 @@ On claque quand il y a de quoi : le dernier domino, un double, une coupe, le val
 
 ## Les autres modes
 
-- **Partie libre** : choix du jeu, des règles, de la force, des joueurs assis, du temps par coup, des rondes du surgé et du décor.
+- **Partie libre** : choix du jeu, des règles, de la force, des joueurs assis, du temps par coup, des rondes du surveillant et du décor.
 - **Tournoi du foyer** : huit équipes, trois tours, dans le jeu de ton choix. Une défaite élimine, sauf au poker chinois, où 10 sur 20 suffit avant la finale.
 - **Partie du jour** : mêmes joueurs et mêmes donnes pour tout le monde à une date donnée. La première note compte, et peut se copier.
 
@@ -230,7 +230,7 @@ Les récompenses se gravent sur la table du fond.
 | Treize restantes | Laisser quelqu'un avec dix cartes ou plus |
 | Le 2 de pique | Finir une donne avec le 2 de pique |
 | Trois sur trois | Au treize, gagner les trois rangées contre tout le monde |
-| Oreille fine | Échapper dix fois au surgé |
+| Oreille fine | Échapper dix fois au surveillant |
 | Heure de colle | Te faire prendre trois fois |
 | 20 sur 20 | Obtenir la note parfaite |
 | En première | Valider l'année de seconde |
@@ -306,7 +306,7 @@ Les récompenses se gravent sur la table du fond.
 | Qui donne au poker chinois | le perdant, le gagnant, ou chacun son tour |
 | Mélange entre deux donnes | comme à table, juste coupé, bien battu, hasard pur |
 | Battre et couper à mon tour | oui ou non |
-| Le surgé | fait ses rondes ou en réunion |
+| Le surveillant | fait ses rondes ou en réunion |
 | Temps pour cacher le jeu | normal ou long |
 
 "Mon visage et ma table" ouvre aussi la fiche du prénom et du visage. "Ma progression" copie la progression en texte pour changer d'appareil, la reprend, l'efface, et installe le jeu quand c'est possible.

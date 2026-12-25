@@ -21,7 +21,7 @@ Le jeu est en français et en créole guyanais. Un réglage le fait passer en cr
 - **Vider sa main au poker chinois** : la course, où le 2 est la carte la plus forte.
 - **Passer trois années de lycée** : 60 niveaux notés sur 20, de la rentrée en seconde aux épreuves du bac.
 - **S'asseoir à la table** : ton visage est face aux autres, réagit à tes coups et prend un groin quand tu finis cochon.
-- **Cacher le jeu** : quand les clés du surgé tintent, il reste trois secondes pour tout glisser sous les cahiers.
+- **Cacher le jeu** : quand les clés du surveillant tintent, il reste trois secondes pour tout glisser sous les cahiers.
 - **Tendre l'oreille** : les camarades parlent créole, avec la traduction en petit. Ils chantent les chiffres en claquant leurs dominos, et chaque partie apporte un proverbe de la langue jouée.
 
 ## La classe

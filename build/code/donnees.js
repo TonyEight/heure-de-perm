@@ -13,7 +13,7 @@ const GENS = {
   stacy: { nom: 'Stacy', av: { g: 'f', p: '#9a6440', c: 'chignon', k: '#2b1712', t: 'polo', h: '#2391b0', a: ['creoles'] }, bio: 'Déléguée de classe. Connaît le règlement, surtout les trous dedans.', mot: 'Vu et approuvé par la déléguée. Moyenne générale : trop de belote, assez de cœur.' },
   edmond: { nom: 'M. Edmond', av: { g: 'm', v: 1, p: '#5e3a26', c: 'court', k: '#d9d4cb', t: 'chemise', h: '#7f8f6a', a: ['moustache', 'chapeau'] }, bio: 'Gardien du lycée depuis toujours. Trois générations de cochons à son actif.', mot: 'J\'ai mis un cochon à ton oncle en 1974. Toi, tu m\'as fait transpirer. Maché byen, porte-toi bien. Et ferme la grille.' },
   georgette: { nom: 'Tatie Georgette', av: { g: 'f', v: 1, p: '#6d4129', c: 'court', k: '#8a827c', t: 'tee', h: '#f0c98a', a: ['foulard', 'creoles', 'perles'] }, bio: 'Tient le snack devant le portail. Krétik, ramiken, sispa : elle te sert, coupe ton as et rend la monnaie.', mot: 'Tu me dois encore deux sodas et une revanche. Maché byen là-bas, mon enfant, et mange.' },
-  blaise: { nom: 'M. Blaise', av: { g: 'm', v: 1, p: '#8a5838', c: 'chauve', k: '#241612', t: 'chemise', h: '#dfe5ea', a: ['lunettes', 'cravate', 'bouc'] }, bio: 'Le surgé. Confisque les jeux depuis vingt ans. Range tout dans une armoire, sauf un.', mot: 'Je te rends tes trois jeux confisqués. Je garde le quatrième, il porte chance.' },
+  blaise: { nom: 'M. Blaise', av: { g: 'm', v: 1, p: '#8a5838', c: 'chauve', k: '#241612', t: 'chemise', h: '#dfe5ea', a: ['lunettes', 'cravate', 'bouc'] }, bio: 'Le surveillant. Confisque les jeux depuis vingt ans. Range tout dans une armoire, sauf un.', mot: 'Je te rends tes trois jeux confisqués. Je garde le quatrième, il porte chance.' },
   touloulou: { nom: 'Le touloulou', av: { g: 'f', p: '#e8372c', c: 'masque', k: '#e8372c', t: 'tee', h: '#e0302a', a: [] }, bio: 'Robe, gants, masque, voix changée. Personne ne sait qui c\'est. Tout le monde a une théorie.', mot: 'Tu ne sauras jamais. Mais j\'étais dans ta classe.' }
 };
 // Le caractère à table : mémoire et audace de -1 à 1, allure (1 : normale), façon de battre les cartes
@@ -44,7 +44,7 @@ const ANNEES = [
     ['Novembre, grosse chaleur', [
       N('Le ventilateur en panne', 'Salle 12', '14 h', 'chinois', 1, ['jordan', 'meilin', 'stacy'], PC(4), { ciel: 'midi', but: 'seul' }, 'Trente-quatre degrés. Les cartes collent aux doigts, les 2 aussi.'),
       N('La table gravée', 'Préau', '10 h', 'domino', 1, ['wesley', 'sergino', 'jordan'], DE, { but: 'blanc' }, 'Sergino joue avec toi. "Chikèt pa chikèt", petit à petit. Puis il se tait et tapote le bois du doigt. À toi de comprendre.'),
-      N('Le surgé fait sa ronde', 'Permanence', '11 h', 'belote', 1, ['fabrice', 'naomie', 'wesley'], BC(501), { surge: 2, but: 'calme' }, 'On entend ses clés avant de le voir. "Rété trankil !" Reste tranquille. Et tout disparaît sous les cahiers.'),
+      N('Le surveillant fait sa ronde', 'Permanence', '11 h', 'belote', 1, ['fabrice', 'naomie', 'wesley'], BC(501), { surge: 2, but: 'calme' }, 'On entend ses clés avant de le voir. "Rété trankil !" Reste tranquille. Et tout disparaît sous les cahiers.'),
       N('Veille de vacances', 'Salle 12', '16 h', 'chinois', 1, ['stacy', 'meilin', 'fabrice'], { ...PC(4), deuxCher: true }, { ciel: 'soir', but: 'large' }, 'Le prof a mis un film. Personne ne regarde le film. Mei-Lin ajoute une règle : garder un 2 trop longtemps, ça se paie.')]],
     ['Janvier, saison des galettes', [
       N('Rentrée sous la pluie', 'Préau', '7 h', 'domino', 1, ['sergino', 'wesley'], D3, { ciel: 'pluie', but: 'cochon' }, 'Ça tambourine sur les tôles. Si les trois joueurs marquent, la partie est chirée et on repart à zéro.'),
@@ -108,7 +108,7 @@ const ANNEES = [
     ['Juin, le bac', [
       N('Épreuve de domino', 'Loge du gardien', '8 h', 'domino', 4, ['edmond', 'wesley'], D3, { coef: 4, sansConseil: 1, but: 'cochon' }, 'M. Edmond a mis sa chemise du dimanche. "Foumi pa mouri anba barik siwo." La fourmi ne meurt pas sous le baril de sirop.'),
       N('Épreuve de poker chinois', 'Coursive', '14 h', 'chinois', 4, ['tou', 'meilin', 'naomie'], PC(6), { ciel: 'midi', coef: 4, sansConseil: 1, but: 'large' }, 'Mei-Lin distribue, comme au premier jour. Elle ne te dit plus que tu vas perdre.'),
-      N('Épreuve de belote', 'Bureau du surgé', '17 h', 'belote', 4, ['blaise', 'naomie', 'georgette'], BA(1000), { ciel: 'soir', coef: 4, sansConseil: 1, but: 'dedans' }, 'Le surgé ferme la porte, puis sort un jeu usé de sa poche. Il en a confisqué quarante. Il savait jouer depuis le début.'),
+      N('Épreuve de belote', 'Bureau du CPE', '17 h', 'belote', 4, ['blaise', 'naomie', 'georgette'], BA(1000), { ciel: 'soir', coef: 4, sansConseil: 1, but: 'dedans' }, 'Le surveillant ferme la porte, puis sort un jeu usé de sa poche. Il en a confisqué quarante. Il savait jouer depuis le début.'),
       N('La dernière, pour la route', 'Sous le manguier', '18 h', 'domino', 2, ['wesley', 'naomie', 'meilin'], D4, { ciel: 'soir', final: 1, but: 'seul' }, 'Les résultats sont affichés. Plus rien à prouver. Une dernière, et cette fois personne ne regarde l\'heure. A ounòt solèy, à la prochaine.')]]
   ] }
 ];
@@ -118,7 +118,7 @@ const NIVEAUX = []; ANNEES.forEach((a, i) => a.periodes.forEach((p, j) => p[1].f
 const BUTS = {
   cochon: ['Mettre au moins un cochon', f => f.cochons > 0], blanc: ['Gagner sans perdre une manche', f => f.gagne && f.perdues === 0], bloque: ['Gagner une manche bloquée', f => f.bloques > 0],
   dedans: ['Mettre l\'équipe d\'en face dedans', f => f.dedans > 0], large: ['Gagner avec une belle avance', f => f.gagne && f.ecart >= .3], belote: ['Annoncer belote et rebelote dans ton équipe', f => f.belotes > 0],
-  cinq: ['Poser un full ou mieux', f => f.gros > 0], triple: ['Gagner les trois rangées contre un adversaire', f => f.triples > 0], seul: ['Finir sans demander de conseil', f => f.conseils === 0], calme: ['Ne jamais te faire prendre par le surgé', f => f.pris === 0]
+  cinq: ['Poser un full ou mieux', f => f.gros > 0], triple: ['Gagner les trois rangées contre un adversaire', f => f.triples > 0], seul: ['Finir sans demander de conseil', f => f.conseils === 0], calme: ['Ne jamais te faire prendre par le surveillant', f => f.pris === 0]
 };
 // Appréciations de fin de partie, de la plus haute à la plus basse
 const APPRE = [
@@ -135,7 +135,7 @@ const GRAVURES = [ // id, nom, condition écrite
   ['cochonmoi', 'Beau joueur', 'Finir cochon toi-même'], ['bloque5', 'Serrurier', 'Gagner cinq manches bloquées'], ['chire', 'Chiré', 'Vivre une partie chirée'], ['claque', 'Table fendue', 'Claquer cinquante dominos'],
   ['capot', 'Capot', 'Prendre les huit plis à la belote'], ['belote5', 'Couple royal', 'Annoncer cinq fois belote et rebelote'], ['carre', 'Carré', 'Annoncer un carré'], ['dedans10', 'Dedans', 'Mettre dix fois l\'équipe d\'en face dedans'],
   ['coinche', 'Coincheur', 'Réussir une coinche'], ['quinte', 'Quinte flush', 'Poser une quinte flush'], ['treize', 'Treize restantes', 'Laisser quelqu\'un avec dix cartes ou plus'], ['pique2', 'Le 2 de pique', 'Finir une donne avec le 2 de pique'],
-  ['grandchelem', 'Trois sur trois', 'Au treize, gagner les trois rangées contre tout le monde'], ['surge10', 'Oreille fine', 'Échapper dix fois au surgé'], ['colle', 'Heure de colle', 'Te faire prendre trois fois'], ['vingt', '20 sur 20', 'Obtenir la note parfaite'],
+  ['grandchelem', 'Trois sur trois', 'Au treize, gagner les trois rangées contre tout le monde'], ['surge10', 'Oreille fine', 'Échapper dix fois au surveillant'], ['colle', 'Heure de colle', 'Te faire prendre trois fois'], ['vingt', '20 sur 20', 'Obtenir la note parfaite'],
   ['premiere', 'En première', 'Valider l\'année de seconde'], ['terminale', 'En terminale', 'Valider l\'année de première'], ['bac', 'Le bac', 'Obtenir ton bac'], ['mention', 'Mention très bien', 'Obtenir le bac avec 16 de moyenne'],
   ['tournoi', 'Coupe du foyer', 'Gagner un tournoi'], ['jour7', 'Assidu', 'Jouer la partie du jour sept jours différents'], ['copains', 'Toute la classe', 'Faire signer ton agenda par les dix élèves'], ['touloulou', 'Qui est-ce ?', 'Battre le touloulou']
 ];
@@ -144,7 +144,7 @@ const GRAVURES = [ // id, nom, condition écrite
 const DIT = {
   bat: ['Coupe bien, hein.', 'Je bats, tu surveilles.', 'Qui a rangé ce paquet ?', 'Regarde mes mains, rien dans les manches.', 'Encore un tour et je donne.'],
   bon: ['Et voilà.', 'Prends ça.', 'Range ça dans ton sac.', 'Tu l\'avais pas vue venir.', 'Note-le dans ton agenda.', 'Ça, c\'est du travail.', 'Doucement, mais sûrement.', 'Il faut réviser, hein.', 'C\'est cadeau.'],
-  claque: ['La table a tremblé !', 'Paf !', 'Écoute le bruit que ça fait.', 'Celui-là, on l\'a entendu au CDI.', 'Même le surgé a sursauté.'],
+  claque: ['La table a tremblé !', 'Paf !', 'Écoute le bruit que ça fait.', 'Celui-là, on l\'a entendu au CDI.', 'Même le surveillant a sursauté.'],
   boude: ['Boudé...', 'Rien. Le désert.', 'Je passe, regarde ailleurs.', 'J\'ai que des regrets.', 'Boudé, et fier.'],
   boudeToi: ['Alors, on boude ?', 'Rien ? Même pas un petit ?', 'Silence dans la salle.', 'Prends ton temps, tu passes.'],
   passe: ['Je garde.', 'Vas-y, amuse-toi.', 'Pas maintenant.', 'Trop cher pour moi.', 'Continue, je t\'écoute.'],

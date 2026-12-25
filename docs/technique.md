@@ -81,7 +81,7 @@ flowchart LR
 | `build/code/art.js` | cartes, dominos, décors, gravures, pictogrammes |
 | `build/code/visages.js` | têtes, coiffures, hauts, accessoires |
 | `build/code/son.js` | bruits et musique |
-| `build/code/table.js` | la table de jeu, le surgé, la note |
+| `build/code/table.js` | la table de jeu, le surveillant, la note |
 | `build/code/installe.js` | installation sur l'écran d'accueil et reprise d'une progression |
 | `build/code/ui.js` | écrans, mémoire, réglages |
 | `build/icone.svg` | dessin de l'icône |

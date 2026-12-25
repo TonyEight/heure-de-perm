@@ -55,7 +55,7 @@ Quatre principes :
 | Stacy | déléguée, connaît le règlement et ses trous |
 | M. Edmond | gardien, trois générations de cochons à son actif |
 | Tatie Georgette | tient le snack devant le portail |
-| M. Blaise | le surgé. Il confisque les jeux, et sait y jouer |
+| M. Blaise | le surveillant. Il confisque les jeux, et sait y jouer |
 | Le touloulou | robe, gants, masque, pas un mot |
 
 La classe ressemble à la Guyane : plusieurs communautés, plusieurs accents, et aucune réduite à un cliché. L'origine situe un personnage, son caractère le fait exister.
@@ -95,7 +95,7 @@ Tous les dessins sont écrits en SVG par `build/code/art.js` et `build/code/visa
 | Bas de mur | `--bas` | `#0b5f66` | fond des menus |
 | Nuit | `--nuit` | `#083f49` | ombres des boutons |
 | Mangue | `--mangue` | `#ffb321` | action principale, tour de jeu |
-| Ibis | `--ibis` | `#e0302a` | danger, cœur et carreau, surgé |
+| Ibis | `--ibis` | `#e0302a` | danger, cœur et carreau, surveillant |
 | Encre | `--encre` | `#23131d` | textes et contours |
 | Papier | `--papier` | `#fffdf6` | feuilles, cartes, étiquettes |
 | Craie | `--craie` | `#fff3d6` | liseré, dolos |
@@ -122,7 +122,7 @@ Les polices sont incluses dans la page. Les titres s'écrivent en minuscules ave
 | Distribution | les cartes partent du donneur une à une. La durée se règle |
 | Domino ou carte lancés | plus le geste est rapide, plus la table tremble. Les camarades claquent leurs beaux coups |
 | Pli gagné | les points montent vers le tableau |
-| Le surgé arrive | tout s'arrête, une barre donne le temps de cacher le jeu |
+| Le surveillant arrive | tout s'arrête, une barre donne le temps de cacher le jeu |
 | Victoire | confettis, à la fin d'une partie seulement |
 
 Toucher la table accélère ce qui est en cours. Le réglage "Animations" et celui du système coupent tout mouvement décoratif.
@@ -142,7 +142,7 @@ Les dominos, la table, les clés, la cloche, le cochon et la pluie viennent de [
 | Domino posé | l'os contre le bois. Claqué fort, les autres dominos sautent |
 | Dominos brassés | des dizaines de pièces qui s'entrechoquent |
 | Boudé | deux coups de phalanges sur la table |
-| Surgé, sonnerie, cochon, pluie | un trousseau, une cloche à marteau, un groin rauque, des gouttes sur la tôle |
+| Surveillant, sonnerie, cochon, pluie | un trousseau, une cloche à marteau, un groin rauque, des gouttes sur la tôle |
 | Manche gagnée ou perdue | quelques notes de steel pan |
 
 La musique est un zouk lent écrit pour le jeu, avec un rythme de tibwa et un air de steel pan. Elle est coupée au départ. Bruits et musique ont chacun leur interrupteur, sur l'accueil et avec le bouton en haut à droite de la table.
