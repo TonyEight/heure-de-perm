@@ -20,8 +20,8 @@ function salue() { // en début de partie, on se dit bonjour. Le soir, un conteu
   ditCreole(j, b); plus(() => ditCreole(j, sortPalo('salut')), lecture(creoleHTML(b)) + 200);
 }
 function chante(j) { // un domino claqué, et on crie sa formule. Celle du double six passe avant les autres
-  const e = P.e, p = e.pose, der = [...e.gauche, ...e.droite].concat(p || []).find(x => x.t === vue.der?.m.t); if (!kr() || !der || S.r.repliques === 'aucune' || j && (P.gens[j] === 'touloulou' || !parleCreole(j))) return false;
-  const x = idiome().chante[der.i === 6 && der.o === 6 ? 7 : der.o]; if (j) ditCreole(j, x); else { entend(x); const t = document.createElement('div'); t.className = 'tampon chant'; t.innerHTML = creoleHTML(x); const ms = Math.min(3600, lecture(t.innerHTML)); t.style.animationDuration = ms + 'ms'; $('#tapis')?.append(t); setTimeout(() => t.remove(), ms); } return true;
+  const e = P.e, p = e.pose, der = [...e.gauche, ...e.droite].concat(p || []).find(x => x.t === vue.der?.m.t); if (!kr() || !der || S.r.repliques === 'aucune' || j && (P.gens[j] === 'touloulou' || $('.bulle.parole') || !parleCreole(j))) return false; // une seule voix à la fois
+  const x = idiome().chante[der.i === 6 && der.o === 6 ? 7 : der.o]; if (j) ditCreole(j, x); else { entend(x); $('.tampon.chant')?.remove(); const t = document.createElement('div'); t.className = 'tampon chant'; t.innerHTML = creoleHTML(x); const ms = Math.min(3600, lecture(t.innerHTML)); t.style.animationDuration = ms + 'ms'; $('#tapis')?.append(t); setTimeout(() => t.remove(), ms); } return true;
 }
 function doloDuJour() { // à la fin d'une partie, un proverbe de plus dans le carnet de la langue jouée
   if (!kr()) return ''; const k = idiome(), c = carnetDe('dolos'), neufs = k.dolos.filter(d => !c[d[0]]), l = neufs.length ? neufs : k.dolos, d = l[neufs.length ? 0 : Math.random() * l.length | 0]; c[d[0]] = 1; const n = reunis('dolos'), autre = LANGUES.find(x => !complet('dolos', x));

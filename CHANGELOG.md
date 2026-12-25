@@ -10,6 +10,8 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 - **Créoles guadeloupéen et martiniquais** : des phrases de "Ti-pawol an tan lontan" et des fables de Marbot remplacent presque toutes les phrases composées. 16 proverbes de plus par île, 4 devinettes de plus en Guadeloupe.
 - **Gros mots** : plus aucun juron composé, dans les trois créoles.
 - **Créole sur les écrans** : un mot au-dessus des titres et sur les grands boutons, dans la langue choisie.
+- **Fiche d'un niveau** : le bouton pour jouer reste visible en bas de l'écran.
+- **Dominos chantés** : une seule voix à la fois, même en rythme "Éclair".
 - **Niveaux** : personnages du carnaval, douceurs et rythmes de Guyane entrent dans l'histoire.
 
 ## 2026-12-24
