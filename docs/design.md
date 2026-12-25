@@ -103,6 +103,8 @@ Tous les dessins sont écrits en SVG par `build/code/art.js` et `build/code/visa
 | Stylo rouge | `--stylo` | `#c81e2b` | notes et remarques |
 | Gris | `--gris` | `#6b5a62` | textes secondaires |
 
+Un texte a un contraste d'au moins 4,5 avec son fond, un grand titre ou un dessin d'au moins 3. Les enseignes changent donc de teinte : claires sur un panneau sombre, foncées sur le jaune. `node tests/contrastes.js` le mesure sur tous les écrans.
+
 Le jaune mangue veut toujours dire "à toi" ou "touche ici". L'information ne passe jamais par la couleur seule : l'enseigne, le chiffre ou le mot reste visible.
 
 ## La typographie

@@ -41,6 +41,8 @@ Chaque fichier peut aussi se lancer seul, par exemple `node creole.js` après un
 | `creole.js` | chaque phrase tient dans sa bulle sur quatre formats d'écran, mêmes rubriques dans les trois langues sans mot de la voisine, fréquence selon le réglage, temps de lecture, indices et explications des devinettes, traduction, chiffres chantés, collections séparées, reprise des anciennes sauvegardes, source expliquée pour chaque phrase |
 | `cru.js` | gros mots coupés au départ, deux accords pour les ouvrir, un geste pour les couper, niveau et créole respectés, rien dans une progression copiée, bulles lisibles, sources expliquées |
 | `horsligne.js` | le jeu redémarre serveur coupé, progression comprise, même après la visite d'une page de documentation. L'installation est proposée au bon moment, avec les étapes de chaque appareil, et une progression copiée se reprend |
+| `majour.js` | une nouvelle version est détectée, annoncée hors partie, appliquée en gardant la progression. Rien n'est retéléchargé quand rien n'a changé |
+| `contrastes.js` | le contraste réel de chaque texte et de chaque dessin, sur tous les écrans, les six nappes et les sept ciels, en deux et quatre couleurs. Seuils du RGAA : 4,5 pour un texte, 3 pour un grand texte ou un dessin |
 | `documentation.js` | liens, images et titres existants, contenu du jeu cité, typographie, absence de données privées, numéro de version, budget de poids |
 
 ## Les outils

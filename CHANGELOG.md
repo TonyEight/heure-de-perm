@@ -4,6 +4,8 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte son numé
 
 ## 2026-12-25
 
+- **Mise à jour dans le jeu** : une nouvelle version s'annonce sur l'accueil et dans les réglages, et s'applique d'un geste. La progression et la partie en cours sont gardées.
+- **Contrastes** : les enseignes s'éclaircissent sur les panneaux sombres et foncent sur le jaune. Le titre de l'accueil est cerné, et les petits textes trop pâles sont corrigés.
 - **Numéro de version** : il s'affiche en bas des réglages et avance tout seul à chaque mise en ligne.
 - **Ton visage à table** : tu te vois en bas à gauche pendant la partie, avec les mêmes réactions que les autres, puis à côté de ta note.
 - **Menus** : quatre onglets fixes en bas. Les réglages tiennent en sept lignes, la partie libre et la fiche montrent l'essentiel d'abord, et les niveaux se replient par période.

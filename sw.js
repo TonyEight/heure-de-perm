@@ -12,5 +12,6 @@ self.addEventListener('fetch', e => {
     if (cle === './' && !(await r.clone().text()).trimEnd().endsWith('</html>')) throw new Error('page incomplète'); // une page coupée ne remplace jamais la copie
     e.waitUntil(caches.open(C).then(c => c.put(cle, k)).catch(() => {})); return r;
   });
+  if (page && e.request.mode !== 'navigate') return e.respondWith(reseau); // le jeu cherche une mise à jour : seule la vraie réponse du site compte
   e.respondWith((async () => { try { return await Promise.race([reseau, new Promise(ok => setTimeout(ok, 2500)).then(copie).then(r => r || reseau)]); } catch (x) { return (await copie()) || Response.error(); } })());
 });

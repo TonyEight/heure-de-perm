@@ -341,6 +341,10 @@ Après une première partie, l'accueil propose d'installer le jeu. Une croix ret
 
 "J'ai déjà une progression", sur le premier écran d'un nouvel appareil, recolle une progression copiée ailleurs.
 
+### Mettre le jeu à jour
+
+Sur le site ou une fois installé, le jeu cherche une nouvelle version quand on arrive sur l'accueil ou qu'on y revient, au plus toutes les dix minutes et jamais pendant une partie. Il l'annonce sur l'accueil et dans les réglages. "Mettre à jour" l'applique tout de suite, en gardant la progression et la partie en cours. En bas des réglages, "Chercher une mise à jour" lance la vérification à la demande.
+
 ## Règles retenues et variantes
 
 Les règles changent d'une table à l'autre. Le domino d'origine se joue en trois manches avec cochon, et le poker chinois à la course : ces deux choix viennent de souvenirs de lycée en Guyane. Huit niveaux de poker chinois ajoutent une règle maison, annoncée dans leur texte. Le reste suit les usages courants, listés dans [Sources et licences](licences.md#les-règles-des-jeux).

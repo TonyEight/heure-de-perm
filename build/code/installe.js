@@ -44,3 +44,22 @@ function feuilleReprise() {
   feuille('<h2>J\'ai déjà une progression</h2><p>Sur l\'autre appareil, ou dans le navigateur, copie-la depuis les réglages, partie Ma progression. Ensuite, colle-la ici.</p><div class="actions"><button class="btn" id="colle">Coller ma progression</button></div><div id="mano" hidden><textarea id="imp" rows="3" aria-label="Texte de la progression" placeholder="Appuie longtemps ici, puis Coller"></textarea><div class="actions"><button class="btn" id="impb">Reprendre</button></div></div><div class="actions"><button class="btn blanc" data-ferme>Annuler</button></div>');
   const main = () => { $('#mano').hidden = false; $('#colle').parentNode.hidden = true; $('#imp').focus(); }; $('#colle').onclick = async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) {} if (!t || !reprendTexte(t)) if ($('#mano')) main(); }; $('#impb').onclick = () => reprendTexte($('#imp').value);
 }
+
+/* ---------- Mise à jour ---------- */
+const VERSION = '__VERSION__'; let nouvelle = '', vueMaj = 0;
+const plusRecente = (a, b) => { const [x, y] = [a, b].map(v => v.split('.').map(Number)); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+// le jeu redemande sa propre page. Inchangée, le serveur répond en quelques octets. Jamais pendant une partie, et une fois toutes les dix minutes au plus
+async function chercheMaj(force) {
+  if (!enSite() || !force && (nouvelle || ecranActuel === 'table' || Date.now() - vueMaj < 6e5)) return ''; vueMaj = Date.now(); let v = '';
+  try { const r = await fetch('./', { cache: 'no-cache' }); if (r.ok) v = (await r.text()).match(/>Version (\d+\.\d+\.\d+)</)?.[1] || ''; } catch (e) {}
+  if (!v) return 'absent'; if (!plusRecente(v, VERSION)) return 'jour';
+  nouvelle = v; if (!tiroir && ['accueil', 'reglages'].includes(ecranActuel) && !$('#maj')) { const z = $('[data-maj]'); if (z) { z.innerHTML = carteMaj(); brancheMaj(); } } return 'neuf';
+}
+const carteMaj = () => nouvelle ? `<div class="invite" id="maj" role="status"><img src="icone-192.png" alt=""><span><b>Nouvelle version</b><small>${nouvelle}, tes notes sont gardées</small></span><button class="btn petit" id="majok">Mettre à jour</button></div>` : '', zoneMaj = () => `<div data-maj>${carteMaj()}</div>`;
+function appliqueMaj() { garde(); try { sessionStorage.setItem('maj', nouvelle); } catch (e) {} location.reload(); }
+function brancheMaj() {
+  if ($('#majok')) $('#majok').onclick = appliqueMaj;
+  const b = $('#cherche'); if (b) b.onclick = async () => { b.disabled = true; const r = await chercheMaj(true); if (!b.isConnected) return; b.disabled = false; toast({ neuf: `La version ${nouvelle} est prête.`, jour: 'Tu as la dernière version.' }[r] || 'Impossible de vérifier : pas de réseau.', 3200); };
+}
+function retourMaj() { let v = ''; try { v = sessionStorage.getItem('maj') || ''; sessionStorage.removeItem('maj'); } catch (e) {} if (v) toast(plusRecente(v, VERSION) ? 'La nouvelle version n\'est pas encore arrivée. Réessaie dans dix minutes.' : `C'est fait : version ${VERSION}.`, 4000); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) chercheMaj(); });

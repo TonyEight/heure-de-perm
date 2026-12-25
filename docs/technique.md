@@ -13,6 +13,7 @@
 - [La mémoire locale](#la-mémoire-locale)
 - [Le son](#le-son)
 - [Le hors réseau](#le-hors-réseau)
+- [La mise à jour](#la-mise-à-jour)
 - [Sécurité et vie privée](#sécurité-et-vie-privée)
 - [Mettre en ligne](#mettre-en-ligne)
 - [Recettes de modification](#recettes-de-modification)
@@ -28,7 +29,7 @@
 | Sons | Web Audio : cartes et musique calculées, autres bruits montés à partir de sept secondes d'enregistrements |
 | Construction | un script Python 3, bibliothèque standard seule |
 | Mémoire | `localStorage`, clé `heure-de-perm` |
-| Réseau | aucune requête pendant le jeu, sauf la mise en cache de la page en ligne |
+| Réseau | aucune requête pendant le jeu, sauf la mise en cache de la page en ligne et la recherche d'une nouvelle version |
 | Navigateurs | à partir de Safari 14.1, Chrome 87 et Firefox 79. Testé avec Chromium, et avec Firefox et WebKit sur ordinateur |
 
 ## Architecture
@@ -82,7 +83,7 @@ flowchart LR
 | `build/code/visages.js` | têtes, coiffures, hauts, accessoires |
 | `build/code/son.js` | bruits et musique |
 | `build/code/table.js` | la table de jeu, le surveillant, la note |
-| `build/code/installe.js` | installation sur l'écran d'accueil et reprise d'une progression |
+| `build/code/installe.js` | installation sur l'écran d'accueil, reprise d'une progression et mise à jour |
 | `build/code/ui.js` | écrans, mémoire, réglages |
 | `build/icone.svg` | dessin de l'icône |
 | `index.html` | la page produite |
@@ -219,6 +220,13 @@ La musique se programme par petits morceaux d'avance, ce qui évite les trous. L
 - Ouvert comme un fichier, le jeu n'a besoin de rien.
 - Mis en ligne, `sw.js` garde une copie de la page, du manifeste et des icônes. Le réseau passe en premier, et la copie prend le relais après 2,5 secondes ou en cas d'échec.
 - Une page reçue coupée ne remplace jamais la copie. Les autres pages du site, comme cette documentation, n'y touchent pas.
+
+## La mise à jour
+
+- `chercheMaj()`, dans `installe.js`, redemande la page au site et compare son numéro à `VERSION`. Si rien n'a changé, le serveur répond sans renvoyer la page.
+- `sw.js` laisse passer cette demande sans jamais y répondre avec sa copie, puis garde la nouvelle page. `appliqueMaj()` n'a plus qu'à recharger.
+- Une version plus ancienne, servie par un hébergeur en retard, n'est jamais proposée.
+- Une version antérieure à la 1.1.0 ne sait pas chercher : il faut fermer le jeu et le rouvrir une fois.
 
 ## Sécurité et vie privée
 
