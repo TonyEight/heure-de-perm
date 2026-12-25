@@ -7,6 +7,8 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 - **Menus** : quatre onglets fixes en bas. Les réglages tiennent en sept lignes, la partie libre et la fiche montrent l'essentiel d'abord, et les niveaux se replient par période.
 - **Rangement** : visage, cartes et nappe passent du carnet aux réglages. Les dédicaces rejoignent la page de la classe.
 - **Créole guyanais** : des phrases du roman Atipa, du magazine Kroukrou Péyi et de Guyane la 1ère remplacent la plupart des phrases composées pour le jeu. 16 dolos et 4 masak de plus.
+- **Créoles guadeloupéen et martiniquais** : des phrases de "Ti-pawol an tan lontan" et des fables de Marbot remplacent presque toutes les phrases composées. 16 proverbes de plus par île, 4 devinettes de plus en Guadeloupe.
+- **Gros mots** : plus aucun juron composé, dans les trois créoles.
 - **Créole sur les écrans** : un mot au-dessus des titres et sur les grands boutons, dans la langue choisie.
 - **Niveaux** : personnages du carnaval, douceurs et rythmes de Guyane entrent dans l'histoire.
 

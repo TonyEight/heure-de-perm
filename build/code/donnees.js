@@ -129,8 +129,8 @@ const APPRE = [
 
 const GRAVURES = [ // id, nom, condition écrite
   ['oreille', 'Dòkò', 'Entendre trente phrases de créole guyanais'], ['dolo', 'Gangan', 'Réunir les 50 dolos de Guyane'], ['masak', 'Kanm !', 'Trouver les douze masak de Guyane'],
-  ['oreille_gp', 'Woulo-bravo', 'Entendre trente phrases de créole guadeloupéen'], ['dolo_gp', 'Gwoka', 'Réunir les 34 pwovèb de Guadeloupe'], ['masak_gp', 'Bwa sèk', 'Trouver les huit tim tim de Guadeloupe'],
-  ['oreille_mq', 'Majò', 'Entendre trente phrases de créole martiniquais'], ['dolo_mq', 'Bèlè', 'Réunir les 34 pwoveb de Martinique'], ['masak_mq', 'Titim', 'Trouver les huit titim de Martinique'], ['trwa', 'Les trois tables', 'Réunir les 118 proverbes, en jouant dans les trois créoles'],
+  ['oreille_gp', 'Woulo-bravo', 'Entendre trente phrases de créole guadeloupéen'], ['dolo_gp', 'Gwoka', 'Réunir les 50 pwovèb de Guadeloupe'], ['masak_gp', 'Bwa sèk', 'Trouver les douze tim tim de Guadeloupe'],
+  ['oreille_mq', 'Majò', 'Entendre trente phrases de créole martiniquais'], ['dolo_mq', 'Bèlè', 'Réunir les 50 pwoveb de Martinique'], ['masak_mq', 'Titim', 'Trouver les huit titim de Martinique'], ['trwa', 'Les trois tables', 'Réunir les 150 proverbes, en jouant dans les trois créoles'],
   ['premier', 'Ma première', 'Gagner une partie'], ['cochon1', 'Groin', 'Mettre ton premier cochon'], ['cochon10', 'La porcherie', 'Mettre dix cochons'], ['doublecochon', 'Deux d\'un coup', 'Mettre deux cochons dans la même partie'],
   ['cochonmoi', 'Beau joueur', 'Finir cochon toi-même'], ['bloque5', 'Serrurier', 'Gagner cinq manches bloquées'], ['chire', 'Chiré', 'Vivre une partie chirée'], ['claque', 'Table fendue', 'Claquer cinquante dominos'],
   ['capot', 'Capot', 'Prendre les huit plis à la belote'], ['belote5', 'Couple royal', 'Annoncer cinq fois belote et rebelote'], ['carre', 'Carré', 'Annoncer un carré'], ['dedans10', 'Dedans', 'Mettre dix fois l\'équipe d\'en face dedans'],

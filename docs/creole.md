@@ -33,7 +33,7 @@ La grammaire suit les programmes officiels. Le possessif le montre bien : "mo ka
 
 ## Les collections
 
-Chaque partie terminée donne un proverbe, pris dans la langue jouée. Il y en a 50 pour la Guyane et 34 pour chacun des deux autres territoires, donc 118 en tout : le palmarès complet demande de jouer dans les trois créoles.
+Chaque partie terminée donne un proverbe, pris dans la langue jouée. Il y en a 50 par territoire, donc 150 en tout : le palmarès complet demande de jouer dans les trois créoles.
 
 | Gravure | Guyane | Guadeloupe | Martinique |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Chaque partie terminée donne un proverbe, pris dans la langue jouée. Il y en a
 | Tous les proverbes | Gangan | Gwoka | Bèlè |
 | Toutes les devinettes | Kanm ! | Bwa sèk | Titim |
 
-Une dernière gravure, "Les trois tables", récompense les 118 proverbes. L'onglet "Créole" du carnet montre les trois collections et permet de changer de langue. Une sauvegarde d'avant les trois langues garde ses dolos dans la collection guyanaise.
+Une dernière gravure, "Les trois tables", récompense les 150 proverbes. L'onglet "Créole" du carnet montre les trois collections et permet de changer de langue. Une sauvegarde d'avant les trois langues garde ses dolos dans la collection guyanaise.
 
 ## Les langues et leurs sources
 
@@ -65,10 +65,11 @@ La langue par défaut. Elle a ses propres formes : "mo" pour je, "to" pour tu, "
 | G | [Dolos ou proverbes créoles](http://laguyane.unblog.fr/2009/02/14/dolos-ou-proverbes-creole/), blog guyancaravel, lu dans un extrait de moteur de recherche seulement |
 | T | [Dictionnaire des titim et sirandanes](https://www.potomitan.info/travaux/titim2.php), Potomitan, qui indique le territoire de chaque devinette |
 | F | [Français de Guyane](https://fr.wikipedia.org/wiki/Fran%C3%A7ais_de_Guyane), Wikipédia, liste de mots |
-| A | [Atipa](https://fr.wikisource.org/wiki/Atipa), Alfred Parépou, 1885, domaine public : le premier roman en créole, écrit et situé à Cayenne. Orthographe modernisée : "côté to té fica ?" devient "Koté to té fika ?". Le texte a été dépouillé par recherches et par une liste de ses phrases courtes, pas lu ligne à ligne |
+| A | [Atipa](https://fr.wikisource.org/wiki/Atipa), Alfred Parépou, 1885, domaine public : le premier roman en créole, écrit et situé à Cayenne. Orthographe modernisée : "côté to té fica ?" devient "Koté to té fika ?". Lu en entier |
 | O | Kroukrou Péyi, magazine de créole de l'académie de Guyane, lu en entier : [n° 1](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-1-26091.pdf), [n° 2](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-2-26094.pdf), [n° 3](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-3-26097.pdf). Il donne aussi les personnages du carnaval, les douceurs et les rythmes cités dans les niveaux |
 | U | [Guyane Live](https://guyane-live.over-blog.com/article-28871507.html), blog, 2009, liste de dolos |
 | E | [Quel créole ?](https://la1ere.franceinfo.fr/guyane/journee-internationale-du-creole-quel-creole-644326.html), Guyane la 1ère, 2018, sur le parler des jeunes |
+| S | [Introduction à l'histoire de Cayenne](https://archive.org/stream/IntroductionHistoireDeCayenne/creole_cayenne_djvu.txt), Alfred de Saint-Quentin, 1872, domaine public : contes, fables et chansons lus en entier, orthographe modernisée. La grammaire n'a pas été lue |
 | J | phrase composée pour le jeu |
 
 L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes scolaires quand elle existe.
@@ -89,6 +90,8 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 | Z | [Benzo conte le créole](https://www.journaldesaintbarth.com/en/actualites/vie-locale/quand-benzo-conte-le-creole-202604031907.html), Journal de Saint-Barth, sur un conteur guadeloupéen, lu dans un extrait de moteur de recherche seulement |
 | C | [Dictionnaire du créole martiniquais](https://www.potomitan.info/dictionnaire/), Raphaël Confiant, pour les mots qu'il signale comme guadeloupéens |
 | E | [Les ptites expressions antillaises](https://creola.net/humeur/de-mo-kat-pawol-les-ptites-expressions-antillaises), Créola, lu dans un extrait de moteur de recherche seulement |
+| A | [Ti-pawol an tan lontan, tome 2](https://www.ghcaraibe.org/publications/Ti-pawol%20-%202.pdf), Pierre Bonnet : toutes les phrases créoles et leurs traductions ont été lues, pas les longs commentaires. Les entrées marquées d'une autre île sont écartées |
+| X | [Exemples de mise en œuvre du programme de créole guadeloupéen](https://eduscol.education.gouv.fr/sites/default/files/document/exemples-miseenoeuvre-creole-guadeloupeen-collegepdf-127181.pdf), ministère de l'Éducation nationale, 2026 |
 | J | phrase composée pour le jeu |
 
 ### La Martinique
@@ -107,6 +110,8 @@ L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes sc
 | D | [Dominos](https://iletdechriss.over-blog.com/article-dominos-98014400.html), blog Ilet de Chriss, formules notées "pour les Antilles". "Twa let" et "Fè zafè'w" ont été lus dans des extraits de moteur de recherche seulement ([Ma vie en Martinique](https://sandycarros.canalblog.com/archives/2012/01/11/23212494.html), [Saveurs Exotic972](https://www.saveurs-exotic972.fr/blog/martinique/domino-martinique-domino-guadeloupe-domino-guyane-domino-pays-domino-antillais-une-tradition-ancestral-dans-les-petites-antilles-et-la-caraibes.html)) |
 | Z | document de l'[académie de Martinique](https://site.ac-martinique.fr/lyc-raymondneris/wp-content/uploads/sites/40/2022/06/LE-PATRIMOINE-LITTERAIRE.pdf) sur le conte, lu dans un extrait de moteur de recherche seulement |
 | V | [Créole guadeloupéen](https://vacances-aux-antilles.com/guadeloupe/creole-guadeloupeen/), Vacances aux Antilles, qui donne l'expression comme surtout martiniquaise |
+| M | [Les Bambous](https://www.manioc.org/notice-download/21641), François Marbot, 1846, domaine public : fables en créole martiniquais, lues en entier, orthographe modernisée |
+| G | Gilbert Gratiant, "Tanbou", poème donné au baccalauréat de créole martiniquais 2025 : une formule de deux mots |
 | J | phrase composée pour le jeu |
 
 ## Les gros mots
@@ -123,13 +128,14 @@ Ce qui reste dehors, même en vulgaire :
 - les insultes sur l'origine, la couleur de peau, le sexe, l'orientation ou le handicap, très présentes dans les listes trouvées en ligne ("makoumé", "tèbè", "kokobé", "bitak")
 - tout ce qui est sexuel, parce que plusieurs personnages sont lycéens. "Bonda manman'w" reste, pour son sens courant de "va te faire foutre". L'autre grande insulte sur la mère, plus crue, reste dehors
 
-La Martinique est la mieux documentée, grâce au dictionnaire de Raphaël Confiant. Pour la Guyane, le lexique de Kaseko et Atipa donnent quelques jurons, et une bonne partie des phrases vulgaires reste composée. Atipa contient aussi des insultes racistes, laissées dehors. Deux livres font référence sans être lisibles en ligne : "Sé mo manman-la" d'Hector Poullet et Jude Duranty, et "Petits et gros jurons créoles" de Marlyne Dabrion.
+La Martinique est la mieux documentée, grâce au dictionnaire de Raphaël Confiant. Pour la Guyane, ils viennent du lexique de Kaseko, d'Atipa et des contes de Saint-Quentin. Pour la Guadeloupe, surtout de "Ti-pawol an tan lontan". Aucun n'est composé. Atipa contient aussi des insultes racistes, laissées dehors. Deux livres font référence sans être lisibles en ligne : "Sé mo manman-la" d'Hector Poullet et Jude Duranty, et "Petits et gros jurons créoles" de Marlyne Dabrion.
 
-### Sources guyanaises cherchées et non lues
+### Sources cherchées et non lues
 
 - fermées aux lecteurs automatiques ou payantes : les thèses déposées sur HAL, le dictionnaire de Georges Barthèlemi
 - en panne ou en maintenance fin décembre 2026 : Montray Kréyòl, le site du laboratoire LGMEF, le blog laguyane.unblog.fr
 - réservées à un réseau privé : les études de l'IRD sur les créoles de Guyane
+- injoignables depuis la machine de travail : les sites pédagogiques des académies de Guadeloupe et de Martinique, à part les documents cités plus haut. Le premier tome de "Ti-pawol an tan lontan" est introuvable en ligne
 - écartée : une page "30 expressions créoles" qui présente du guadeloupéen comme du guyanais
 
 ## Ajouter ou corriger une phrase
@@ -141,11 +147,12 @@ La Martinique est la mieux documentée, grâce au dictionnaire de Raphaël Confi
 ## À relire
 
 - **Les phrases composées**, notées `'J'` dans `langues.js` : la grammaire suit les sources, l'usage à table reste à confirmer par quelqu'un qui parle la langue.
+- **Les emplois à table** : les phrases de Marbot et de "Ti-pawol" sont attestées, mais ailleurs qu'autour d'un jeu de cartes. Par exemple, "Kalalou krab tranglé mwen" est un serment chez Marbot, dit ici par un joueur qui boude. "Asi" et "a-w" remplacent "asu" et "aw" en Guadeloupe.
 - **Les dominos chantés de Guyane** : l'usage est attesté, un article de 2014 le décrit [place des Amandiers, à Cayenne](https://www.paperblog.fr/7264570/la-puissance-du-domino/), mais sans liste de formules. Les huit phrases viennent de textes guyanais où le chiffre apparaît : une devinette pour l'as et le trois, Atipa pour les autres. Les crier en posant un domino est un choix du jeu.
-- **Les phrases d'Atipa** : elles ont 140 ans. Certaines peuvent sonner vieux dans la bouche d'un lycéen, par exemple "konpè".
+- **Les phrases de Marbot, de Saint-Quentin et d'Atipa** : elles datent de 1846, 1872 et 1885, avec une orthographe modernisée. Certaines peuvent sonner vieux dans la bouche d'un lycéen, par exemple "konpè".
 - **Les dominos chantés des Antilles** : la source les donne pour toutes les Antilles, sans dire de quelle île vient chacune. La grammaire et l'orthographe ont été adaptées : "Cizann' ma femme" devient "Sizàn, fanm an mwen" en Guadeloupe et "Sizann, fanm-mwen" en Martinique.
 - **Les dolos guyanais notés G, H et L** : les sources H et L datent de 1885 et des années 1930. Leur orthographe a été modernisée. Le sens de "Piti moun ka kouri, yé pa savé séré" est une lecture du jeu.
 - **Les proverbes martiniquais notés H et S** : orthographe modernisée pour H, accents rétablis pour S. Le "ka" d'habitude a été ajouté à "Ti hach ka koupé gwo bwa" et à "Bon kok ka chanté adan tout poulayé".
 - **"Séparé !" pour distribuer**, en Guyane : le lexique donne "couper en plusieurs parties égales". L'emploi aux cartes est supposé.
-- **Les jurons composés**, notés `'J'` dans `cru.js`, surtout en Guyane. "Fokòl" vient d'une liste qui dit seulement "refus offensif" : la traduction est une interprétation. "Mach !" se dit aux chiens, l'emploi à table est supposé.
+- **Les jurons guyanais** : "Fokòl" vient d'une liste qui dit seulement "refus offensif" : la traduction est une interprétation. "Mach !" se dit aux chiens, l'emploi à table est supposé.
 - **Les expressions de ta table** : aucune source écrite ne rapporte ce qui se criait vraiment dans les cours de lycée. C'est la meilleure contribution possible.

@@ -4,32 +4,32 @@
 const JURONS = {
   gf: {
     rage: [['Fanndjen !', 'Bon sang !', 'K', 1], ['Anfan-djen !', 'Bon sang !', 'K', 1], ['Mo manman latò !', 'Oh mon Dieu !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1], ['Fontdjenn !', 'Bordel !', 'K', 2], ['Fonngars !', 'Bordel !', 'K', 2], ['Kaka kochon, to pa wonté !', 'Merde de cochon, t\'as pas honte !', 'A', 2]],
-    boude: [['Fanndjen, gnanpwen !', 'Bon sang, y en a pas !', 'J', 1], ['Fonngars, mo pa gen !', 'Bordel, j\'en ai pas !', 'J', 2]],
-    perd: [['A mantò to ka mantò !', 'Tu mens, menteur !', 'A', 1], ['Lésé mo trankil !', 'Fous-moi la paix !', 'A', 1], ['Kòkòdò !', 'Vaurien !', 'K', 1], ['Fonngars !', 'Bordel !', 'K', 2], ['Sa jwé-a a kaka !', 'Ce jeu, c\'est de la merde !', 'J', 2]],
-    gagne: [['Mo ka foutan di zòt !', 'Je me fous de vous !', 'J', 1], ['To pa fouti !', 'T\'en es pas foutu !', 'A', 1], ['Mach !', 'Dégage ! Ça se dit aux chiens.', 'K', 1], ['Alé kaka !', 'Va chier !', 'J', 2]],
-    attente: [['Kapon !', 'Trouillard !', 'F', 1], ['Parsou !', 'Feignasse !', 'K', 1], ['To gen kaka-dlo ?', 'T\'as la chiasse ?', 'J', 2], ['Lévé to gogo !', 'Bouge ton cul !', 'J', 2]],
-    passe: [['Mo ka foutan !', 'Je m\'en fous !', 'J', 1], ['Fokòl !', 'Va te faire voir !', 'F', 2], ['Mo gogo !', 'Mon cul !', 'J', 2]],
-    boudeToi: [['Mo ka foutan di to !', 'Je me fous de toi !', 'J', 1], ['To andan kaka !', 'T\'es dans la merde !', 'J', 2]],
-    reproche: [['Malapri !', 'Mal élevé !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1], ['Kawka to bouch !', 'Ferme ta gueule !', 'J', 2]]
+    boude: [['Yé ka foutan di nou !', 'Ils se foutent de nous !', 'S', 1], ['Fonngars !', 'Bordel !', 'K', 2]],
+    perd: [['A mantò to ka mantò !', 'Tu mens, menteur !', 'A', 1], ['Lésé mo trankil !', 'Fous-moi la paix !', 'A', 1], ['Kòkòdò !', 'Vaurien !', 'K', 1], ['Fonngars !', 'Bordel !', 'K', 2], ['Vòlò ! Koken !', 'Voleur ! Coquin !', 'S', 1]],
+    gagne: [['To pa fouti !', 'T\'en es pas foutu !', 'A', 1], ['Mach !', 'Dégage ! Ça se dit aux chiens.', 'K', 1], ['Mankanki !', 'Gringalet !', 'S', 1], ['Kaka poul !', 'Merde de poule !', 'A', 2]],
+    attente: [['Kapon !', 'Trouillard !', 'F', 1], ['Parsou !', 'Feignasse !', 'K', 1], ['Fenyan !', 'Fainéant !', 'S', 1], ['Salopri !', 'Saloperie !', 'A', 2]],
+    passe: [['Fokòl !', 'Va te faire voir !', 'F', 2], ['Manfou !', 'Je m\'en fous !', 'S', 1]],
+    boudeToi: [['Trèt !', 'Traître !', 'S', 1], ['Kaka poul !', 'Merde de poule !', 'A', 2]],
+    reproche: [['Malapri !', 'Mal élevé !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1], ['Fenyan !', 'Fainéant !', 'S', 1], ['Salopri !', 'Saloperie !', 'A', 2]]
   },
   gp: {
-    rage: [['Tonnè !', 'Tonnerre !', 'P', 1], ['Tonnè di so !', 'Tonnerre du sort !', 'E', 1], ['Tonnè di dyé !', 'Tonnerre de Dieu !', 'E', 1], ['Mèd !', 'Merde !', 'J', 2], ['Anfandlapatri !', 'Salaud !', 'C', 2], ['Bonda manman\'w !', 'Va te faire foutre !', 'V', 2]],
-    boude: [['Tonnè, an pa ni !', 'Tonnerre, j\'en ai pas !', 'J', 1], ['Sa sé kaka !', 'C\'est de la merde !', 'J', 2]],
+    rage: [['Tonnè !', 'Tonnerre !', 'P', 1], ['Tonnè di so !', 'Tonnerre du sort !', 'E', 1], ['Tonnè di dyé !', 'Tonnerre de Dieu !', 'E', 1], ['Anfandlapatri !', 'Salaud !', 'C', 2], ['Bonda manman\'w !', 'Va te faire foutre !', 'V', 2], ['Ay chyé !', 'Va chier !', 'A', 2]],
+    boude: [['Tonnè !', 'Tonnerre !', 'P', 1], ['Ladévenn sé yon bonda !', 'La poisse, c\'est un cul !', 'A', 2]],
     perd: [['Kouyonnad !', 'Conneries !', 'P', 1], ['Tonnè di so !', 'Tonnerre du sort !', 'E', 1], ['Pa ban mwen gaz !', 'Fais pas chier !', 'C', 2], ['Bonda manman\'w !', 'Va te faire foutre !', 'V', 2]],
-    gagne: [['An kouyonné zòt !', 'Je vous ai couillonnés !', 'J', 1], ['Ou santi kaka !', 'Tu pues la merde !', 'V', 2], ['Alé kaka !', 'Va chier !', 'J', 2]],
-    attente: [['Jwé, tonnè !', 'Joue, tonnerre !', 'J', 1], ['Ou pè, kouyon ?', 'T\'as peur, couillon ?', 'J', 1], ['Lévé bonda a-w !', 'Bouge ton cul !', 'J', 2]],
-    passe: [['An fouben !', 'Je m\'en fous !', 'J', 1], ['Bonda an mwen !', 'Mon cul !', 'J', 2]],
-    boudeToi: [['Pé la !', 'Tais-toi !', 'P', 1], ['Ou adan kaka !', 'T\'es dans la merde !', 'J', 2]],
-    reproche: [['Pé la !', 'Tais-toi !', 'P', 1], ['Fout ou kouyon !', 'Qu\'est-ce que t\'es con !', 'J', 2]]
+    gagne: [['Ou santi kaka !', 'Tu pues la merde !', 'V', 2], ['On vòl kouyon !', 'Une volée de couillons !', 'A', 1], ['Ay chyé !', 'Va chier !', 'A', 2]],
+    attente: [['Ay ponn !', 'Va pondre !', 'A', 1], ['Ay chyé !', 'Va chier !', 'A', 2]],
+    passe: [['Mwen byen foubin !', 'Je m\'en fous bien !', 'A', 1], ['Fouté mwen lapé !', 'Foutez-moi la paix !', 'A', 2]],
+    boudeToi: [['Pé la !', 'Tais-toi !', 'P', 1], ['Ay ponn !', 'Va pondre !', 'A', 1]],
+    reproche: [['Pé la !', 'Tais-toi !', 'P', 1], ['Ou kouyon, pasé kouyon !', 'T\'es con, plus que con !', 'A', 2]]
   },
   mq: {
     rage: [['Akrétonnè !', 'Sacré tonnerre !', 'C', 1], ['Tonnè di sò !', 'Tonnerre du sort !', 'C', 1], ['Tonnè di dyé !', 'Bon sang !', 'C', 1], ['Kimafoutyésa !', 'C\'est quoi, ce foutoir ?', 'C', 1], ['Med !', 'Merde !', 'C', 2], ['Isalop !', 'Salaud !', 'C', 2], ['Isenbot !', 'Salopard !', 'C', 2], ['Bonda manman\'w !', 'Va te faire foutre !', 'V', 2]],
-    boude: [['Akrétonnè !', 'Sacré tonnerre !', 'C', 1], ['Man adan kaka !', 'Je suis dans la merde !', 'J', 2]],
+    boude: [['Akrétonnè !', 'Sacré tonnerre !', 'C', 1], ['Med !', 'Merde !', 'C', 2]],
     perd: [['Kouyonnad !', 'Conneries !', 'C', 1], ['Kotjen !', 'Tricheur !', 'C', 1], ['Fout lavi-a red !', 'Bon sang, que la vie est dure !', 'C', 1], ['Man fini chyé !', 'J\'ai perdu, je suis foutu !', 'C', 2], ['Isalop !', 'Salaud !', 'C', 2]],
     gagne: [['Bann ti fet-chat !', 'Bande de petits casse-pieds !', 'C', 1], ['Ou fini chyé !', 'T\'as perdu, t\'es foutu !', 'C', 2], ['Jennen mwen !', 'J\'emmerde tout le monde !', 'C', 2], ['Bann fet-chyé !', 'Bande d\'emmerdeurs !', 'C', 2]],
-    attente: [['Jwé, non !', 'Joue, bon sang !', 'C', 1], ['Sa ou ka fout fè a ?', 'Qu\'est-ce que tu fous ?', 'C', 1], ['Lévé bonda\'w !', 'Bouge ton cul !', 'J', 2]],
-    passe: [['Man fouben !', 'Je m\'en fous !', 'C', 1], ['Démèdé kò\'w !', 'Démerde-toi !', 'C', 1], ['Bonda-mwen !', 'Mon cul !', 'J', 2]],
-    boudeToi: [['Kouyon !', 'Couillon !', 'C', 1], ['Ou adan kaka !', 'T\'es dans la merde !', 'J', 2]],
+    attente: [['Jwé, non !', 'Joue, bon sang !', 'C', 1], ['Sa ou ka fout fè a ?', 'Qu\'est-ce que tu fous ?', 'C', 1], ['Foukan !', 'Fous le camp !', 'M', 2]],
+    passe: [['Man fouben !', 'Je m\'en fous !', 'C', 1], ['Démèdé kò\'w !', 'Démerde-toi !', 'C', 1], ['Jennen mwen !', 'J\'emmerde tout le monde !', 'C', 2]],
+    boudeToi: [['Kouyon !', 'Couillon !', 'C', 1], ['Bonda\'w miné !', 'T\'es foutu !', 'C', 2]],
     reproche: [['Mal-mouton !', 'Imbécile !', 'C', 1], ['Fout ou kouyon !', 'Qu\'est-ce que t\'es con !', 'C', 2], ['Pé djel-ou !', 'Ferme ta gueule !', 'C', 2]]
   }
 };
