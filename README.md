@@ -41,7 +41,7 @@ Dix élèves, un gardien imbattable au domino, une patronne de snack qui coupe t
 | Niveaux | 60, avec coefficients et petit plus à tenter |
 | Autres modes | partie libre, tournoi du foyer, partie du jour |
 | Adversaires | 14 personnages, 5 forces. Ils ne voient jamais les cartes cachées |
-| Créole | 359 phrases et proverbes, avec leurs sources |
+| Créole | 352 phrases et proverbes, avec leurs sources |
 | À collectionner | 38 gravures, 14 dédicaces, 82 proverbes et 25 devinettes |
 | À personnaliser | visage, cartes, dominos, nappe, décor, sons, vitesses, taille du texte |
 

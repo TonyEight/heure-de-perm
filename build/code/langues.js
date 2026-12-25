@@ -8,37 +8,37 @@ const KREYOL = {
   gf: {
     code: 'gcr', nom: 'guyanais', pays: 'Guyane', de: 'de Guyane',
     dolo: ['dolo', 'dolos', 'un proverbe guyanais'], jeu: ['masak', 'masak'], appel: ['Masak masak ?', 'Kanm !', 'Kini kini ?', 'Bwa sèk !'], trouve: 'A sa menm !', rate: 'Awa !',
-    jou: 'Bonjou', swa: 'Bonswè', atoi: 'A to pou jwé !', jwe: 'Annou jwé !', koupe: 'Koupé !', lot: 'Séparé !', tann: 'Antann roun tibi !', pani: 'pa gen', sere: 'Séré !',
+    jou: 'Bonjou', swa: 'Bonswè', atoi: 'A to pou jwé !', jwe: 'Annou jwé !', koupe: 'Koupé !', lot: 'Annou jwé !', tann: 'Antann roun tibi !', pani: 'pa gen', sere: 'Séré !',
     ecrans: { libre: 'Annou jwé !', agenda: 'Lékòl', jour: 'Jodla', tournoi: 'Kouraj !', regles: 'Kouté sa !', carnet: 'Gadé !', reglages: 'Antann roun tibi !', inscription: 'Kimoun mo ?' },
     grav: ['oreille', 'dolo', 'masak'],
     chif: ['zéro', 'roun', 'dé', 'trwa', 'kat', 'senk', 'sis'],
-    chante: [
-      ['Zéro, pa gen anyen !', 'Zéro, il n\'y a rien !', 'J'],
+    chante: [ // null : aucune formule trouvée, on se tait plutôt que d'en inventer une
+      null,
       ['Roun kaz asou rounsèl poto !', 'Une case sur un seul poteau !', 'O'],
-      ['Dé, to ké pléré !', 'Deux, tu vas pleurer !', 'J'],
-      ['Asou trwa montangn !', 'Sur trois montagnes !', 'R'],
-      ['Kat, tig gen kat pat !', 'Quatre, le jaguar a quatre pattes !', 'J'],
-      ['Senk dwèt, roun lanmen !', 'Cinq doigts, une main !', 'J'],
-      ['Sis, mo pa ka glisé !', 'Six, je ne glisse pas !', 'J'],
-      ['Gadé gro kochon-an !', 'Regarde le gros cochon !', 'J']
+      ['Dé a dé !', 'Deux par deux !', 'S'],
+      ['Chouval trwa pat !', 'Cheval à trois pattes !', 'S'],
+      ['Kat a kat !', 'Quatre par quatre !', 'S'],
+      ['Senkèr d\'maten !', 'Cinq heures du matin !', 'S'],
+      null,
+      null
     ],
     palo: {
-      salut: [['A kouman to fika ?', 'Comment tu vas ?', 'P'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['Ou a ou kaz !', 'Bienvenue !', 'N'], ['Mo la pyanm-pyanm !', 'Je suis en pleine forme !', 'P'], ['Vini !', 'Viens !', 'P']],
-      bat: [['Koupé !', 'Coupe !', 'K', 'k'], ['Séparé !', 'Partage, distribue !', 'K', 'k'], ['Antann roun tibi !', 'Attends un peu !', 'P'], ['Véyé !', 'Surveille !', 'P'], ['Pa kouri ! Rété trankil !', 'Ne cours pas ! Reste tranquille !', 'B'], ['Mo ka fè vit !', 'Je fais vite !', 'B']],
-      bon: [['A tchika !', 'C\'est facile !', 'N'], ['A poko dilo pou mouyé mo !', 'Ce n\'est rien du tout !', 'N'], ['I ka fè cho !', 'Il fait chaud !', 'N'], ['Tandé !', 'Tu vois !', 'K'], ['Chwit !', 'Délicieux !', 'K'], ['Mo pa ka watch to !', 'Je ne te regarde même pas !', 'E'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['A sa menm !', 'C\'est exactement ça !', 'B']],
-      claque: [['Kouté sa !', 'Écoute ça !', 'P'], ['Panga !', 'Attention !', 'P'], ['Fout !', 'Oh là là !', 'K'], ['Mo manman !', 'Oh mon Dieu !', 'K'], ['Tchouboum !', 'Boum !', 'P']],
-      boude: [['Pa gen !', 'Il n\'y en a pas !', 'P'], ['Dévenn !', 'La malchance !', 'K'], ['Zen ké kròk...', 'C\'est difficile...', 'K'], ['Awa, sa pa posib !', 'Non, ce n\'est pas possible !', 'P']],
-      boudeToi: [['Zafè kò !', 'Tant pis !', 'K'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['Sa pa ka fè anyen.', 'Tant pis, ce n\'est rien.', 'K'], ['Kouraj !', 'Courage !', 'B'], ['Pa kòlè !', 'Ne te fâche pas !', 'P']],
-      passe: [['Awa !', 'Non !', 'P'], ['Pa mo !', 'Pas moi !', 'P'], ['Mo pa pouvé !', 'Je ne peux pas !', 'P'], ['Défann !', 'Pas question !', 'K'], ['Pòkò...', 'Pas encore...', 'K'], ['N\'a wè !', 'On verra bien !', 'K'], ['Janmen !', 'Jamais !', 'B'], ['Mo non pli !', 'Moi non plus !', 'P']],
-      dernier: [['Panga !', 'Attention !', 'P'], ['Talò !', 'Bientôt !', 'K'], ['Nou ké wè !', 'On verra bien !', 'K'], ['Antann mo !', 'Attends-moi !', 'B'], ['Pi ta !', 'À bientôt !', 'N']],
-      gagne: [['Nou gannyen !', 'On a gagné !', 'B', 'e'], ['Nou bay yé oun plich !', 'On leur a mis une raclée !', 'B', 'e'], ['Kawka !', 'Terminé, plus de discussion !', 'K'], ['Mo tchò kontan !', 'J\'ai le cœur content !', 'P'], ['Grémési !', 'Grand merci !', 'P']],
-      perd: [['A pa vrè !', 'C\'est pas vrai !', 'P'], ['Mo pa dakò !', 'Je ne suis pas d\'accord !', 'P'], ['Koté sa !', 'Tu parles !', 'K'], ['A ten !', 'Bien sûr, c\'est ça !', 'K'], ['Atchen !', 'Bien sûr, c\'est ça !', 'K'], ['Sa pa bon !', 'Ce n\'est pas bien !', 'B'], ['Mo las !', 'Je n\'en peux plus !', 'P'], ['Kò-a krazé !', 'Je suis à plat !', 'P'], ['A lavi-a ki konsa !', 'C\'est la vie !', 'B'], ['Vayan !', 'Fortiche !', 'B']],
-      cochon: [['Kochon ! Kochon !', 'Cochon ! Cochon !', 'J', 'd'], ['Latcho kochon !', 'Queue de cochon !', 'P', 'd']],
-      ami: [['Dakò !', 'D\'accord !', 'P'], ['Joli !', 'Joli !', 'B'], ['Mé li !', 'Le voilà !', 'B'], ['To byen travay !', 'Tu as bien travaillé !', 'B'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['Enren !', 'Oui !', 'P'], ['Mo osi !', 'Moi aussi !', 'P'], ['Pa gen problenm !', 'Pas de problème !', 'P']],
+      salut: [['A kouman to fika ?', 'Comment tu vas ?', 'P'], ['Ou a ou kaz !', 'Bienvenue !', 'N'], ['Mo la pyanm-pyanm !', 'Je suis en pleine forme !', 'P'], ['Vini !', 'Viens !', 'P'], ['Mézanmi, mo rivé !', 'Mes amis, je suis là !', 'S'], ['Mo rivé isi pou mo anmizé !', 'Je suis venu m\'amuser !', 'S']],
+      bat: [['Antann roun tibi !', 'Attends un peu !', 'P'], ['Véyé !', 'Surveille !', 'P'], ['Pa kouri ! Rété trankil !', 'Ne cours pas ! Reste tranquille !', 'B'], ['Mo ka fè vit !', 'Je fais vite !', 'B']],
+      bon: [['A tchika !', 'C\'est facile !', 'N'], ['A poko dilo pou mouyé mo !', 'Ce n\'est rien du tout !', 'N'], ['I ka fè cho !', 'Il fait chaud !', 'N'], ['Mo pa ka watch to !', 'Je ne te regarde même pas !', 'E'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['A sa menm !', 'C\'est exactement ça !', 'B'], ['Anyen pa ka jité mo !', 'Rien ne me fait tomber !', 'S'], ['A mo ki la !', 'C\'est moi qui suis là !', 'S'], ['Gadé sa mo ka di !', 'Écoute bien ce que je dis !', 'S'], ['Zòt jalou mo !', 'Vous êtes jaloux de moi !', 'S'], ['Bay mo lè pou mo pasé !', 'Laisse-moi passer !', 'S']],
+      claque: [['Kouté sa !', 'Écoute ça !', 'P'], ['Panga !', 'Attention !', 'P'], ['Tchouboum !', 'Boum !', 'P'], ['Kouté lavérité !', 'Écoute la vérité !', 'S'], ['Anyen pa ka jité mo !', 'Rien ne me fait tomber !', 'S'], ['A mo ki la !', 'C\'est moi qui suis là !', 'S']],
+      boude: [['Pa gen !', 'Il n\'y en a pas !', 'P'], ['Awa, sa pa posib !', 'Non, ce n\'est pas possible !', 'P'], ['Yé baré mo, yé vòlò mo !', 'Ils m\'ont bloqué, ils m\'ont volé !', 'S'], ['Mo pa lé krè !', 'Je ne veux pas le croire !', 'S']],
+      boudeToi: [['Kouraj !', 'Courage !', 'B'], ['Pa kòlè !', 'Ne te fâche pas !', 'P'], ['Mo pa mélé ké zòt !', 'Je ne me mêle pas à vous !', 'S'], ['Pran pasyans !', 'Prends patience !', 'S']],
+      passe: [['Awa !', 'Non !', 'P'], ['Pa mo !', 'Pas moi !', 'P'], ['Mo pa pouvé !', 'Je ne peux pas !', 'P'], ['Janmen !', 'Jamais !', 'B'], ['Mo non pli !', 'Moi non plus !', 'P'], ['Yé ka palé, mo pa ka réponn !', 'Ils parlent, je ne réponds pas !', 'S'], ['Mo pa mélé ké zòt !', 'Je ne me mêle pas à vous !', 'S']],
+      dernier: [['Panga !', 'Attention !', 'P'], ['Antann mo !', 'Attends-moi !', 'B'], ['Pi ta !', 'À bientôt !', 'N'], ['Bay mo lè pou mo pasé !', 'Laisse-moi passer !', 'S']],
+      gagne: [['Nou gannyen !', 'On a gagné !', 'B', 'e'], ['Nou bay yé oun plich !', 'On leur a mis une raclée !', 'B', 'e'], ['Mo tchò kontan !', 'J\'ai le cœur content !', 'P'], ['Grémési !', 'Grand merci !', 'P'], ['Tout mo zafè ranjé !', 'Toutes mes affaires sont réglées !', 'S'], ['Anyen pa ka jité mo !', 'Rien ne me fait tomber !', 'S']],
+      perd: [['A pa vrè !', 'C\'est pas vrai !', 'P'], ['Mo pa dakò !', 'Je ne suis pas d\'accord !', 'P'], ['Sa pa bon !', 'Ce n\'est pas bien !', 'B'], ['Mo las !', 'Je n\'en peux plus !', 'P'], ['Kò-a krazé !', 'Je suis à plat !', 'P'], ['A lavi-a ki konsa !', 'C\'est la vie !', 'B'], ['Vayan !', 'Fortiche !', 'B'], ['Sové mo, mézanmi !', 'Sauvez-moi, mes amis !', 'S'], ['Mo pa lé krè !', 'Je ne veux pas le croire !', 'S'], ['Mo tchò ka fè mo mal !', 'J\'ai mal au cœur !', 'S'], ['Mo ké toujou viré !', 'Je reviendrai toujours !', 'S'], ['Ès a vrè, ès a pa vrè ?', 'C\'est vrai ou c\'est pas vrai ?', 'S']],
+      cochon: [['Latcho kochon !', 'Queue de cochon !', 'P', 'd']],
+      ami: [['Dakò !', 'D\'accord !', 'P'], ['Joli !', 'Joli !', 'B'], ['Mé li !', 'Le voilà !', 'B'], ['To byen travay !', 'Tu as bien travaillé !', 'B'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['Enren !', 'Oui !', 'P'], ['Mo osi !', 'Moi aussi !', 'P'], ['Pa gen problenm !', 'Pas de problème !', 'P'], ['Pran kouraj, mo frè !', 'Courage, mon frère !', 'S'], ['To pa bizwen pyès koudmen !', 'T\'as besoin d\'aucun coup de main !', 'S']],
       nous: [['Nou gannyen !', 'On a gagné !', 'B'], ['Yé pédi !', 'Ils ont perdu !', 'B'], ['Félisitasyon !', 'Félicitations !', 'B'], ['Nou bay yé oun plich !', 'On leur a mis une raclée !', 'B']],
       reproche: [['A to ki fè nou pédi !', 'C\'est toi qui nous as fait perdre !', 'B'], ['Kouraj !', 'Courage !', 'B'], ['A pa anyen !', 'Ce n\'est rien !', 'B']],
       surge: [['Panga !', 'Attention !', 'P'], ['Véyé !', 'Surveille !', 'P'], ['Arété !', 'Arrêtez !', 'P']],
-      attente: [['Atchwèlman !', 'Maintenant !', 'K'], ['Pitché !', 'Accélère !', 'K'], ['A to pou jwé !', 'C\'est à toi de jouer !', 'P'], ['Pézé !', 'Accélère !', 'K'], ['Koumansé !', 'Commence !', 'P'], ['Kalkilé !', 'Calcule !', 'P'], ['A kilèr i fika ?', 'Quelle heure est-il ?', 'N'], ['Parsou-mouton !', 'Gros paresseux !', 'K']]
+      attente: [['A to pou jwé !', 'C\'est à toi de jouer !', 'P'], ['Koumansé !', 'Commence !', 'P'], ['Kalkilé !', 'Calcule !', 'P'], ['A kilèr i fika ?', 'Quelle heure est-il ?', 'N'], ['Lévé, pou nou alé !', 'Debout, on y va !', 'S'], ['Pran pasyans !', 'Prends patience !', 'S']]
     },
     adieu: [['A ounòt solèy !', 'À la prochaine !', 'P'], ['Maché byen !', 'Porte-toi bien !', 'N'], ['Nou wa wè !', 'On se reverra !', 'P'], ['A tanto !', 'À tout à l\'heure !', 'P'], ['Nou ké wè dimen bonmanten !', 'On se voit demain matin !', 'P']],
     krik: [['Krik !', 'Le conteur appelle.', 'P'], ['Krak !', 'Le public répond.', 'P'], ['Mésyékrik !', 'Le conteur appelle plus fort.', 'P'], ['Mésyékrak !', 'Le public répond plus fort.', 'P'], ['Aboubou !', 'Le conteur relance.', 'P'], ['Bya !', 'Le public est toujours là.', 'P']],
@@ -81,7 +81,7 @@ const KREYOL = {
       ['Mo tchenbé latchò oun bèf, li rélé bè ?', 'J\'ai attrapé la queue d\'un bœuf, il a crié bê ?', 'Laklòch', 'la cloche', 'T', 'Ça s\'entend de loin.', 'La corde est la queue du bœuf. On tire dessus, et la cloche répond.']
     ],
     gram: [['mo, to, li', 'je, tu, il ou elle'], ['nou, zòt, yé', 'nous, vous, ils ou elles'], ['Mo ka jwé', 'Je joue, je suis en train de jouer'], ['Mo ké jwé', 'Je jouerai'], ['Mo té ka jwé', 'Je jouais'], ['Mo pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Mo kart', 'Ma carte'], ['Kart-a, kart-ya', 'La carte, les cartes']],
-    recit: ['A ounòt solèy', 'Maché byen', 'Chikèt pa chikèt', 'Pa gen lékòl jodla !', 'Divan tanbou, galman pa la. Au pied du mur, plus d\'excuse.', '"Krik !"', '"Krak !"', 'Ou a ou kaz !', 'Ki nòv ?', 'Kawka !', '"A kouman to fika ?" Comment ça va ?', '"Panga !" Attention.', '"Masak masak ?"', '"Rété trankil !" Reste tranquille.', '"Panga a pa kapon." Prudent ne veut pas dire peureux.', '"Foumi pa mouri anba barik siwo." La fourmi ne meurt pas sous le baril de sirop.']
+    recit: ['A ounòt solèy', 'Maché byen', 'Chikèt pa chikèt', 'Pa gen lékòl jodla !', 'Divan tanbou, galman pa la. Au pied du mur, plus d\'excuse.', '"Krik !"', '"Krak !"', 'Ou a ou kaz !', 'Vini !', 'Arété !', '"A kouman to fika ?" Comment ça va ?', '"Panga !" Attention.', '"Masak masak ?"', '"Rété trankil !" Reste tranquille.', '"Panga a pa kapon." Prudent ne veut pas dire peureux.', '"Foumi pa mouri anba barik siwo." La fourmi ne meurt pas sous le baril de sirop.']
   },
   gp: {
     code: 'gcf-GP', nom: 'guadeloupéen', pays: 'Guadeloupe', de: 'de Guadeloupe',

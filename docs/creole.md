@@ -55,7 +55,7 @@ La langue par défaut. Elle a ses propres formes : "mo" pour je, "to" pour tu, "
 |---|---|
 | P | [Programme de créole guyanais, collège](https://www.education.gouv.fr/sites/default/files/document/annexe-13-programme-de-creole-guyanais-pour-les-classes-de-college-516449.pdf) et son [projet d'avril 2025](https://www.education.gouv.fr/sites/default/files/2025-04/projets-de-programmes-de-cr-ole-guyanais---coll-ge-439722.pdf), ministère de l'Éducation nationale. Il contient les mots du jeu, "a to pou jwè", "voyé dé" et "kawka" |
 | B | [Programme de créole, collège, bulletin officiel du 15 septembre 2011](https://www.education.gouv.fr/sites/default/files/document/BO_MEN_15-09-11_193994.pdf-289176.pdf), colonne Guyane. Il contient des formules "au cours d'un jeu" |
-| K | [Lexique français-créole de Kaseko](https://kaseko.fr/Creole/Lexique_francais_creole.html/) |
+| S | [Chants de Guyane](https://kaseko.fr/Chants/Graje/Chants_Graje.html) transcrits par Kaseko, 70 pages lues en entier. De Man Sérotte, Laëtitia Torvic, Valérie Joinville, Alexina Vélinon, Iliana Bannis, Émilie Sébéloué, Josy Masse, Jean-Luc Silo, Yves Cippe, Lova Jah, Les Lauriers Roses, et cinq phrases de chants traditionnels ou populaires. Phrases courtes, choisies par un joueur de Guyane |
 | N | [Petit lexique du créole guyanais](https://neferee.wordpress.com/2007/03/04/petit-lexique-du-creole-guyanais/), blog neferee |
 | W | [Créole guyanais](https://fr.wikipedia.org/wiki/Cr%C3%A9ole_guyanais), Wikipédia, liste des dolos |
 | C | "La Guyane des proverbes", Auxence Contout, cité par [Kaseko](https://kaseko.fr/Creole/Dolo/Dolo-kreol_Tanbou.html) |
@@ -67,7 +67,6 @@ La langue par défaut. Elle a ses propres formes : "mo" pour je, "to" pour tu, "
 | O | Kroukrou Péyi, magazine de créole de l'académie de Guyane, lu en entier : [n° 1](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-1-26091.pdf), [n° 2](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-2-26094.pdf), [n° 3](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-3-26097.pdf). Il donne aussi les personnages du carnaval, les douceurs et les rythmes cités dans les niveaux |
 | U | [Guyane Live](https://guyane-live.over-blog.com/article-28871507.html), blog, 2009, liste de dolos |
 | E | [Quel créole ?](https://la1ere.franceinfo.fr/guyane/journee-internationale-du-creole-quel-creole-644326.html), Guyane la 1ère, 2018, sur le parler des jeunes |
-| J | phrase composée pour le jeu |
 
 L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes scolaires quand elle existe.
 
@@ -139,9 +138,8 @@ La Martinique est la mieux documentée, grâce au dictionnaire de Raphaël Confi
 
 ## À relire
 
-- **Les phrases composées**, notées `'J'` dans `langues.js` : la grammaire suit les sources, l'usage à table reste à confirmer par quelqu'un qui parle la langue.
-- **Les dominos chantés de Guyane** : l'usage est attesté, un article de 2014 le décrit [place des Amandiers, à Cayenne](https://www.paperblog.fr/7264570/la-puissance-du-domino/), mais sans liste de formules. L'as et le trois viennent de devinettes guyanaises, les six autres sont composées pour le jeu.
+- **Les phrases composées**, notées `'J'` dans `langues.js` : il n'y en a plus en Guyane. En Guadeloupe et en Martinique, l'usage à table reste à confirmer par quelqu'un qui parle la langue.
+- **Les dominos chantés de Guyane** : l'usage est attesté, un article de 2014 le décrit [place des Amandiers, à Cayenne](https://www.paperblog.fr/7264570/la-puissance-du-domino/), mais sans liste de formules. L'as vient d'une devinette, le deux, le trois, le quatre et le cinq de chants guyanais. Le zéro, le six et le double six n'ont pas de formule : le jeu se tait. Les crier en posant un domino est un choix du jeu.
 - **Les dominos chantés des Antilles** : la source les donne pour toutes les Antilles, sans dire de quelle île vient chacune. La grammaire et l'orthographe ont été adaptées : "Cizann' ma femme" devient "Sizàn, fanm an mwen" en Guadeloupe et "Sizann, fanm-mwen" en Martinique.
 - **Les proverbes martiniquais notés S** : les accents ont été rétablis.
-- **"Séparé !" pour distribuer**, en Guyane : le lexique donne "couper en plusieurs parties égales". L'emploi aux cartes est supposé.
 - **Les expressions de ta table** : aucune source écrite ne rapporte ce qui se criait vraiment dans les cours de lycée. C'est la meilleure contribution possible.

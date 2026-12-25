@@ -6,7 +6,7 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date d
 
 - **Menus** : quatre onglets fixes en bas. Les réglages tiennent en sept lignes, la partie libre et la fiche montrent l'essentiel d'abord, et les niveaux se replient par période.
 - **Rangement** : visage, cartes et nappe passent du carnet aux réglages. Les dédicaces rejoignent la page de la classe.
-- **Créole guyanais** : des phrases du magazine Kroukrou Péyi et de Guyane la 1ère remplacent une partie des phrases composées pour le jeu.
+- **Créole guyanais** : 25 phrases viennent de chants de Guyane, dont ceux de Man Sérotte et de Laëtitia Torvic. Elles remplacent les phrases composées et celles d'un lexique.
 - **Créole d'aujourd'hui** : tout ce qui venait de textes ou de recueils d'autrefois est retiré, dans les répliques, les gros mots, les proverbes, les devinettes et les niveaux.
 - **Gros mots** : plus aucun juron composé. La Guyane n'en a plus, en attendant des mots vraiment guyanais.
 - **Créole sur les écrans** : un mot au-dessus des titres et sur les grands boutons, dans la langue choisie.

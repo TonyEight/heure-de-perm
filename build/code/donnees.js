@@ -82,7 +82,7 @@ const ANNEES = [
       N('Oral blanc', 'Salle 4', '9 h', 'belote', 2, ['stacy', 'naomie', 'fabrice'], BK(1000), { sansConseil: 1, but: 'large' }, 'Stacy interroge : "Pourquoi cette enchère ?" Personne pour te souffler, aujourd\'hui.'),
       N('Les marches du gymnase', 'Gymnase', '16 h', 'domino', 3, ['wesley', 'kadi', 'sergino'], DE, { ciel: 'soir', but: 'blanc' }, 'Kadi joue avec toi. "Panga a pa kapon." Prudent ne veut pas dire peureux. Elle lit la chaîne comme un courant.'),
       N('Commentaire composé', 'Cour', '12 h', 'chinois', 3, ['naomie', 'meilin', 'tou'], PC(5), { ciel: 'midi', coef: 2, but: 'large' }, 'Quatre heures d\'épreuve ce matin. Pour décompresser : trois cerveaux face à toi.'),
-      N('La grille de 17 heures', 'Loge du gardien', '17 h', 'domino', 3, ['edmond', 'wesley'], D3, { ciel: 'soir', coef: 3, but: 'cochon' }, '"Encore toi. Ki nòv ?" M. Edmond demande quoi de neuf, mais il a sorti les dominos avant que tu arrives.')]]
+      N('La grille de 17 heures', 'Loge du gardien', '17 h', 'domino', 3, ['edmond', 'wesley'], D3, { ciel: 'soir', coef: 3, but: 'cochon' }, '"Encore toi. Vini !" M. Edmond a sorti les dominos avant même que tu arrives.')]]
   ] },
   { nom: 'Terminale', sous: 'Ne rien oublier', periodes: [
     ['Septembre, les anciens', [
@@ -155,5 +155,5 @@ const DIT = {
   ami: ['Bien vu.', 'Je te suis.', 'On les tient.', 'Continue comme ça.', 'C\'est exactement ce que j\'attendais.'],
   attente: ['Tu joues ou tu révises ?', 'Le bac, c\'est en juin.', 'La sonnerie va gagner avant toi.', 'Je peux aller manger et revenir ?']
 };
-const SURGE_OK = ['"Kawka ! Silence, on travaille."', '"Hum. Ça révise, ici ?"', '"Quel silence. C\'est suspect."', '"Un cahier à l\'envers, intéressant."', '"Continuez. Je repasse."'];
+const SURGE_OK = ['"Arété ! Silence, on travaille."', '"Hum. Ça révise, ici ?"', '"Quel silence. C\'est suspect."', '"Un cahier à l\'envers, intéressant."', '"Continuez. Je repasse."'];
 const SURGE_NON = ['"Et ça, c\'est quoi ? Un manuel ?"', '"Confisqué. Comme les trente-neuf autres."', '"Un mot dans le carnet. Au stylo rouge."'];
