@@ -3,14 +3,14 @@
 // [créole, français, source, niveau]. Restent dehors : origine, couleur de peau, sexe, orientation, handicap et tout ce qui est sexuel. Règle et sources dans docs/creole.md.
 const JURONS = {
   gf: {
-    rage: [['Fanndjen !', 'Bon sang !', 'K', 1], ['Anfan-djen !', 'Bon sang !', 'K', 1], ['Mo manman latò !', 'Oh mon Dieu !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1], ['Fontdjenn !', 'Bordel !', 'K', 2], ['Fonngars !', 'Bordel !', 'K', 2], ['Kaka kochon, to pa wonté !', 'Merde de cochon, t\'as pas honte !', 'A', 2]],
-    boude: [['Yé ka foutan di nou !', 'Ils se foutent de nous !', 'S', 1], ['Fonngars !', 'Bordel !', 'K', 2]],
-    perd: [['A mantò to ka mantò !', 'Tu mens, menteur !', 'A', 1], ['Lésé mo trankil !', 'Fous-moi la paix !', 'A', 1], ['Kòkòdò !', 'Vaurien !', 'K', 1], ['Fonngars !', 'Bordel !', 'K', 2], ['Vòlò ! Koken !', 'Voleur ! Coquin !', 'S', 1]],
-    gagne: [['To pa fouti !', 'T\'en es pas foutu !', 'A', 1], ['Mach !', 'Dégage ! Ça se dit aux chiens.', 'K', 1], ['Mankanki !', 'Gringalet !', 'S', 1], ['Kaka poul !', 'Merde de poule !', 'A', 2]],
-    attente: [['Kapon !', 'Trouillard !', 'F', 1], ['Parsou !', 'Feignasse !', 'K', 1], ['Fenyan !', 'Fainéant !', 'S', 1], ['Salopri !', 'Saloperie !', 'A', 2]],
-    passe: [['Fokòl !', 'Va te faire voir !', 'F', 2], ['Manfou !', 'Je m\'en fous !', 'S', 1]],
-    boudeToi: [['Trèt !', 'Traître !', 'S', 1], ['Kaka poul !', 'Merde de poule !', 'A', 2]],
-    reproche: [['Malapri !', 'Mal élevé !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1], ['Fenyan !', 'Fainéant !', 'S', 1], ['Salopri !', 'Saloperie !', 'A', 2]]
+    rage: [['Fanndjen !', 'Bon sang !', 'K', 1], ['Anfan-djen !', 'Bon sang !', 'K', 1], ['Mo manman latò !', 'Oh mon Dieu !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1], ['Fontdjenn !', 'Bordel !', 'K', 2], ['Fonngars !', 'Bordel !', 'K', 2]],
+    boude: [['Fonngars !', 'Bordel !', 'K', 2], ['Fanndjen !', 'Bon sang !', 'K', 1]],
+    perd: [['Kòkòdò !', 'Vaurien !', 'K', 1], ['Fonngars !', 'Bordel !', 'K', 2]],
+    gagne: [['Mach !', 'Dégage ! Ça se dit aux chiens.', 'K', 1]],
+    attente: [['Kapon !', 'Trouillard !', 'F', 1], ['Parsou !', 'Feignasse !', 'K', 1]],
+    passe: [['Fokòl !', 'Va te faire voir !', 'F', 2], ['Malapri !', 'Mal élevé !', 'K', 1]],
+    boudeToi: [['Kapon !', 'Trouillard !', 'F', 1]],
+    reproche: [['Malapri !', 'Mal élevé !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1]]
   },
   gp: {
     rage: [['Tonnè !', 'Tonnerre !', 'P', 1], ['Tonnè di so !', 'Tonnerre du sort !', 'E', 1], ['Tonnè di dyé !', 'Tonnerre de Dieu !', 'E', 1], ['Anfandlapatri !', 'Salaud !', 'C', 2], ['Bonda manman\'w !', 'Va te faire foutre !', 'V', 2], ['Ay chyé !', 'Va chier !', 'A', 2]],
@@ -27,7 +27,7 @@ const JURONS = {
     boude: [['Akrétonnè !', 'Sacré tonnerre !', 'C', 1], ['Med !', 'Merde !', 'C', 2]],
     perd: [['Kouyonnad !', 'Conneries !', 'C', 1], ['Kotjen !', 'Tricheur !', 'C', 1], ['Fout lavi-a red !', 'Bon sang, que la vie est dure !', 'C', 1], ['Man fini chyé !', 'J\'ai perdu, je suis foutu !', 'C', 2], ['Isalop !', 'Salaud !', 'C', 2]],
     gagne: [['Bann ti fet-chat !', 'Bande de petits casse-pieds !', 'C', 1], ['Ou fini chyé !', 'T\'as perdu, t\'es foutu !', 'C', 2], ['Jennen mwen !', 'J\'emmerde tout le monde !', 'C', 2], ['Bann fet-chyé !', 'Bande d\'emmerdeurs !', 'C', 2]],
-    attente: [['Jwé, non !', 'Joue, bon sang !', 'C', 1], ['Sa ou ka fout fè a ?', 'Qu\'est-ce que tu fous ?', 'C', 1], ['Foukan !', 'Fous le camp !', 'M', 2]],
+    attente: [['Jwé, non !', 'Joue, bon sang !', 'C', 1], ['Sa ou ka fout fè a ?', 'Qu\'est-ce que tu fous ?', 'C', 1]],
     passe: [['Man fouben !', 'Je m\'en fous !', 'C', 1], ['Démèdé kò\'w !', 'Démerde-toi !', 'C', 1], ['Jennen mwen !', 'J\'emmerde tout le monde !', 'C', 2]],
     boudeToi: [['Kouyon !', 'Couillon !', 'C', 1], ['Bonda\'w miné !', 'T\'es foutu !', 'C', 2]],
     reproche: [['Mal-mouton !', 'Imbécile !', 'C', 1], ['Fout ou kouyon !', 'Qu\'est-ce que t\'es con !', 'C', 2], ['Pé djel-ou !', 'Ferme ta gueule !', 'C', 2]]

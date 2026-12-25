@@ -35,7 +35,7 @@ const ANNEES = [
       N('Le banc du fond', 'Préau', '10 h', 'domino', 0, ['fabrice', 'jordan'], D3, { but: 'cochon' }, 'Premier jour. Jordan sort une boîte de dominos de son sac comme on sort un trésor. "Annou jwé !" On joue.'),
       N('La place à côté de Naomie', 'Permanence', '11 h', 'belote', 0, ['fabrice', 'naomie', 'jordan'], BC(301), { but: 'dedans' }, 'Il manque quelqu\'un pour la belote. Naomie pousse une chaise du pied, sans lever les yeux.'),
       N('Mei-Lin distribue', 'Coursive', '10 h', 'chinois', 0, ['fabrice', 'meilin', 'jordan'], PC(3), { but: 'cinq' }, 'Treize cartes chacun. "Le 2 est la plus forte. Le reste, tu vas comprendre en perdant."'),
-      N('Premier cochon', 'Sous le manguier', '12 h', 'domino', 1, ['wesley', 'fabrice'], D3, { ciel: 'midi', but: 'cochon' }, 'Wesley annonce que quelqu\'un sera cochon avant la sonnerie. Il regarde surtout toi. "Véyé to kò !" Prends garde à toi.')]],
+      N('Premier cochon', 'Sous le manguier', '12 h', 'domino', 1, ['wesley', 'fabrice'], D3, { ciel: 'midi', but: 'cochon' }, 'Wesley annonce que quelqu\'un sera cochon avant la sonnerie. Il regarde surtout toi. "Panga !" Attention.')]],
     ['Octobre, prof absent', [
       N('Deux heures devant nous', 'Permanence', '9 h', 'belote', 0, ['jordan', 'naomie', 'stacy'], BC(501), { but: 'large' }, 'Le prof de maths est absent. La nouvelle fait le tour du bâtiment en onze secondes.'),
       N('Trois sur un banc', 'Coursive', '14 h', 'chinois', 0, ['meilin', 'fabrice'], { ...PC(3), joueurs: 3 }, { ciel: 'midi', but: 'cinq' }, 'Jordan est à l\'infirmerie. À trois, treize cartes dorment sur le banc. Celle que tu attends y est peut-être.'),
@@ -44,7 +44,7 @@ const ANNEES = [
     ['Novembre, grosse chaleur', [
       N('Le ventilateur en panne', 'Salle 12', '14 h', 'chinois', 1, ['jordan', 'meilin', 'stacy'], PC(4), { ciel: 'midi', but: 'seul' }, 'Trente-quatre degrés. Les cartes collent aux doigts, les 2 aussi.'),
       N('La table gravée', 'Préau', '10 h', 'domino', 1, ['wesley', 'sergino', 'jordan'], DE, { but: 'blanc' }, 'Sergino joue avec toi. "Chikèt pa chikèt", petit à petit. Puis il se tait et tapote le bois du doigt. À toi de comprendre.'),
-      N('Le surgé fait sa ronde', 'Permanence', '11 h', 'belote', 1, ['fabrice', 'naomie', 'wesley'], BC(501), { surge: 2, but: 'calme' }, 'On entend ses clés avant de le voir. "Fika trankil, tandé !" Reste tranquille. Et tout disparaît sous les cahiers.'),
+      N('Le surgé fait sa ronde', 'Permanence', '11 h', 'belote', 1, ['fabrice', 'naomie', 'wesley'], BC(501), { surge: 2, but: 'calme' }, 'On entend ses clés avant de le voir. "Rété trankil !" Reste tranquille. Et tout disparaît sous les cahiers.'),
       N('Veille de vacances', 'Salle 12', '16 h', 'chinois', 1, ['stacy', 'meilin', 'fabrice'], { ...PC(4), deuxCher: true }, { ciel: 'soir', but: 'large' }, 'Le prof a mis un film. Personne ne regarde le film. Mei-Lin ajoute une règle : garder un 2 trop longtemps, ça se paie.')]],
     ['Janvier, saison des galettes', [
       N('Rentrée sous la pluie', 'Préau', '7 h', 'domino', 1, ['sergino', 'wesley'], D3, { ciel: 'pluie', but: 'cochon' }, 'Ça tambourine sur les tôles. Si les trois joueurs marquent, la partie est chirée et on repart à zéro.'),
@@ -59,7 +59,7 @@ const ANNEES = [
   ] },
   { nom: 'Première', sous: 'Se faire un nom', periodes: [
     ['Septembre, nouvelles têtes', [
-      N('Ramboutans du lundi', 'Préau', '10 h', 'chinois', 1, ['rosangela', 'tou', 'meilin'], PC(4), { but: 'large' }, '"Koté to té fika ?" Où étais-tu passé ? Tou pose un sac de ramboutans au milieu, Rosângela pose un 2. Bienvenue en première.'),
+      N('Ramboutans du lundi', 'Préau', '10 h', 'chinois', 1, ['rosangela', 'tou', 'meilin'], PC(4), { but: 'large' }, '"A kouman to fika ?" Comment ça va ? Tou pose un sac de ramboutans au milieu, Rosângela pose un 2. Bienvenue en première.'),
       N('Annonce ton contrat', 'Permanence', '11 h', 'belote', 1, ['stacy', 'naomie', 'jordan'], BK(701), { but: 'dedans' }, 'Cette année, on joue la contrée. Tu dis combien, tu dis à quoi, et tu assumes.'),
       N('Quarante minutes de route', 'Bus scolaire', '6 h', 'domino', 2, ['kadi'], { joueurs: 2, pioche: true, chire: false }, { but: 'blanc' }, 'Deux places, un sac à dos pour table. Quand rien ne passe, on pioche. Dans les virages aussi.'),
       N('Un soir à l\'internat', 'Internat', '20 h', 'chinois', 2, ['tou', 'kadi'], { ...PC(4), joueurs: 3, toutes: true }, { ciel: 'nuit', surge: 1, but: 'cinq' }, '"Krik !" souffle une voix. "Krak !" répond le dortoir. À trois, on distribue tout le paquet. La lampe de poche tient entre deux livres.')]],
@@ -106,7 +106,7 @@ const ANNEES = [
       N('Le foyer ferme', 'Foyer', '17 h', 'domino', 3, ['sergino', 'wesley', 'tou'], DE, { ciel: 'soir', but: 'blanc' }, 'Wesley dans ton équipe, pour une fois. La table ne survivra pas.'),
       N('Révisions à la plage', 'Plage', '17 h', 'chinois', 3, ['fabrice', 'rosangela', 'meilin'], PC(5), { ciel: 'soir', but: 'cinq' }, 'Les cahiers servent de nappe. C\'est toujours ça de révisé.')]],
     ['Juin, le bac', [
-      N('Épreuve de domino', 'Loge du gardien', '8 h', 'domino', 4, ['edmond', 'wesley'], D3, { coef: 4, sansConseil: 1, but: 'cochon' }, 'M. Edmond a mis sa chemise du dimanche. "Ravèt pa ka gen rézon divan lapòt poulayé." Le cafard n\'a jamais raison devant la porte du poulailler.'),
+      N('Épreuve de domino', 'Loge du gardien', '8 h', 'domino', 4, ['edmond', 'wesley'], D3, { coef: 4, sansConseil: 1, but: 'cochon' }, 'M. Edmond a mis sa chemise du dimanche. "Foumi pa mouri anba barik siwo." La fourmi ne meurt pas sous le baril de sirop.'),
       N('Épreuve de poker chinois', 'Coursive', '14 h', 'chinois', 4, ['tou', 'meilin', 'naomie'], PC(6), { ciel: 'midi', coef: 4, sansConseil: 1, but: 'large' }, 'Mei-Lin distribue, comme au premier jour. Elle ne te dit plus que tu vas perdre.'),
       N('Épreuve de belote', 'Bureau du surgé', '17 h', 'belote', 4, ['blaise', 'naomie', 'georgette'], BA(1000), { ciel: 'soir', coef: 4, sansConseil: 1, but: 'dedans' }, 'Le surgé ferme la porte, puis sort un jeu usé de sa poche. Il en a confisqué quarante. Il savait jouer depuis le début.'),
       N('La dernière, pour la route', 'Sous le manguier', '18 h', 'domino', 2, ['wesley', 'naomie', 'meilin'], D4, { ciel: 'soir', final: 1, but: 'seul' }, 'Les résultats sont affichés. Plus rien à prouver. Une dernière, et cette fois personne ne regarde l\'heure. A ounòt solèy, à la prochaine.')]]
@@ -128,9 +128,9 @@ const APPRE = [
 ];
 
 const GRAVURES = [ // id, nom, condition écrite
-  ['oreille', 'Dòkò', 'Entendre trente phrases de créole guyanais'], ['dolo', 'Gangan', 'Réunir les 50 dolos de Guyane'], ['masak', 'Kanm !', 'Trouver les douze masak de Guyane'],
+  ['oreille', 'Dòkò', 'Entendre trente phrases de créole guyanais'], ['dolo', 'Gangan', 'Réunir les 32 dolos de Guyane'], ['masak', 'Kanm !', 'Trouver les neuf masak de Guyane'],
   ['oreille_gp', 'Woulo-bravo', 'Entendre trente phrases de créole guadeloupéen'], ['dolo_gp', 'Gwoka', 'Réunir les 50 pwovèb de Guadeloupe'], ['masak_gp', 'Bwa sèk', 'Trouver les douze tim tim de Guadeloupe'],
-  ['oreille_mq', 'Majò', 'Entendre trente phrases de créole martiniquais'], ['dolo_mq', 'Bèlè', 'Réunir les 50 pwoveb de Martinique'], ['masak_mq', 'Titim', 'Trouver les huit titim de Martinique'], ['trwa', 'Les trois tables', 'Réunir les 150 proverbes, en jouant dans les trois créoles'],
+  ['oreille_mq', 'Majò', 'Entendre trente phrases de créole martiniquais'], ['dolo_mq', 'Bèlè', 'Réunir les 21 pwoveb de Martinique'], ['masak_mq', 'Titim', 'Trouver les huit titim de Martinique'], ['trwa', 'Les trois tables', 'Réunir les 103 proverbes, en jouant dans les trois créoles'],
   ['premier', 'Ma première', 'Gagner une partie'], ['cochon1', 'Groin', 'Mettre ton premier cochon'], ['cochon10', 'La porcherie', 'Mettre dix cochons'], ['doublecochon', 'Deux d\'un coup', 'Mettre deux cochons dans la même partie'],
   ['cochonmoi', 'Beau joueur', 'Finir cochon toi-même'], ['bloque5', 'Serrurier', 'Gagner cinq manches bloquées'], ['chire', 'Chiré', 'Vivre une partie chirée'], ['claque', 'Table fendue', 'Claquer cinquante dominos'],
   ['capot', 'Capot', 'Prendre les huit plis à la belote'], ['belote5', 'Couple royal', 'Annoncer cinq fois belote et rebelote'], ['carre', 'Carré', 'Annoncer un carré'], ['dedans10', 'Dedans', 'Mettre dix fois l\'équipe d\'en face dedans'],
