@@ -21,7 +21,7 @@
 
 | Sujet | Choix |
 |---|---|
-| Livrable | un fichier `index.html` d'environ 540 Ko, polices et sons compris, 234 Ko une fois compressé |
+| Livrable | un fichier `index.html` d'environ 550 Ko, polices et sons compris, 240 Ko une fois compressé |
 | Langage | HTML, CSS et JavaScript sans bibliothèque ni étape de compilation |
 | Dessins | SVG écrits par le code : cartes, dominos, visages, décors, pictogrammes |
 | Sons | Web Audio : cartes et musique calculées, autres bruits montés à partir de sept secondes d'enregistrements |

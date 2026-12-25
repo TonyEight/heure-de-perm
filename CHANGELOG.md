@@ -2,6 +2,14 @@
 
 Les changements visibles, du plus récent au plus ancien. Le jeu porte sa date de construction en bas de l'écran "Réglages".
 
+## 2026-12-25
+
+- **Menus** : quatre onglets fixes en bas. Les réglages tiennent en sept lignes, la partie libre et la fiche montrent l'essentiel d'abord, et les niveaux se replient par période.
+- **Rangement** : visage, cartes et nappe passent du carnet aux réglages. Les dédicaces rejoignent la page de la classe.
+- **Créole guyanais** : des phrases du roman Atipa, du magazine Kroukrou Péyi et de Guyane la 1ère remplacent la plupart des phrases composées pour le jeu. 16 dolos et 4 masak de plus.
+- **Créole sur les écrans** : un mot au-dessus des titres et sur les grands boutons, dans la langue choisie.
+- **Niveaux** : personnages du carnaval, douceurs et rythmes de Guyane entrent dans l'histoire.
+
 ## 2026-12-24
 
 Première version complète.

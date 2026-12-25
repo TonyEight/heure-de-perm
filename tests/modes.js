@@ -9,7 +9,7 @@ async function mode(b, m) {
   await p.evaluate(() => { S.nom = 'Test'; S.inscrit = 1; rythme(3); S.r.donne = 3; S.lu = { domino: 1, belote: 1, chinoiscourse: 1, chinoistreize: 1 }; garde(); const l = lancePartie; lancePartie = c => { if (c.o.cible) c.o.cible = 151; if (c.o.donnes) c.o.donnes = 1; return l(c); }; }); let bilan = ''; // parties raccourcies
   if (m === 'jour') {
     await p.evaluate(() => vers('jour')); await p.click('#go'); const n = await fin(p), jours = await p.evaluate(() => JSON.stringify(S.jours)); bilan = `note ${n}, mémoire ${jours}`; if (jours === '{}') err.push('note du jour non gardée');
-    await p.evaluate(() => vers('reglages')); const txt = await p.evaluate(() => btoa(unescape(encodeURIComponent(JSON.stringify(S))))); await p.evaluate(() => { S = VIDE(); garde(); vers('reglages'); });
+    await p.evaluate(() => vers('reglages', 'partie')); const txt = await p.evaluate(() => btoa(unescape(encodeURIComponent(JSON.stringify(S))))); await p.evaluate(() => { S = VIDE(); garde(); vers('reglages', 'partie'); });
     await p.fill('#imp', 'nimporte quoi'); await p.click('#impb'); if (await p.evaluate(() => S.nom)) err.push('texte invalide accepté'); await p.fill('#imp', txt); await p.click('#impb'); if (await p.evaluate(() => JSON.stringify(S.jours)) !== jours) err.push('reprise de progression incomplète');
   } else {
     await p.evaluate(j => { S.tournoi = { jeu: j, force: 0, tour: 0, adv: j === 'chinois' ? [['tou', 'wesley', 'jordan'], ['meilin', 'kadi', 'tou'], ['edmond', 'georgette', 'blaise']] : [['tou', 'wesley'], ['meilin', 'kadi'], ['georgette', 'edmond']] }; garde(); vers('tournoi'); }, m); let k = 0;

@@ -6,6 +6,8 @@ Object.assign(PIC, {
   menu: '<circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/>',
   ecran: '<path d="M14 4H4v12h16v-4M9 20h6M18 2v7M15 6.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   copie: '<rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 5V3H4v13h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  bulle: '<path d="M4 4h16v12H11l-5 5v-5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 8.5h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  visage: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.8" cy="10" r="1.4"/><circle cx="15.2" cy="10" r="1.4"/><path d="M8 14.5q4 3.5 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   valide: '<path d="M4 12.5l5.5 5.5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>', croix: '<path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
 });
 const enSite = () => /^https?:$/.test(location.protocol) && window.top === window, pose = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches, aInstaller = () => enSite() && !pose();
@@ -32,13 +34,13 @@ async function installer() { // un seul geste si le navigateur le permet, les é
   SON.joue('clic'); const i = invite; if (!i) return guideInstall(); invite = null; try { await i.prompt(); } catch (e) { guideInstall(); }
 }
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; });
-addEventListener('appinstalled', () => { invite = null; S.pasInstall = 1; garde(); $('#invite')?.remove(); if (ecranActuel === 'reglages') VUES.reglages(); if (ecranActuel !== 'table') toast('C\'est installé. Cherche le pique bleu.', 4000); });
+addEventListener('appinstalled', () => { invite = null; S.pasInstall = 1; garde(); $('#invite')?.remove(); if (ecranActuel === 'reglages') VUES.reglages(sousR); if (ecranActuel !== 'table') toast('C\'est installé. Cherche le pique bleu.', 4000); });
 // l'invitation arrive après une première partie, et la croix la fait disparaître pour de bon
 const invitation = () => aInstaller() && aJoue() && !S.pasInstall ? `<div class="invite" id="invite"><img src="icone-192.png" alt=""><span><b>Installe le jeu</b><small>Marche sans réseau</small></span><button class="btn blanc petit" id="inst">Installer</button><button class="croix" id="pasinst" aria-label="Ne plus proposer">${pic('croix')}</button></div>` : '';
 function brancheInvitation() { if ($('#inst')) $('#inst').onclick = installer; if ($('#pasinst')) $('#pasinst').onclick = () => { S.pasInstall = 1; garde(); $('#invite').remove(); toast('D\'accord. C\'est toujours possible dans les réglages.', 3200); }; }
 /* Reprendre une progression copiée ailleurs */
 function reprendTexte(t) { let x = null; try { x = lit(decodeURIComponent(escape(atob(t.trim())))); } catch (e) {} if (!x) { toast('Ce texte n\'est pas une progression complète.'); return false; } S = x; S.cru = 0; garde(); habille(); SON.regle(); vers('accueil'); toast('Progression reprise.'); return true; }
 function feuilleReprise() {
-  feuille('<h2>J\'ai déjà une progression</h2><p>Sur l\'autre appareil, ou dans le navigateur, copie-la depuis les réglages, partie Sauvegarde. Ensuite, colle-la ici.</p><div class="actions"><button class="btn" id="colle">Coller ma progression</button></div><div id="mano" hidden><textarea id="imp" rows="3" aria-label="Texte de la progression" placeholder="Appuie longtemps ici, puis Coller"></textarea><div class="actions"><button class="btn" id="impb">Reprendre</button></div></div><div class="actions"><button class="btn blanc" data-ferme>Annuler</button></div>');
+  feuille('<h2>J\'ai déjà une progression</h2><p>Sur l\'autre appareil, ou dans le navigateur, copie-la depuis les réglages, partie Ma progression. Ensuite, colle-la ici.</p><div class="actions"><button class="btn" id="colle">Coller ma progression</button></div><div id="mano" hidden><textarea id="imp" rows="3" aria-label="Texte de la progression" placeholder="Appuie longtemps ici, puis Coller"></textarea><div class="actions"><button class="btn" id="impb">Reprendre</button></div></div><div class="actions"><button class="btn blanc" data-ferme>Annuler</button></div>');
   const main = () => { $('#mano').hidden = false; $('#colle').parentNode.hidden = true; $('#imp').focus(); }; $('#colle').onclick = async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) {} if (!t || !reprendTexte(t)) if ($('#mano')) main(); }; $('#impb').onclick = () => reprendTexte($('#imp').value);
 }

@@ -27,13 +27,13 @@ La grammaire suit les programmes officiels. Le possessif le montre bien : "mo ka
 - **Répliques** : les camarades parlent selon leur caractère, beaucoup pour Tatie Georgette et M. Edmond, rarement pour Fabrice, qui vient d'arriver. La traduction s'affiche en petit, sauf si le réglage "Traduire le créole" est coupé.
 - **Temps de lecture** : une bulle reste de 2,6 à 7 secondes selon sa longueur, une phrase à la fois. Les phrases de fin de manche s'affichent sur la feuille des scores, et la pause garde les quatre dernières.
 - **Devinettes** : un mode d'emploi avant, un indice à la demande, et l'explication de l'image après la réponse. Les indices et les explications sont écrits pour le jeu, les sources donnent seulement la question et la réponse.
-- **Boutons** : ils passent en créole avec le réglage "Presque tout".
+- **Écrans et boutons** : un mot de créole au-dessus de chaque titre et sur les grands boutons, avec le français en petit, à partir du réglage "Souvent".
 - **Domino** : claquer une pièce fait souvent crier la formule du chiffre qui reste à jouer, par les camarades comme par le joueur.
 - **Niveaux** : l'histoire se passe toujours dans un lycée de Guyane. Les phrases de créole glissées dans les textes et les dédicaces suivent la langue choisie.
 
 ## Les collections
 
-Chaque partie terminée donne un proverbe, pris dans la langue jouée. Il y en a 34 par territoire, donc 102 en tout : le palmarès complet demande de jouer dans les trois créoles.
+Chaque partie terminée donne un proverbe, pris dans la langue jouée. Il y en a 50 pour la Guyane et 34 pour chacun des deux autres territoires, donc 118 en tout : le palmarès complet demande de jouer dans les trois créoles.
 
 | Gravure | Guyane | Guadeloupe | Martinique |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Chaque partie terminée donne un proverbe, pris dans la langue jouée. Il y en a
 | Tous les proverbes | Gangan | Gwoka | Bèlè |
 | Toutes les devinettes | Kanm ! | Bwa sèk | Titim |
 
-Une dernière gravure, "Les trois tables", récompense les 102 proverbes. L'onglet "Créole" du carnet montre les trois collections et permet de changer de langue. Une sauvegarde d'avant les trois langues garde ses dolos dans la collection guyanaise.
+Une dernière gravure, "Les trois tables", récompense les 118 proverbes. L'onglet "Créole" du carnet montre les trois collections et permet de changer de langue. Une sauvegarde d'avant les trois langues garde ses dolos dans la collection guyanaise.
 
 ## Les langues et leurs sources
 
@@ -65,6 +65,10 @@ La langue par défaut. Elle a ses propres formes : "mo" pour je, "to" pour tu, "
 | G | [Dolos ou proverbes créoles](http://laguyane.unblog.fr/2009/02/14/dolos-ou-proverbes-creole/), blog guyancaravel, lu dans un extrait de moteur de recherche seulement |
 | T | [Dictionnaire des titim et sirandanes](https://www.potomitan.info/travaux/titim2.php), Potomitan, qui indique le territoire de chaque devinette |
 | F | [Français de Guyane](https://fr.wikipedia.org/wiki/Fran%C3%A7ais_de_Guyane), Wikipédia, liste de mots |
+| A | [Atipa](https://fr.wikisource.org/wiki/Atipa), Alfred Parépou, 1885, domaine public : le premier roman en créole, écrit et situé à Cayenne. Orthographe modernisée : "côté to té fica ?" devient "Koté to té fika ?". Le texte a été dépouillé par recherches et par une liste de ses phrases courtes, pas lu ligne à ligne |
+| O | Kroukrou Péyi, magazine de créole de l'académie de Guyane, lu en entier : [n° 1](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-1-26091.pdf), [n° 2](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-2-26094.pdf), [n° 3](https://www.ac-guyane.fr/sites/ac_guyane/files/2024-04/kroukrou-p-yi-n-3-26097.pdf). Il donne aussi les personnages du carnaval, les douceurs et les rythmes cités dans les niveaux |
+| U | [Guyane Live](https://guyane-live.over-blog.com/article-28871507.html), blog, 2009, liste de dolos |
+| E | [Quel créole ?](https://la1ere.franceinfo.fr/guyane/journee-internationale-du-creole-quel-creole-644326.html), Guyane la 1ère, 2018, sur le parler des jeunes |
 | J | phrase composée pour le jeu |
 
 L'orthographe varie d'une source à l'autre. Le jeu suit celle des programmes scolaires quand elle existe.
@@ -119,7 +123,14 @@ Ce qui reste dehors, même en vulgaire :
 - les insultes sur l'origine, la couleur de peau, le sexe, l'orientation ou le handicap, très présentes dans les listes trouvées en ligne ("makoumé", "tèbè", "kokobé", "bitak")
 - tout ce qui est sexuel, parce que plusieurs personnages sont lycéens. "Bonda manman'w" reste, pour son sens courant de "va te faire foutre". L'autre grande insulte sur la mère, plus crue, reste dehors
 
-La Martinique est la mieux documentée, grâce au dictionnaire de Raphaël Confiant. Pour la Guyane, seul le lexique de Kaseko donne des jurons, et une bonne partie des phrases vulgaires est composée. Deux livres font référence sans être lisibles en ligne : "Sé mo manman-la" d'Hector Poullet et Jude Duranty, et "Petits et gros jurons créoles" de Marlyne Dabrion.
+La Martinique est la mieux documentée, grâce au dictionnaire de Raphaël Confiant. Pour la Guyane, le lexique de Kaseko et Atipa donnent quelques jurons, et une bonne partie des phrases vulgaires reste composée. Atipa contient aussi des insultes racistes, laissées dehors. Deux livres font référence sans être lisibles en ligne : "Sé mo manman-la" d'Hector Poullet et Jude Duranty, et "Petits et gros jurons créoles" de Marlyne Dabrion.
+
+### Sources guyanaises cherchées et non lues
+
+- fermées aux lecteurs automatiques ou payantes : les thèses déposées sur HAL, le dictionnaire de Georges Barthèlemi
+- en panne ou en maintenance fin décembre 2026 : Montray Kréyòl, le site du laboratoire LGMEF, le blog laguyane.unblog.fr
+- réservées à un réseau privé : les études de l'IRD sur les créoles de Guyane
+- écartée : une page "30 expressions créoles" qui présente du guadeloupéen comme du guyanais
 
 ## Ajouter ou corriger une phrase
 
@@ -130,7 +141,8 @@ La Martinique est la mieux documentée, grâce au dictionnaire de Raphaël Confi
 ## À relire
 
 - **Les phrases composées**, notées `'J'` dans `langues.js` : la grammaire suit les sources, l'usage à table reste à confirmer par quelqu'un qui parle la langue.
-- **Les dominos chantés de Guyane** : l'usage est attesté, un article de 2014 le décrit [place des Amandiers, à Cayenne](https://www.paperblog.fr/7264570/la-puissance-du-domino/) : à chaque domino claqué, une rime ou un jeu de mots en créole sur le chiffre. Aucune liste écrite n'a été trouvée, donc les huit formules sont composées.
+- **Les dominos chantés de Guyane** : l'usage est attesté, un article de 2014 le décrit [place des Amandiers, à Cayenne](https://www.paperblog.fr/7264570/la-puissance-du-domino/), mais sans liste de formules. Les huit phrases viennent de textes guyanais où le chiffre apparaît : une devinette pour l'as et le trois, Atipa pour les autres. Les crier en posant un domino est un choix du jeu.
+- **Les phrases d'Atipa** : elles ont 140 ans. Certaines peuvent sonner vieux dans la bouche d'un lycéen, par exemple "konpè".
 - **Les dominos chantés des Antilles** : la source les donne pour toutes les Antilles, sans dire de quelle île vient chacune. La grammaire et l'orthographe ont été adaptées : "Cizann' ma femme" devient "Sizàn, fanm an mwen" en Guadeloupe et "Sizann, fanm-mwen" en Martinique.
 - **Les dolos guyanais notés G, H et L** : les sources H et L datent de 1885 et des années 1930. Leur orthographe a été modernisée. Le sens de "Piti moun ka kouri, yé pa savé séré" est une lecture du jeu.
 - **Les proverbes martiniquais notés H et S** : orthographe modernisée pour H, accents rétablis pour S. Le "ka" d'habitude a été ajouté à "Ti hach ka koupé gwo bwa" et à "Bon kok ka chanté adan tout poulayé".

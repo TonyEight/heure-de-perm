@@ -21,18 +21,25 @@
 
 | Code | Écran | Contenu |
 |---|---|---|
-| `accueil` | Accueil | reprendre, continuer l'année, jouer à l'un des trois jeux |
+| `accueil` | Jouer | reprendre ou continuer l'année, jouer à l'un des trois jeux, partie du jour, tournoi |
 | `inscription` | Fiche de rentrée | prénom facultatif et visage |
-| `agenda` | Agenda | les niveaux des trois années, avec leurs notes |
+| `agenda` | Mes niveaux | les niveaux des trois années, avec leurs notes, repliés par période |
 | `niveau` | Niveau | le lieu, les joueurs, la règle et le petit plus à tenter |
 | `table` | Table de jeu | la partie |
-| `libre` | Partie libre | tous les réglages de règles |
+| `libre` | Partie libre | l'essentiel d'abord, puis trois blocs repliés : règles de détail, joueurs, ambiance |
 | `tournoi` | Tournoi du foyer | trois tours, dans le jeu de ton choix |
 | `jour` | Partie du jour | la même donne toute la journée |
-| `carnet` | Carnet | bulletin, classe, créole, gravures, dédicaces, table |
+| `carnet` | Carnet | bulletin, classe et dédicaces, créole, gravures |
 | `regles` | Règles | une page par jeu |
-| `reglages` | Réglages | rythme, table, son, ambiance, sauvegarde |
+| `reglages` | Réglages | sept lignes qui disent où on en est, une page courte derrière chacune |
 | `epilogue` | Photo de classe | la fin de l'histoire |
+
+### Se déplacer
+
+- **Quatre onglets** restent en bas : Jouer, Règles, Carnet, Réglages.
+- **Les autres écrans** ont une flèche en haut à gauche. Elle remonte d'un cran, comme le bouton retour du téléphone.
+- **Une seule grande action par écran**, en jaune. Sur les pages longues, elle reste collée en bas.
+- **Le créole** donne un mot au-dessus des titres et sur les grands boutons, à partir du réglage "Souvent", qui est celui de départ.
 
 ## Les trois années
 
@@ -197,15 +204,15 @@ Les récompenses se gravent sur la table du fond.
 | Gravure | Condition |
 |---|---|
 | Dòkò | Entendre trente phrases de créole guyanais |
-| Gangan | Réunir les 34 dolos de Guyane |
-| Kanm ! | Trouver les huit masak de Guyane |
+| Gangan | Réunir les 50 dolos de Guyane |
+| Kanm ! | Trouver les douze masak de Guyane |
 | Woulo-bravo | Entendre trente phrases de créole guadeloupéen |
 | Gwoka | Réunir les 34 pwovèb de Guadeloupe |
 | Bwa sèk | Trouver les huit tim tim de Guadeloupe |
 | Majò | Entendre trente phrases de créole martiniquais |
 | Bèlè | Réunir les 34 pwoveb de Martinique |
 | Titim | Trouver les huit titim de Martinique |
-| Les trois tables | Réunir les 102 proverbes, en jouant dans les trois créoles |
+| Les trois tables | Réunir les 118 proverbes, en jouant dans les trois créoles |
 | Ma première | Gagner une partie |
 | Groin | Mettre ton premier cochon |
 | La porcherie | Mettre dix cochons |
@@ -237,6 +244,8 @@ Les récompenses se gravent sur la table du fond.
 
 ## Les réglages
 
+**Rythme**
+
 | Réglage | Choix |
 |---|---|
 | Rythme | posé, normal, rapide ou éclair, d'un seul geste |
@@ -245,34 +254,62 @@ Les récompenses se gravent sur la table du fond.
 | Réflexion des adversaires | sa vitesse, séparément |
 | Mouvement des cartes et des dominos | sa vitesse, séparément |
 | Pli laissé sur la table | sa durée, ou attendre un appui |
-| Griser ce qui ne se joue pas | oui ou non |
-| Jouer en un seul toucher | oui ou non |
-| Jouer seul quand il n'y a pas le choix | oui ou non : passer quand rien ne va, poser la dernière carte |
 | Enchaîner les donnes | oui ou non : la suivante part après cinq secondes |
-| Compter pour moi | atouts encore dehors, chiffres déjà posés, 2 qui restent |
-| Texte | normal ou grand |
-| Animations | comme l'appareil, toujours, aucune |
-| Couleurs des cartes | deux ou quatre couleurs |
-| Grande main sur téléphone | selon l'écran, une rangée, deux rangées |
-| Sens du jeu | vers la droite ou vers la gauche |
-| Force des claques | douce, normale, à fendre la table |
-| Mélange entre deux donnes | comme à table, juste coupé, bien battu, hasard pur |
-| Qui donne au poker chinois | le perdant, le gagnant, ou chacun son tour |
-| Battre et couper à mon tour | oui ou non |
-| Décor | automatique ou l'une des sept ambiances |
-| Musique | volume, coupée au départ |
-| Bruits de table | volume |
-| Tout couper | oui ou non |
-| Vibrations | oui ou non |
-| Bavardages | bavards, discrets, silence |
+
+**Créole et bavardages**
+
+| Réglage | Choix |
+|---|---|
 | Créole de la table | Guyane, Guadeloupe ou Martinique : phrases, devinettes, chiffres chantés et proverbes à réunir |
 | Créole à table | aucun, un peu, souvent, presque tout |
 | Traduire le créole | oui ou non |
+| Bavardages | bavards, discrets, silence |
 | Gros mots en créole | coupés, familier, vulgaire. [Réservé aux adultes](#les-gros-mots) |
+
+**Mon visage et ma table**
+
+| Réglage | Choix |
+|---|---|
+| Nappe | au choix |
+| Dos des cartes | au choix |
+| Dominos | au choix |
+| Décor | automatique ou l'une des sept ambiances |
+
+**Son et vibrations**
+
+| Réglage | Choix |
+|---|---|
+| Musique | volume, coupée au départ |
+| Bruits de table | volume |
+| Tout couper | oui ou non |
+| Force des claques | douce, normale, à fendre la table |
+| Vibrations | oui ou non |
+
+**Lecture et aides**
+
+| Réglage | Choix |
+|---|---|
+| Texte | normal ou grand |
+| Couleurs des cartes | deux ou quatre couleurs |
+| Grande main sur téléphone | selon l'écran, une rangée, deux rangées |
+| Animations | comme l'appareil, toujours, aucune |
+| Griser ce qui ne se joue pas | oui ou non |
+| Compter pour moi | atouts encore dehors, chiffres déjà posés, 2 qui restent |
+| Jouer en un seul toucher | oui ou non |
+| Jouer seul quand il n'y a pas le choix | oui ou non : passer quand rien ne va, poser la dernière carte |
+
+**Règles de la maison**
+
+| Réglage | Choix |
+|---|---|
+| Sens du jeu | vers la droite ou vers la gauche |
+| Qui donne au poker chinois | le perdant, le gagnant, ou chacun son tour |
+| Mélange entre deux donnes | comme à table, juste coupé, bien battu, hasard pur |
+| Battre et couper à mon tour | oui ou non |
 | Le surgé | fait ses rondes ou en réunion |
 | Temps pour cacher le jeu | normal ou long |
 
-La nappe, le dos des cartes et le bois des dominos se choisissent dans le carnet, onglet "Ma table". La progression se copie en texte pour changer d'appareil.
+"Mon visage et ma table" ouvre aussi la fiche du prénom et du visage. "Ma progression" copie la progression en texte pour changer d'appareil, la reprend, l'efface, et installe le jeu quand c'est possible.
 
 ### Les gros mots
 

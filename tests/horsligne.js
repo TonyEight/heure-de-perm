@@ -9,7 +9,7 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png',
   await p.goto(u + 'docs/page.html'); await p.waitForTimeout(300); // une page de documentation ne doit pas remplacer le jeu
   s.closeAllConnections(); await new Promise(ok => s.close(ok)); await c.setOffline(true);
   await p.goto(u); await p.waitForSelector('#an'); const nom = await p.evaluate(() => S.nom); const q = await c.newPage(); await q.goto(u + '?x=1'); await q.waitForSelector('#an');
-  await p.evaluate(() => vers('reglages')); if (!(await p.textContent('.ecran')).includes('Sur ton écran d\'accueil')) err.push('aide à l\'installation absente');
+  await p.evaluate(() => vers('reglages', 'partie')); if (!(await p.textContent('.ecran')).includes('Sur ton écran d\'accueil')) err.push('aide à l\'installation absente');
   // l'installation : l'invitation attend une première partie, le navigateur installe d'un geste s'il sait le faire, et la croix la retire
   const inv = () => p.evaluate(() => { vers('accueil'); return !!document.querySelector('#invite'); }), dit = (c, m) => { if (!c) err.push(m); };
   dit(!await inv(), 'invitation avant la première partie'); await p.evaluate(() => { S.st.domino = { j: 1, g: 1 }; S.notes = { 0: { n: 15, b: 0 } }; garde(); }); dit(await inv(), 'invitation absente');

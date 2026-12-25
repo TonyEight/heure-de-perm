@@ -3,10 +3,10 @@
 // [créole, français, source, niveau]. Restent dehors : origine, couleur de peau, sexe, orientation, handicap et tout ce qui est sexuel. Règle et sources dans docs/creole.md.
 const JURONS = {
   gf: {
-    rage: [['Fanndjen !', 'Bon sang !', 'K', 1], ['Anfan-djen !', 'Bon sang !', 'K', 1], ['Mo manman latò !', 'Oh mon Dieu !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1], ['Fontdjenn !', 'Bordel !', 'K', 2], ['Fonngars !', 'Bordel !', 'K', 2], ['Kaka !', 'Merde !', 'J', 2]],
+    rage: [['Fanndjen !', 'Bon sang !', 'K', 1], ['Anfan-djen !', 'Bon sang !', 'K', 1], ['Mo manman latò !', 'Oh mon Dieu !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1], ['Fontdjenn !', 'Bordel !', 'K', 2], ['Fonngars !', 'Bordel !', 'K', 2], ['Kaka kochon, to pa wonté !', 'Merde de cochon, t\'as pas honte !', 'A', 2]],
     boude: [['Fanndjen, gnanpwen !', 'Bon sang, y en a pas !', 'J', 1], ['Fonngars, mo pa gen !', 'Bordel, j\'en ai pas !', 'J', 2]],
-    perd: [['To sa roun mantò !', 'T\'es qu\'un menteur !', 'J', 1], ['Lésé mo trankil !', 'Fous-moi la paix !', 'J', 1], ['Kòkòdò !', 'Vaurien !', 'K', 1], ['Fonngars !', 'Bordel !', 'K', 2], ['Sa jwé-a a kaka !', 'Ce jeu, c\'est de la merde !', 'J', 2]],
-    gagne: [['Mo ka foutan di zòt !', 'Je me fous de vous !', 'J', 1], ['Mach !', 'Dégage ! Ça se dit aux chiens.', 'K', 1], ['Alé kaka !', 'Va chier !', 'J', 2]],
+    perd: [['A mantò to ka mantò !', 'Tu mens, menteur !', 'A', 1], ['Lésé mo trankil !', 'Fous-moi la paix !', 'A', 1], ['Kòkòdò !', 'Vaurien !', 'K', 1], ['Fonngars !', 'Bordel !', 'K', 2], ['Sa jwé-a a kaka !', 'Ce jeu, c\'est de la merde !', 'J', 2]],
+    gagne: [['Mo ka foutan di zòt !', 'Je me fous de vous !', 'J', 1], ['To pa fouti !', 'T\'en es pas foutu !', 'A', 1], ['Mach !', 'Dégage ! Ça se dit aux chiens.', 'K', 1], ['Alé kaka !', 'Va chier !', 'J', 2]],
     attente: [['Kapon !', 'Trouillard !', 'F', 1], ['Parsou !', 'Feignasse !', 'K', 1], ['To gen kaka-dlo ?', 'T\'as la chiasse ?', 'J', 2], ['Lévé to gogo !', 'Bouge ton cul !', 'J', 2]],
     passe: [['Mo ka foutan !', 'Je m\'en fous !', 'J', 1], ['Fokòl !', 'Va te faire voir !', 'F', 2], ['Mo gogo !', 'Mon cul !', 'J', 2]],
     boudeToi: [['Mo ka foutan di to !', 'Je me fous de toi !', 'J', 1], ['To andan kaka !', 'T\'es dans la merde !', 'J', 2]],

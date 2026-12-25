@@ -2,31 +2,33 @@
 // Chaque langue est un jeu complet, avec les mêmes rubriques. Une phrase d'une langue ne passe pas dans une autre.
 // palo, adieu, krik, chante : [créole, français, source, pour]. dolos : [créole, traduction, sens, source]. masak : [question, traduction, réponse, traduction, source, indice, explication]. Les lettres des sources sont expliquées dans docs/creole.md.
 // Pour : e en équipe seulement, s chacun pour soi seulement, k jeux de cartes seulement, d domino seulement.
+// ecrans : le mot créole posé sur chaque écran. appel : la formule des devinettes, une ou deux fois appel puis réponse.
 // chante : ce qu'on crie en claquant un domino, de zéro à six, puis le double six. recit : les phrases glissées dans les textes du jeu, dans le même ordre pour les trois langues.
 const KREYOL = {
   gf: {
     code: 'gcr', nom: 'guyanais', pays: 'Guyane', de: 'de Guyane',
-    dolo: ['dolo', 'dolos', 'un proverbe guyanais'], jeu: ['masak', 'masak'], appel: ['Masak masak ?', 'Kanm !'], trouve: 'Bidjoul !', rate: 'Awa !',
-    jou: 'Bonjou', swa: 'Bonswè', atoi: 'A to pou jwé !', jwe: 'Annou jwé !', koupe: 'Koupé !', lot: 'Séparé !', tann: 'Antann roun tibi !', pani: 'gnanpwen',
+    dolo: ['dolo', 'dolos', 'un proverbe guyanais'], jeu: ['masak', 'masak'], appel: ['Masak masak ?', 'Kanm !', 'Kini kini ?', 'Bwa sèk !'], trouve: 'Bidjoul !', rate: 'Awa !',
+    jou: 'Bonjou', swa: 'Bonswè', atoi: 'A to pou jwé !', jwe: 'Annou jwé !', koupe: 'Koupé !', lot: 'Séparé !', tann: 'Antann roun tibi !', pani: 'gnanpwen', sere: 'Séré !',
+    ecrans: { libre: 'Annou jwé !', agenda: 'Lékòl', jour: 'Jodla', tournoi: 'Kouraj !', regles: 'Kouté sa !', carnet: 'Gadé !', reglages: 'Antann roun tibi !', inscription: 'Kimoun mo ?' },
     grav: ['oreille', 'dolo', 'masak'],
     chif: ['zéro', 'roun', 'dé', 'trwa', 'kat', 'senk', 'sis'],
     chante: [
-      ['Zéro, gnanpwen anyen !', 'Zéro, il n\'y a rien !', 'J'], ['Roun solèy, jou-a lévé !', 'Un soleil, le jour se lève !', 'J'], ['Dé, to ké pléré !', 'Deux, tu vas pleurer !', 'J'], ['Trwa, to pa gen chwa !', 'Trois, tu n\'as pas le choix !', 'J'],
-      ['Kat, tig gen kat pat !', 'Quatre, le jaguar a quatre pattes !', 'J'], ['Senk dwèt, roun lanmen !', 'Cinq doigts, une main !', 'J'], ['Sis, mo pa ka glisé !', 'Six, je ne glisse pas !', 'J'], ['Gadé gro kochon-an !', 'Regarde le gros cochon !', 'J']
+      ['To pa gen anyen !', 'Tu n\'as rien !', 'A'], ['Roun kaz asou rounsèl poto !', 'Une case sur un seul poteau !', 'O'], ['Yé tout lédé pran ari !', 'Tous les deux ont éclaté de rire !', 'A'], ['Asou trwa montangn !', 'Sur trois montagnes !', 'R'],
+      ['Kat tanbouren ké dé ka !', 'Quatre tambourins et deux tambours !', 'A'], ['Senk té ka foulé !', 'Cinq tambours tenaient la cadence !', 'A'], ['Mo rété sis zan an Frans !', 'J\'ai passé six ans en France !', 'A'], ['Kochon kaz maron, konpè !', 'Cochon de case ensauvagé, l\'ami !', 'A']
     ],
     palo: {
-      salut: [['A kouman to fika ?', 'Comment tu vas ?', 'P'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['Ou a ou kaz !', 'Bienvenue !', 'N'], ['Vini !', 'Viens !', 'P'], ['Annou jwé !', 'Allons-y, on joue !', 'J'], ['Mo la pyanm-pyanm !', 'Je suis en pleine forme !', 'P']],
-      bat: [['Koupé !', 'Coupe !', 'K', 'k'], ['Séparé !', 'Partage, distribue !', 'K', 'k'], ['Antann roun tibi !', 'Attends un peu !', 'P'], ['Véyé !', 'Surveille !', 'P'], ['Pa kouri ! Rété trankil !', 'Ne cours pas ! Reste tranquille !', 'B'], ['Mo ka fè vit !', 'Je fais vite !', 'B']],
-      bon: [['A tchika !', 'C\'est facile !', 'N'], ['A poko dilo pou mouyé mo !', 'Ce n\'est rien du tout !', 'N'], ['I ka fè cho !', 'Il fait chaud !', 'N'], ['Bidjoul !', 'Joli !', 'K'], ['Mo ké renté to !', 'Je vais te battre à plate couture !', 'J', 's'], ['Tandé !', 'Tu vois !', 'K'], ['Gadé sa !', 'Regarde ça !', 'J'], ['Chwit !', 'Délicieux !', 'K'], ['Pran sa !', 'Prends ça !', 'J'], ['To pè ?', 'Tu as peur ?', 'J'], ['Pa gadé mo kart-ya !', 'Ne regarde pas mes cartes !', 'J', 'k'], ['Mo sa roun dòkò !', 'Je suis très fort !', 'J'], ['Mo ké gannyen !', 'Je vais gagner !', 'J', 's'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['A sa menm !', 'C\'est exactement ça !', 'B']],
+      salut: [['A kouman to fika ?', 'Comment tu vas ?', 'P'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['Ou a ou kaz !', 'Bienvenue !', 'N'], ['Koté to té fika ?', 'Où étais-tu passé ?', 'A'], ['Li gen oun syèk mo pa wè to !', 'Ça fait un siècle que je ne t\'ai pas vu !', 'A'], ['Mo kontan wè to !', 'Je suis content de te voir !', 'A'], ['Mé to, frè !', 'Te voilà, mon frère !', 'A'], ['Koté to soti ?', 'D\'où tu viens ?', 'A'], ['Mo la pyanm-pyanm !', 'Je suis en pleine forme !', 'P'], ['Vini !', 'Viens !', 'P']],
+      bat: [['Koupé !', 'Coupe !', 'K', 'k'], ['Séparé !', 'Partage, distribue !', 'K', 'k'], ['Antann roun tibi !', 'Attends un peu !', 'P'], ['Véyé !', 'Surveille !', 'P'], ['Pa kouri ! Rété trankil !', 'Ne cours pas ! Reste tranquille !', 'B'], ['Mo ka fè vit !', 'Je fais vite !', 'B'], ['Fika trankil, tandé !', 'Reste tranquille, compris !', 'A']],
+      bon: [['A tchika !', 'C\'est facile !', 'N'], ['A poko dilo pou mouyé mo !', 'Ce n\'est rien du tout !', 'N'], ['I ka fè cho !', 'Il fait chaud !', 'N'], ['Bidjoul !', 'Joli !', 'K'], ['To pa ké montré vyé makak !', 'On n\'apprend rien au vieux singe !', 'A'], ['Tandé !', 'Tu vois !', 'K'], ['Kin !', 'Tiens !', 'A'], ['Chwit !', 'Délicieux !', 'K'], ['To wè travay ?', 'Tu te rends compte ?', 'A'], ['Véyé to kò !', 'Prends garde à toi !', 'A'], ['Mo pa ka watch to !', 'Je ne te regarde même pas !', 'E'], ['A to ki ké poté kou !', 'C\'est toi qui vas prendre les coups !', 'A'], ['Kia ! Kia ! Kia !', 'Ha ! Ha ! Ha !', 'A'], ['Mo ké gannyen !', 'Je vais gagner !', 'J', 's'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['A sa menm !', 'C\'est exactement ça !', 'B']],
       claque: [['Kouté sa !', 'Écoute ça !', 'P'], ['Panga !', 'Attention !', 'P'], ['Fout !', 'Oh là là !', 'K'], ['Mo manman !', 'Oh mon Dieu !', 'K'], ['Tchouboum !', 'Boum !', 'P']],
-      boude: [['Gnanpwen !', 'Il n\'y en a pas !', 'K'], ['Dévenn !', 'La malchance !', 'K'], ['Mo pa gen !', 'Je n\'ai pas !', 'J'], ['Zen ké kròk...', 'C\'est difficile...', 'K'], ['Awa, sa pa posib !', 'Non, ce n\'est pas possible !', 'P']],
-      boudeToi: [['Zafè kò !', 'Tant pis !', 'K'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['To pa gen ?', 'Tu n\'as pas ?', 'J'], ['Sa pa ka fè anyen.', 'Tant pis, ce n\'est rien.', 'K'], ['Kouraj !', 'Courage !', 'B'], ['Pa kòlè !', 'Ne te fâche pas !', 'P']],
+      boude: [['Gnanpwen !', 'Il n\'y en a pas !', 'K'], ['Dévenn !', 'La malchance !', 'K'], ['Mo pa gen !', 'Je n\'ai pas !', 'A'], ['Zen ké kròk...', 'C\'est difficile...', 'K'], ['Awa, sa pa posib !', 'Non, ce n\'est pas possible !', 'P']],
+      boudeToi: [['Zafè kò !', 'Tant pis !', 'K'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['To pa gen anyen ?', 'Tu n\'as rien ?', 'A'], ['Sa pa ka fè anyen.', 'Tant pis, ce n\'est rien.', 'K'], ['Kouraj !', 'Courage !', 'B'], ['Pa kòlè !', 'Ne te fâche pas !', 'P']],
       passe: [['Awa !', 'Non !', 'P'], ['Pa mo !', 'Pas moi !', 'P'], ['Mo pa pouvé !', 'Je ne peux pas !', 'P'], ['Défann !', 'Pas question !', 'K'], ['Pòkò...', 'Pas encore...', 'K'], ['N\'a wè !', 'On verra bien !', 'K'], ['Janmen !', 'Jamais !', 'B'], ['Mo non pli !', 'Moi non plus !', 'P']],
       dernier: [['Panga !', 'Attention !', 'P'], ['Talò !', 'Bientôt !', 'K'], ['Nou ké wè !', 'On verra bien !', 'K'], ['Antann mo !', 'Attends-moi !', 'B'], ['Pi ta !', 'À bientôt !', 'N']],
-      gagne: [['Mo gannyen !', 'J\'ai gagné !', 'J', 's'], ['Nou gannyen !', 'On a gagné !', 'B', 'e'], ['Nou bay yé oun plich !', 'On leur a mis une raclée !', 'B', 'e'], ['Kawka !', 'Terminé, plus de discussion !', 'K'], ['Mo renté zòt !', 'Je vous ai battus à plate couture !', 'J', 's'], ['Mo tchò kontan !', 'J\'ai le cœur content !', 'P'], ['Grémési !', 'Grand merci !', 'P']],
+      gagne: [['Mo gannyen !', 'J\'ai gagné !', 'J', 's'], ['Nou gannyen !', 'On a gagné !', 'B', 'e'], ['Nou bay yé oun plich !', 'On leur a mis une raclée !', 'B', 'e'], ['Kawka !', 'Terminé, plus de discussion !', 'K'], ['Kia ! Kia ! Kia !', 'Ha ! Ha ! Ha !', 'A'], ['Mo tchò kontan !', 'J\'ai le cœur content !', 'P'], ['Grémési !', 'Grand merci !', 'P']],
       perd: [['A pa vrè !', 'C\'est pas vrai !', 'P'], ['Mo pa dakò !', 'Je ne suis pas d\'accord !', 'P'], ['Koté sa !', 'Tu parles !', 'K'], ['A ten !', 'Bien sûr, c\'est ça !', 'K'], ['Atchen !', 'Bien sûr, c\'est ça !', 'K'], ['Sa pa bon !', 'Ce n\'est pas bien !', 'B'], ['Mo las !', 'Je n\'en peux plus !', 'P'], ['Kò-a krazé !', 'Je suis à plat !', 'P'], ['A lavi-a ki konsa !', 'C\'est la vie !', 'B'], ['Vayan !', 'Fortiche !', 'B']],
-      cochon: [['Kochon ! Kochon !', 'Cochon ! Cochon !', 'J', 'd'], ['Kochon boukannen !', 'Cochon boucané !', 'J', 'd']],
-      ami: [['Dakò !', 'D\'accord !', 'P'], ['Joli !', 'Joli !', 'B'], ['Mé li !', 'Le voilà !', 'B'], ['To byen travay !', 'Tu as bien travaillé !', 'B'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['To gen rézon !', 'Tu as raison !', 'J'], ['Enren !', 'Oui !', 'P'], ['Mo osi !', 'Moi aussi !', 'P'], ['Pa gen problenm !', 'Pas de problème !', 'P']],
+      cochon: [['Kochon ! Kochon !', 'Cochon ! Cochon !', 'J', 'd'], ['Kochon kaz maron, konpè !', 'Cochon de case ensauvagé, l\'ami !', 'A', 'd'], ['Latcho kochon !', 'Queue de cochon !', 'P', 'd']],
+      ami: [['Dakò !', 'D\'accord !', 'P'], ['Joli !', 'Joli !', 'B'], ['Mé li !', 'Le voilà !', 'B'], ['To byen travay !', 'Tu as bien travaillé !', 'B'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['To rézon, konpè !', 'Tu as raison, mon vieux !', 'A'], ['Kouraj, frè !', 'Courage, mon frère !', 'A'], ['Enren !', 'Oui !', 'P'], ['Mo osi !', 'Moi aussi !', 'P'], ['Pa gen problenm !', 'Pas de problème !', 'P']],
       nous: [['Nou gannyen !', 'On a gagné !', 'B'], ['Yé pédi !', 'Ils ont perdu !', 'B'], ['Félisitasyon !', 'Félicitations !', 'B'], ['Nou bay yé oun plich !', 'On leur a mis une raclée !', 'B']],
       reproche: [['A to ki fè nou pédi !', 'C\'est toi qui nous as fait perdre !', 'B'], ['Kouraj !', 'Courage !', 'B'], ['A pa anyen !', 'Ce n\'est rien !', 'B']],
       surge: [['Panga !', 'Attention !', 'P'], ['Véyé !', 'Surveille !', 'P'], ['Arété !', 'Arrêtez !', 'P']],
@@ -36,23 +38,37 @@ const KREYOL = {
     krik: [['Krik !', 'Le conteur appelle.', 'P'], ['Krak !', 'Le public répond.', 'P'], ['Mésyékrik !', 'Le conteur appelle plus fort.', 'P'], ['Mésyékrak !', 'Le public répond plus fort.', 'P'], ['Aboubou !', 'Le conteur relance.', 'P'], ['Bya !', 'Le public est toujours là.', 'P']],
     dolos: [
       ['Tout jwé sa jwé, mé bwa la zòrè, sa pa jwé.', 'Tout jeu est un jeu, mais un bout de bois dans l\'oreille, ce n\'est pas jouer.', 'On peut rire de tout, sauf de ce qui fait mal.', 'H'],
+      ['Jwé byen ké makak, mé pa pilé so latcho.', 'Joue avec le singe, mais ne lui marche pas sur la queue.', 'On peut s\'amuser, il y a une limite à ne pas franchir.', 'U'],
+      ['Panga a pa kapon.', '"Attention" n\'est pas un poltron.', 'Être prudent, ce n\'est pas être peureux.', 'O'],
       ['A grenn douri ka plen sak douri.', 'C\'est grain par grain que le riz remplit le sac.', 'Petit à petit, on y arrive.', 'W'],
+      ['Tig vyé, so zong pa vyé.', 'Le jaguar est vieux, ses griffes ne le sont pas.', 'Méfie-toi des anciens.', 'A'],
+      ['Makak savé ki bwa yé ka monté ; yé pa ka monté wara.', 'Les singes savent à quel arbre ils grimpent ; ils ne montent pas à l\'awara.', 'On choisit bien à qui on s\'attaque. Ce palmier est couvert d\'épines.', 'A'],
       ['Roun lanmen lavé ròt.', 'Une main lave l\'autre.', 'Il faut s\'entraider.', 'W'],
       ['Roun chyen pa ka kouri dèyè dé zo.', 'Un chien ne court pas après deux os.', 'On ne court pas deux lièvres à la fois.', 'W'],
+      ['Ravèt pa ka gen rézon divan lapòt poulayé.', 'Le cafard n\'a jamais raison devant la porte du poulailler.', 'Le plus fort a toujours le dernier mot.', 'A'],
+      ['Tan alé pa ka rouviré.', 'Le temps parti ne revient pas.', 'Profite du moment.', 'O'],
       ['Sa ki la pou to dilo pa ka charyél.', 'Ce qui est là pour toi, l\'eau ne l\'emporte pas.', 'Ce qui doit arriver arrivera.', 'W'],
       ['Chyen pa ka fè chat.', 'Un chien ne fait pas de chat.', 'On tient de ses parents.', 'W'],
       ['Lò poul lévé asou dizé, a manjé i ka sasé.', 'Quand la poule a fini de couver, elle cherche à manger.', 'Tout travail mérite salaire.', 'W'],
+      ['Dan pa tchò.', 'Les dents ne sont pas le cœur.', 'Un sourire peut cacher autre chose.', 'A'],
+      ['Lò piti zozo lé volé, branch toujou kasé ké li.', 'Quand le petit oiseau veut voler, la branche casse toujours avec lui.', 'Débuter, c\'est tomber un peu.', 'A'],
       ['Tanbou ka fè gran son pas so andidan vid.', 'Le tambour fait grand bruit parce qu\'il est vide.', 'Qui se vante cache un manque.', 'C'],
       ['Divan tanbou, galman pa la.', 'Devant le tambour, pas de prétexte.', 'Au pied du mur, on montre ce qu\'on vaut.', 'C'],
       ['Tanbou lwen gen bèl son.', 'Le tambour lointain a un joli son.', 'Ce qu\'on n\'a pas paraît toujours mieux.', 'C'],
+      ['Miray gen zòrè.', 'Les murs ont des oreilles.', 'Parle moins fort, on t\'écoute.', 'A'],
+      ['Chyen pa la, tig pran péyi.', 'Le chien n\'est pas là, le jaguar a pris le pays.', 'Quand le gardien s\'absente, un autre commande.', 'A'],
       ['Dansé fini, tanbou toujou tro lou.', 'La danse finie, le tambour est toujours trop lourd.', 'Après la fête, il faut ranger.', 'C'],
       ['Tout tanbou pa gen bèl son.', 'Tous les tambours n\'ont pas un joli son.', 'Il faut se méfier des apparences.', 'C'],
       ['Tout tanbou pouvé chanjé di tibwa.', 'Tout tambour peut changer de baguettes.', 'Personne n\'est irremplaçable.', 'C'],
       ['To ka dansé lò tanbou ka bat.', 'Tu danses quand le tambour bat.', 'Chaque effet a sa cause.', 'C'],
       ['A ou menm ka bat ou tanbou, a ou menm ka dansé !', 'C\'est toi qui bats le tambour, et c\'est toi qui danses !', 'Celui qui pose la question donne aussi la réponse.', 'C'],
+      ['Aganman di : vitman bon, dousman bon.', 'Le caméléon dit : vite, c\'est bien, doucement, c\'est bien aussi.', 'Chaque chose a son rythme.', 'A'],
+      ['Poul pa gen dilo pou li bwè, kanna gen pou li lavé.', 'La poule n\'a pas d\'eau pour boire, le canard en a pour se laver.', 'Certains ont trop, d\'autres pas assez.', 'A'],
       ['Ti poul swiv ti kanna épi i néyé.', 'Le poussin a suivi le caneton et il s\'est noyé.', 'Suivre les autres peut coûter cher.', 'P'],
       ['Béf douvan bwè bon dilo.', 'Le bœuf de devant boit la bonne eau.', 'Les premiers arrivés sont les mieux servis.', 'G'],
       ['Tro présé pa fè jou louvri.', 'Être trop pressé ne fait pas lever le jour.', 'Rien ne sert de se précipiter.', 'G'],
+      ['Krapo pa janmen poté latcho.', 'Le crapaud n\'a jamais porté de queue.', 'N\'attends pas des gens ce qu\'ils n\'ont pas.', 'A'],
+      ['Lò gnanpwen chyen, chat ka lachas.', 'Quand il n\'y a pas de chien, c\'est le chat qui va à la chasse.', 'On fait avec ce qu\'on a.', 'A'],
       ['Gro gogo, a pa tanbou.', 'Un gros derrière n\'est pas un tambour.', 'Il ne faut pas se fier aux apparences.', 'C'],
       ['Ou pa ka lésé djòl tanbou pou bat la so gogo.', 'On ne laisse pas la peau du tambour pour frapper sur son derrière.', 'Il faut s\'adresser à la bonne personne.', 'C'],
       ['Sa ki andan tchò gnanm, a kouto oun so ki savé.', 'Ce qu\'il y a dans le cœur de l\'igname, seul le couteau le sait.', 'On ne connaît vraiment que ce qu\'on ouvre.', 'L'],
@@ -63,6 +79,8 @@ const KREYOL = {
       ['Sa tourt di laro bwa, a pa sa li di anba trap.', 'Ce que la tourterelle dit en haut de l\'arbre, elle ne le dit pas sous le piège.', 'On fait le fier tant qu\'il n\'y a pas de danger.', 'L'],
       ['Si koulèv oulé viv, li pa pronminen gran chimen.', 'Si la couleuvre veut vivre, elle ne se promène pas sur le grand chemin.', 'Pour durer, mieux vaut rester discret.', 'H'],
       ['Poul sasé pangnen, pangnen kouvri li.', 'La poule a cherché le panier, le panier l\'a recouverte.', 'Qui cherche les ennuis les trouve.', 'L'],
+      ['Anvan ou di oun moun i ka bwété, gadé si ou ka maché drèt.', 'Avant de dire à quelqu\'un qu\'il boite, regarde si tu marches droit.', 'Balaie d\'abord devant ta porte.', 'O'],
+      ['Foumi pa mouri anba barik siwo.', 'La fourmi ne meurt pas sous le tonneau de sirop.', 'On survit bien à ce qu\'on aime.', 'U'],
       ['Ago pa géri maleng.', 'Pardon ne guérit pas la plaie.', 'S\'excuser ne répare pas tout.', 'H'],
       ['Piti moun ka kouri, yé pa savé séré.', 'Les petits courent, ils ne savent pas se cacher.', 'Cacher son jeu, ça s\'apprend.', 'L'],
       ['Sa ki gadé gran bwa yé kòlè pa brilé yé.', 'Celui qui regarde la forêt avec des yeux en colère ne la brûle pas.', 'La colère seule ne change rien.', 'H'],
@@ -71,22 +89,27 @@ const KREYOL = {
       ['Gran kouté piti, piti kouté gran.', 'Les grands écoutent les petits, les petits écoutent les grands.', 'On apprend toujours des autres.', 'M']
     ],
     masak: [
+      ['Kisa ou ka mété asou tab, ou ka bat li, ou ka koupé l\', mé ou pa ka manjé l\' ?', 'Qu\'est-ce que tu mets sur la table, que tu bats, que tu coupes, mais que tu ne manges pas ?', 'Kart', 'les cartes', 'O', 'Tu en as sûrement en main.', 'On met le paquet sur la table, on le bat, on le coupe. Le reste du repas attendra la sonnerie.'],
       ['Ti koulan anba pon ?', 'Un petit courant sous un pont ?', 'Lang', 'la langue', 'Q', 'C\'est dans ton visage.', 'Le palais fait le pont, la salive fait le courant. Dessous, la langue n\'arrête pas de bouger.'],
       ['Mo ka sabré divan, dèyè ka bouché ?', 'Je coupe devant, ça se referme derrière ?', 'Zégwi ké fil', 'l\'aiguille et le fil', 'R', 'On s\'en sert à la maison, avec patience.', 'L\'aiguille ouvre le tissu comme un sabre ouvre la brousse, et le fil referme derrière elle.'],
       ['Mo isi, mo laba ?', 'Je suis ici, je suis là-bas ?', 'Wéy', 'l\'œil', 'Q', 'C\'est dans ton visage.', 'Tu restes assis à ta place, et ton regard est déjà au bout de la cour.'],
+      ['Dilo dibout ?', 'De l\'eau debout ?', 'Kann', 'la canne à sucre', 'A', 'Ça pousse dans un champ.', 'La canne se dresse toute droite, et elle est pleine de jus.'],
       ['Pou mo tchenbé dibout, fodré mo vant plen ?', 'Pour tenir debout, il me faut le ventre plein ?', 'Sak', 'le sac', 'R', 'On le prend pour aller au marché.', 'Vide, il s\'écroule. Rempli, il tient debout tout seul.'],
       ['Dilo monté morn ?', 'De l\'eau qui a grimpé la colline ?', 'Koko', 'la noix de coco', 'Q', 'Ça se boit bien frais.', 'L\'eau est tout en haut du cocotier, dans la noix, sans que personne l\'ait portée.'],
       ['Mo monté mo kaz ké roun sèl poto ?', 'J\'ai monté ma case avec un seul poteau ?', 'Parasol', 'le parasol', 'T', 'On l\'ouvre quand le soleil tape.', 'Le manche est le seul poteau de la case, et la toile fait le toit.'],
+      ['Djòl an djòl ?', 'Gueule contre gueule ?', 'Chyen ké chodyè', 'le chien et la marmite', 'A', 'Ça se passe à la cuisine, quand personne ne surveille.', 'Le chien met la gueule dans la marmite pour la lécher, et la marmite a une grande gueule elle aussi.'],
       ['Roun ranmyé ka chanté asou trwa montangn ?', 'Un ramier chante sur trois montagnes ?', 'Chodyè', 'la marmite', 'R', 'Ça se passe à la cuisine.', 'Les trois montagnes sont les pierres du feu. Quand la marmite bout dessus, elle chante comme le ramier.'],
+      ['Manman gro lakaz, li ka akouché danbwa ?', 'La mère est enceinte à la maison, elle accouche dans la forêt ?', 'Fizi', 'le fusil', 'A', 'Le chasseur l\'emporte avec lui.', 'On le charge à la maison, le coup part dans la forêt.'],
       ['Mo tchenbé latchò oun bèf, li rélé bè ?', 'J\'ai attrapé la queue d\'un bœuf, il a crié bê ?', 'Laklòch', 'la cloche', 'T', 'Ça s\'entend de loin.', 'La corde est la queue du bœuf. On tire dessus, et la cloche répond.']
     ],
     gram: [['mo, to, li', 'je, tu, il ou elle'], ['nou, zòt, yé', 'nous, vous, ils ou elles'], ['Mo ka jwé', 'Je joue, je suis en train de jouer'], ['Mo ké jwé', 'Je jouerai'], ['Mo té ka jwé', 'Je jouais'], ['Mo pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Mo kart', 'Ma carte'], ['Kart-a, kart-ya', 'La carte, les cartes']],
-    recit: ['A ounòt solèy', 'Maché byen', 'Chikèt pa chikèt', 'Gnanpwen lékòl jodla !', 'Divan tanbou, galman pa la. Au pied du mur, plus d\'excuse.', '"Krik !"', '"Krak !"', 'Ou a ou kaz !', 'Ki nòv ?', 'Kawka !']
+    recit: ['A ounòt solèy', 'Maché byen', 'Chikèt pa chikèt', 'Gnanpwen lékòl jodla !', 'Divan tanbou, galman pa la. Au pied du mur, plus d\'excuse.', '"Krik !"', '"Krak !"', 'Ou a ou kaz !', 'Ki nòv ?', 'Kawka !', '"Koté to té fika ?" Où étais-tu passé ?', '"Véyé to kò !" Prends garde à toi.', '"Masak masak ?"', '"Fika trankil, tandé !" Reste tranquille.', '"Panga a pa kapon." Prudent ne veut pas dire peureux.', '"Ravèt pa ka gen rézon divan lapòt poulayé." Le cafard n\'a jamais raison devant la porte du poulailler.']
   },
   gp: {
     code: 'gcf-GP', nom: 'guadeloupéen', pays: 'Guadeloupe', de: 'de Guadeloupe',
     dolo: ['pwovèb', 'pwovèb', 'un proverbe guadeloupéen'], jeu: ['tim tim', 'tim tim'], appel: ['Tim tim ?', 'Bwa sèk !'], trouve: 'Woulo-bravo !', rate: 'Awa !',
-    jou: 'Bonjou', swa: 'Bonswa', atoi: 'Sé tou a-w !', jwe: 'Annou jwé !', koupe: 'Koupé !', lot: 'On dòt !', tann: 'Atann tibwen !', pani: 'pa ni',
+    jou: 'Bonjou', swa: 'Bonswa', atoi: 'Sé tou a-w !', jwe: 'Annou jwé !', koupe: 'Koupé !', lot: 'On dòt !', tann: 'Atann tibwen !', pani: 'pa ni', sere: 'Séré !',
+    ecrans: { libre: 'Annou jwé !', agenda: 'Lékòl', jour: 'Jòdijou', tournoi: 'Kenbé fò !', regles: 'Kouté !', carnet: 'Gadé !', reglages: 'Atann tibwen !', inscription: 'Kimoun ?' },
     grav: ['oreille_gp', 'dolo_gp', 'masak_gp'],
     chif: ['zéwo', 'yonn', 'dé', 'twa', 'kat', 'senk', 'sis'],
     chante: [
@@ -160,12 +183,13 @@ const KREYOL = {
       ['Ki bèt ka désann anba tè é ka viré monté ?', 'Quelle bête descend sous la terre et remonte ?', 'Krab', 'le crabe', 'T', 'On le cuisine à Pâques.', 'Le crabe de terre descend au fond de son trou, puis il remonte.']
     ],
     gram: [['an, ou, i', 'je, tu, il ou elle'], ['nou, zòt, yo', 'nous, vous, ils ou elles'], ['An ka jwé', 'Je joue, je suis en train de jouer'], ['An ké jwé', 'Je jouerai'], ['An té ka jwé', 'Je jouais'], ['An pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Kat an mwen', 'Ma carte'], ['Kat-la, sé kat-la', 'La carte, les cartes']],
-    recit: ['Adan on dòt solèy', 'Kenbé fò', 'Sé gren diri ka fè sak diri', 'Pa ni lékòl jòdijou !', 'Anni pran douvan avan douvan pran-w. Prends les devants, sinon c\'est toi qui es pris.', '"Yékrik !"', '"Yékrak !"', 'Bonvini !', 'Ki nouvèl ?', 'Pé la !']
+    recit: ['Adan on dòt solèy', 'Kenbé fò', 'Sé gren diri ka fè sak diri', 'Pa ni lékòl jòdijou !', 'Anni pran douvan avan douvan pran-w. Prends les devants, sinon c\'est toi qui es pris.', '"Yékrik !"', '"Yékrak !"', 'Bonvini !', 'Ki nouvèl ?', 'Pé la !', '"Ka ou fè ?" Comment ça va ?', '"Pangad !" Attention.', '"Tim tim ?"', '"Rété-w la !" Reste là.', '"Malè pa ni klaksòn." Le malheur ne prévient pas.', '"Ravèt pa ni rézon douvan poul." Le cafard n\'a pas raison devant la poule.']
   },
   mq: {
     code: 'gcf-MQ', nom: 'martiniquais', pays: 'Martinique', de: 'de Martinique',
     dolo: ['pwoveb', 'pwoveb', 'un proverbe martiniquais'], jeu: ['titim', 'titim'], appel: ['Titim ?', 'Bwa sek !'], trouve: 'Bel pasaj !', rate: 'Awa !',
-    jou: 'Bonjou', swa: 'Bonswè', atoi: 'Sé tou\'w !', jwe: 'Annou jwé !', koupe: 'Koupé !', lot: 'An lot !', tann: 'Atann tibren !', pani: 'pa ni',
+    jou: 'Bonjou', swa: 'Bonswè', atoi: 'Sé tou\'w !', jwe: 'Annou jwé !', koupe: 'Koupé !', lot: 'An lot !', tann: 'Atann tibren !', pani: 'pa ni', sere: 'Séré !',
+    ecrans: { libre: 'Annou jwé !', agenda: 'Lékol', jour: 'Jòdi-jou', tournoi: 'Tjenbé red !', regles: 'Kouté mwen !', carnet: 'Gadé sa !', reglages: 'Atann tibren !', inscription: 'Ki moun ?' },
     grav: ['oreille_mq', 'dolo_mq', 'masak_mq'],
     chif: ['zéwo', 'yonn', 'dé', 'twa', 'kat', 'senk', 'sis'],
     chante: [
@@ -239,6 +263,6 @@ const KREYOL = {
       ['Bondié ba mwen an lajan, mwen pa sa konté\'y ?', 'Le Bon Dieu m\'a donné de l\'argent que je ne peux pas compter ?', 'Zétwel', 'les étoiles', 'T', 'Lève la tête, la nuit.', 'Elles brillent comme des pièces, et personne n\'a fini de les compter.']
     ],
     gram: [['man ou mwen, ou, i', 'je, tu, il ou elle'], ['nou, zot, yo', 'nous, vous, ils ou elles'], ['Man ka jwé', 'Je joue, je suis en train de jouer'], ['Man ké jwé', 'Je jouerai'], ['Man té ka jwé', 'Je jouais'], ['Man pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Kat-mwen', 'Ma carte'], ['Kat-la, sé kat-la', 'La carte, les cartes']],
-    recit: ['An lot soley', 'Tjenbé red', 'Ti hach ka koupé gwo bwa', 'Pa ni lékol jòdi-jou !', 'Jwé épi chat, ou ké trapé kout pat. Qui joue avec le chat prend un coup de patte.', '"Yékrik !"', '"Yékrak !"', 'Bel bonjou !', 'Ki nouvel ?', 'Pé la !']
+    recit: ['An lot soley', 'Tjenbé red', 'Ti hach ka koupé gwo bwa', 'Pa ni lékol jòdi-jou !', 'Jwé épi chat, ou ké trapé kout pat. Qui joue avec le chat prend un coup de patte.', '"Yékrik !"', '"Yékrak !"', 'Bel bonjou !', 'Ki nouvel ?', 'Pé la !', '"Sa ou fè ?" Comment ça va ?', '"Pran gad !" Attention.', '"Titim ?"', '"Pran pasians !" Prends patience.', '"Débouya pa péché." Se débrouiller n\'est pas un crime.', '"Ravet pa janmen ni rézon douvan poul." Le cafard n\'a jamais raison devant la poule.']
   }
 };
