@@ -4,6 +4,10 @@ Les changements visibles, du plus récent au plus ancien. Le jeu porte son numé
 
 ## 2026-12-25
 
+- **Annonces de la contrée visibles** : la dernière annonce de chacun reste sous son nom. Toutes celles de la donne se relisent en touchant le tableau du haut, même pendant les plis.
+- **Qui a coinché** : son nom s'affiche avec le contrat et sous son visage.
+- **Seul coup joué d'office** : le jeu le propose une fois, après trois coups sans choix.
+- **Nouveautés annoncées** : la ligne "Nouvelle version" dit ce qui vient de changer.
 - **Son** : à zéro, la musique se tait vraiment. Les airs de fin de partie suivent maintenant son volume, et la pluie a le sien, coupé au départ. Ces deux sons passaient par le volume des bruits de table.
 - **Belote et contrée** : avant le choix de l'atout, on voit qui donne et qui sort en premier. Pendant les plis, le contrat, l'atout et le nom de qui a pris restent affichés, à la couleur de l'équipe. "Dernier pli" dit aussi qui l'a remporté.
 - **Jouer d'office le seul coup possible** : un réglage, coupé au départ, valable dans tous les jeux et modifiable en pleine partie. Il remplace "Jouer seul quand il n'y a pas le choix", limité à la dernière carte et aux tours passés.

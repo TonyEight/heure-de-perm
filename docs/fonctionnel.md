@@ -29,7 +29,7 @@
 | `libre` | Partie libre | l'essentiel d'abord, puis trois blocs repliés : règles de détail, joueurs, ambiance |
 | `tournoi` | Tournoi du foyer | trois tours, dans le jeu de ton choix |
 | `jour` | Partie du jour | la même donne toute la journée |
-| `carnet` | Carnet | bulletin, classe et dédicaces, créole, gravures |
+| `carnet` | Carnet | bulletin avec les parties jouées et gagnées à chaque jeu, classe et dédicaces, créole, gravures |
 | `regles` | Règles | une page par jeu |
 | `reglages` | Réglages | sept lignes qui disent où on en est, une page courte derrière chacune. Le numéro de version est en bas |
 | `epilogue` | Photo de classe | la fin de l'histoire |
@@ -161,8 +161,8 @@ La partie du jour utilise le hasard pur : les donnes sont les mêmes pour tout l
 | Moment | Ce qu'on voit |
 |---|---|
 | Avant que l'atout soit choisi | le donneur, et qui sort en premier : dans le tableau du haut, au milieu de la table et sous les noms |
-| Pendant les annonces | le contrat à battre et qui l'a annoncé |
-| Pendant les plis | en haut à droite de la table, le contrat, l'atout et qui a pris, en vert pour ton équipe et en rouge pour l'autre. Le même contrat est inscrit sous le nom du joueur |
+| Pendant les annonces | le contrat à battre et qui l'a annoncé. La dernière annonce de chacun reste sous son nom |
+| Pendant les plis | en haut à droite de la table, le contrat, l'atout et qui a pris, en vert pour ton équipe et en rouge pour l'autre. Le même contrat est inscrit sous le nom du joueur. S'il est coinché, on voit par qui. Toutes les annonces de la donne se relisent en touchant le tableau du haut |
 | Après un pli | "Dernier pli" montre les quatre cartes, qui les a jouées et qui les a remportées. Les plis d'avant ne se revoient pas |
 
 
@@ -307,7 +307,7 @@ Les récompenses se gravent sur la table du fond.
 | Griser ce qui ne se joue pas | oui ou non |
 | Compter pour moi | atouts encore dehors, chiffres déjà posés, 2 qui restent |
 | Jouer en un seul toucher | oui ou non |
-| Jouer d'office le seul coup possible | oui ou non, coupé au départ : la seule carte ou le seul domino permis part sans attendre, et on passe quand rien ne va. Se règle aussi en pleine partie |
+| Jouer d'office le seul coup possible | oui ou non, coupé au départ : la seule carte ou le seul domino permis part sans attendre, et on passe quand rien ne va. Se règle aussi en pleine partie. Après trois coups sans choix, le jeu le propose une seule fois |
 
 **Règles de la maison**
 
@@ -354,7 +354,7 @@ Après une première partie, l'accueil propose d'installer le jeu. Une croix ret
 
 ### Mettre le jeu à jour
 
-Sur le site ou une fois installé, le jeu cherche une nouvelle version quand on arrive sur l'accueil ou qu'on y revient, au plus toutes les dix minutes et jamais pendant une partie. Il l'annonce sur l'accueil et dans les réglages. "Mettre à jour" l'applique tout de suite, en gardant la progression et la partie en cours. En bas des réglages, "Chercher une mise à jour" lance la vérification à la demande.
+Sur le site ou une fois installé, le jeu cherche une nouvelle version quand on arrive sur l'accueil ou qu'on y revient, au plus toutes les dix minutes et jamais pendant une partie. Il l'annonce sur l'accueil et dans les réglages, avec les derniers changements. "Mettre à jour" l'applique tout de suite, en gardant la progression et la partie en cours. En bas des réglages, "Chercher une mise à jour" lance la vérification à la demande.
 
 ## Règles retenues et variantes
 

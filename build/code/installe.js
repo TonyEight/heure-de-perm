@@ -46,16 +46,16 @@ function feuilleReprise() {
 }
 
 /* ---------- Mise à jour ---------- */
-const VERSION = '__VERSION__'; let nouvelle = '', vueMaj = 0;
+const VERSION = '__VERSION__'; let nouvelle = '', apports = '', vueMaj = 0;
 const plusRecente = (a, b) => { const [x, y] = [a, b].map(v => v.split('.').map(Number)); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
 // le jeu redemande sa propre page. Inchangée, le serveur répond en quelques octets. Jamais pendant une partie, et une fois toutes les dix minutes au plus
 async function chercheMaj(force) {
-  if (!enSite() || !force && (nouvelle || ecranActuel === 'table' || Date.now() - vueMaj < 6e5)) return ''; vueMaj = Date.now(); let v = '';
-  try { const r = await fetch('./', { cache: 'no-cache' }); if (r.ok) v = (await r.text()).match(/>Version (\d+\.\d+\.\d+)</)?.[1] || ''; } catch (e) {}
+  if (!enSite() || !force && (nouvelle || ecranActuel === 'table' || Date.now() - vueMaj < 6e5)) return ''; vueMaj = Date.now(); let v = '', x = '';
+  try { const r = await fetch('./', { cache: 'no-cache' }); if (r.ok) { const t = await r.text(); v = t.match(/>Version (\d+\.\d+\.\d+)</)?.[1] || ''; x = t.match(/<meta name="nouveau" content="([^"<>]{1,160})"/)?.[1] || ''; } } catch (e) {}
   if (!v) return 'absent'; if (!plusRecente(v, VERSION)) return 'jour';
-  nouvelle = v; if (!tiroir && ['accueil', 'reglages'].includes(ecranActuel) && !$('#maj')) { const z = $('[data-maj]'); if (z) { z.innerHTML = carteMaj(); brancheMaj(); } } return 'neuf';
+  nouvelle = v; apports = x; if (!tiroir && ['accueil', 'reglages'].includes(ecranActuel) && !$('#maj')) { const z = $('[data-maj]'); if (z) { z.innerHTML = carteMaj(); brancheMaj(); } } return 'neuf';
 }
-const carteMaj = () => nouvelle ? `<div class="invite" id="maj" role="status"><img src="icone-192.png" alt=""><span><b>Nouvelle version</b><small>${nouvelle}, tes notes sont gardées</small></span><button class="btn petit" id="majok">Mettre à jour</button></div>` : '', zoneMaj = () => `<div data-maj>${carteMaj()}</div>`;
+const carteMaj = () => nouvelle ? `<div class="invite" id="maj" role="status"><img src="icone-192.png" alt=""><span><b>Nouvelle version</b><small>${nouvelle}, tes notes sont gardées</small></span><button class="btn petit" id="majok">Mettre à jour</button>${apports ? `<p>Derniers changements : ${apports}.</p>` : ''}</div>` : '', zoneMaj = () => `<div data-maj>${carteMaj()}</div>`;
 function appliqueMaj() { garde(); try { sessionStorage.setItem('maj', nouvelle); } catch (e) {} location.reload(); }
 function brancheMaj() {
   if ($('#majok')) $('#majok').onclick = appliqueMaj;

@@ -11,7 +11,7 @@ Le jeu suit les critères de base du [référentiel général de l'écoconceptio
 
 | Mesure | Valeur |
 |---|---|
-| Première visite, tout compris | 305 Ko compressés, six fichiers |
+| Première visite, tout compris | 306 Ko compressés, six fichiers |
 | Budget | 310 Ko, contrôlé par `node tests/documentation.js` |
 | Requêtes pendant une partie | aucune |
 | Processeur au repos, accueil ou à toi de jouer | moins de 0,1 % |
@@ -45,7 +45,7 @@ Les familles vidéo, serveur et apprentissage automatique (5.3 à 5.5, 7 et 9) n
 ## Ce qui n'est pas atteint
 
 - **Hébergement, famille 8** : GitHub Pages est gratuit et suffisant, mais ses indicateurs n'ont pas été évalués.
-- **3.6 Mises à jour incrémentielles** : une nouvelle version fait recharger toute la page, soit 237 Ko. Quand rien n'a changé, la vérification ne renvoie pas la page.
+- **3.6 Mises à jour incrémentielles** : une nouvelle version fait recharger toute la page, soit 238 Ko. Quand rien n'a changé, la vérification ne renvoie pas la page.
 - **4.8 Polices** : une seule famille suffirait. Les deux autres portent l'identité du jeu, les titres peints et l'écriture d'écolier.
 - **1.1 et 1.4 Utilité et revues régulières** : aucune démarche formelle pour ce projet personnel.
 

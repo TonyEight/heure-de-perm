@@ -227,6 +227,7 @@ La musique se programme par petits morceaux d'avance, ce qui évite les trous. L
 
 - `chercheMaj()`, dans `installe.js`, redemande la page au site et compare son numéro à `VERSION`. Si rien n'a changé, le serveur répond sans renvoyer la page.
 - `sw.js` laisse passer cette demande sans jamais y répondre avec sa copie, puis garde la nouvelle page. `appliqueMaj()` n'a plus qu'à recharger.
+- La construction recopie les trois derniers titres en gras de `CHANGELOG.md` dans la page (`<meta name="nouveau">`). Ils s'affichent avec l'annonce : un titre se comprend donc seul et reste court.
 - Une version plus ancienne, servie par un hébergeur en retard, n'est jamais proposée.
 - Une version antérieure à la 1.1.0 ne sait pas chercher : il faut fermer le jeu et le rouvrir une fois.
 

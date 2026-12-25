@@ -1,5 +1,5 @@
 """Assemble le jeu en un seul fichier autonome, index.html. Usage : python3 -I build/construire.py"""
-import base64, collections, pathlib, re, subprocess, sys
+import base64, collections, html, pathlib, re, subprocess, sys
 
 ICI = pathlib.Path(__file__).resolve().parent
 lire = lambda p: (ICI / p).read_text(encoding="utf-8")
@@ -36,6 +36,9 @@ code = code.replace("__SONS__", base64.b64encode((ICI / "sons" / "table.mp3").re
 if "</script" in code:
     sys.exit("Le code contient une balise script fermante.")
 page = lire("gabarit.html").replace("/*POLICES*/", polices).replace("/*STYLE*/", lire("style.css")).replace("/*CODE*/", code)
+# les trois derniers titres du journal, annoncés avec la mise à jour
+titres = re.findall(r"^- \*\*(.+?)\*\*", lire("../CHANGELOG.md"), re.M)[:3]
+page = page.replace("__NOUVEAU__", html.escape(", ".join(titres).lower()))
 numero = ".".join(map(str, version(page)))
 page = page.replace("__VERSION__", numero)
 (ICI.parent / "index.html").write_text(page, encoding="utf-8")
