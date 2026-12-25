@@ -8,12 +8,12 @@ const KREYOL = {
   gf: {
     code: 'gcr', nom: 'guyanais', pays: 'Guyane', de: 'de Guyane',
     dolo: ['dolo', 'dolos', 'un proverbe guyanais'], jeu: ['masak', 'masak'], appel: ['Masak masak ?', 'Kanm !', 'Kini kini ?', 'Bwa sèk !'], trouve: 'Bidjoul !', rate: 'Awa !',
-    jou: 'Bonjou', swa: 'Bonswè', atoi: 'A to pou jwé !', jwe: 'Annou jwé !', koupe: 'Koupé !', lot: 'Séparé !', tann: 'Antann roun tibi !', pani: 'gnanpwen', sere: 'Séré !',
+    jou: 'Bonjou', swa: 'Bonswè', atoi: 'A to pou jwé !', jwe: 'Annou jwé !', koupe: 'Koupé !', lot: 'Séparé !', tann: 'Antann roun tibi !', pani: 'pa gen', sere: 'Séré !',
     ecrans: { libre: 'Annou jwé !', agenda: 'Lékòl', jour: 'Jodla', tournoi: 'Kouraj !', regles: 'Kouté sa !', carnet: 'Gadé !', reglages: 'Antann roun tibi !', inscription: 'Kimoun mo ?' },
     grav: ['oreille', 'dolo', 'masak'],
     chif: ['zéro', 'roun', 'dé', 'trwa', 'kat', 'senk', 'sis'],
     chante: [
-      ['Zéro, gnanpwen anyen !', 'Zéro, il n\'y a rien !', 'J'],
+      ['Zéro, pa gen anyen !', 'Zéro, il n\'y a rien !', 'J'],
       ['Roun kaz asou rounsèl poto !', 'Une case sur un seul poteau !', 'O'],
       ['Dé, to ké pléré !', 'Deux, tu vas pleurer !', 'J'],
       ['Asou trwa montangn !', 'Sur trois montagnes !', 'R'],
@@ -27,7 +27,7 @@ const KREYOL = {
       bat: [['Koupé !', 'Coupe !', 'K', 'k'], ['Séparé !', 'Partage, distribue !', 'K', 'k'], ['Antann roun tibi !', 'Attends un peu !', 'P'], ['Véyé !', 'Surveille !', 'P'], ['Pa kouri ! Rété trankil !', 'Ne cours pas ! Reste tranquille !', 'B'], ['Mo ka fè vit !', 'Je fais vite !', 'B']],
       bon: [['A tchika !', 'C\'est facile !', 'N'], ['A poko dilo pou mouyé mo !', 'Ce n\'est rien du tout !', 'N'], ['I ka fè cho !', 'Il fait chaud !', 'N'], ['Bidjoul !', 'Joli !', 'K'], ['Tandé !', 'Tu vois !', 'K'], ['Chwit !', 'Délicieux !', 'K'], ['Mo pa ka watch to !', 'Je ne te regarde même pas !', 'E'], ['Nou divan !', 'On est devant !', 'B', 'e'], ['A sa menm !', 'C\'est exactement ça !', 'B']],
       claque: [['Kouté sa !', 'Écoute ça !', 'P'], ['Panga !', 'Attention !', 'P'], ['Fout !', 'Oh là là !', 'K'], ['Mo manman !', 'Oh mon Dieu !', 'K'], ['Tchouboum !', 'Boum !', 'P']],
-      boude: [['Gnanpwen !', 'Il n\'y en a pas !', 'K'], ['Dévenn !', 'La malchance !', 'K'], ['Zen ké kròk...', 'C\'est difficile...', 'K'], ['Awa, sa pa posib !', 'Non, ce n\'est pas possible !', 'P']],
+      boude: [['Pa gen !', 'Il n\'y en a pas !', 'P'], ['Dévenn !', 'La malchance !', 'K'], ['Zen ké kròk...', 'C\'est difficile...', 'K'], ['Awa, sa pa posib !', 'Non, ce n\'est pas possible !', 'P']],
       boudeToi: [['Zafè kò !', 'Tant pis !', 'K'], ['Ki nòv ?', 'Quoi de neuf ?', 'K'], ['Sa pa ka fè anyen.', 'Tant pis, ce n\'est rien.', 'K'], ['Kouraj !', 'Courage !', 'B'], ['Pa kòlè !', 'Ne te fâche pas !', 'P']],
       passe: [['Awa !', 'Non !', 'P'], ['Pa mo !', 'Pas moi !', 'P'], ['Mo pa pouvé !', 'Je ne peux pas !', 'P'], ['Défann !', 'Pas question !', 'K'], ['Pòkò...', 'Pas encore...', 'K'], ['N\'a wè !', 'On verra bien !', 'K'], ['Janmen !', 'Jamais !', 'B'], ['Mo non pli !', 'Moi non plus !', 'P']],
       dernier: [['Panga !', 'Attention !', 'P'], ['Talò !', 'Bientôt !', 'K'], ['Nou ké wè !', 'On verra bien !', 'K'], ['Antann mo !', 'Attends-moi !', 'B'], ['Pi ta !', 'À bientôt !', 'N']],
@@ -81,7 +81,7 @@ const KREYOL = {
       ['Mo tchenbé latchò oun bèf, li rélé bè ?', 'J\'ai attrapé la queue d\'un bœuf, il a crié bê ?', 'Laklòch', 'la cloche', 'T', 'Ça s\'entend de loin.', 'La corde est la queue du bœuf. On tire dessus, et la cloche répond.']
     ],
     gram: [['mo, to, li', 'je, tu, il ou elle'], ['nou, zòt, yé', 'nous, vous, ils ou elles'], ['Mo ka jwé', 'Je joue, je suis en train de jouer'], ['Mo ké jwé', 'Je jouerai'], ['Mo té ka jwé', 'Je jouais'], ['Mo pa ka jwé', 'Je ne joue pas'], ['Annou jwé', 'Jouons'], ['Mo kart', 'Ma carte'], ['Kart-a, kart-ya', 'La carte, les cartes']],
-    recit: ['A ounòt solèy', 'Maché byen', 'Chikèt pa chikèt', 'Gnanpwen lékòl jodla !', 'Divan tanbou, galman pa la. Au pied du mur, plus d\'excuse.', '"Krik !"', '"Krak !"', 'Ou a ou kaz !', 'Ki nòv ?', 'Kawka !', '"A kouman to fika ?" Comment ça va ?', '"Panga !" Attention.', '"Masak masak ?"', '"Rété trankil !" Reste tranquille.', '"Panga a pa kapon." Prudent ne veut pas dire peureux.', '"Foumi pa mouri anba barik siwo." La fourmi ne meurt pas sous le baril de sirop.']
+    recit: ['A ounòt solèy', 'Maché byen', 'Chikèt pa chikèt', 'Pa gen lékòl jodla !', 'Divan tanbou, galman pa la. Au pied du mur, plus d\'excuse.', '"Krik !"', '"Krak !"', 'Ou a ou kaz !', 'Ki nòv ?', 'Kawka !', '"A kouman to fika ?" Comment ça va ?', '"Panga !" Attention.', '"Masak masak ?"', '"Rété trankil !" Reste tranquille.', '"Panga a pa kapon." Prudent ne veut pas dire peureux.', '"Foumi pa mouri anba barik siwo." La fourmi ne meurt pas sous le baril de sirop.']
   },
   gp: {
     code: 'gcf-GP', nom: 'guadeloupéen', pays: 'Guadeloupe', de: 'de Guadeloupe',

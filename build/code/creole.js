@@ -41,7 +41,7 @@ function brancheMasak() {
     b.querySelector('.mot').innerHTML = `<p><b lang="${L.code}">${colle(ok ? L.trouve : L.rate)}</b> ${ok ? 'C\'est bien ça' : 'La réponse était'} : <b lang="${L.code}">${m[2]}</b>, ${m[3]}.</p><p class="aide">${S.r.trad ? '' : `"${colle(m[1])}" `}${m[6]}</p><small>${ok ? `Noté dans ton carnet, ${reunis('masak')} sur ${L.masak.length}.` : 'Tu pourras la retenter dans une autre partie.'}</small>`; b.querySelector('.mot').scrollIntoView({ block: 'nearest', behavior: calme() ? 'auto' : 'smooth' }); garde();
   });
 }
-function annonceBoude(j) { // au domino, on dit ce qu'on n'a pas : "Gnanpwen trwa, gnanpwen sis !", ou "Pa ni twa, pa ni sis !" aux Antilles
+function annonceBoude(j) { // au domino, on dit ce qu'on n'a pas : "Pa gen trwa, pa gen sis !", ou "Pa ni twa, pa ni sis !" aux Antilles
   const l = [...new Set(P.e.bouts)]; if (!kr() || S.r.repliques === 'aucune' || P.gens[j] === 'touloulou' || !parleCreole(j)) return parle(j, 'boude', .5); if (juron(j, 'boude')) return; const x = l.map(n => `${idiome().pani} ${idiome().chif[n]}`).join(', ') + ' !', f = 'Pas de ' + l.join(', pas de ') + ' !'; parole(j, creoleHTML([x[0].toUpperCase() + x.slice(1), f]));
 }
 const bi = (cle, fr) => kr() > 1 ? `<span class="bi"><b lang="${idiome().code}">${colle(idiome()[cle])}</b><small>${fr}</small></span>` : fr; // les grands boutons parlent créole dès "Souvent"

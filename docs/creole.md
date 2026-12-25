@@ -49,7 +49,7 @@ Une dernière gravure, "Les trois tables", récompense les 82 proverbes. L'ongle
 
 ### La Guyane
 
-La langue par défaut. Elle a ses propres formes : "mo" pour je, "to" pour tu, "roun" pour un, "gnanpwen" pour il n'y a pas.
+La langue par défaut. Elle a ses propres formes : "mo" pour je, "to" pour tu, "roun" pour un, "pa gen" pour il n'y a pas.
 
 | Lettre | Source |
 |---|---|

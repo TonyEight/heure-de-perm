@@ -53,7 +53,7 @@ const ANNEES = [
       N('Un touloulou à table', 'Place des fêtes', '22 h', 'chinois', 1, ['meilin', 'touloulou', 'wesley'], PC(4), { ciel: 'nuit', but: 'large' }, 'Robe rouge, gants, masque. Un salut de la tête, pas un mot. Ses cartes parlent assez.')]],
     ['Juin, passage en première', [
       N('Petit été', 'Sous le manguier', '12 h', 'domino', 1, ['stacy', 'wesley'], D3, { ciel: 'midi', but: 'bloque' }, 'Les mangues tombent toutes seules. Une par manche environ, attention à la tête.'),
-      N('Grève des profs', 'Cour', '8 h', 'belote', 1, ['stacy', 'naomie', 'sergino'], BA(701), { but: 'large' }, '"Gnanpwen lékòl jodla !" Pas d\'école aujourd\'hui, pas de bus, pas de problème. Une longue belote commence.'),
+      N('Grève des profs', 'Cour', '8 h', 'belote', 1, ['stacy', 'naomie', 'sergino'], BA(701), { but: 'large' }, '"Pa gen lékòl jodla !" Pas d\'école aujourd\'hui, pas de bus, pas de problème. Une longue belote commence.'),
       N('Fête du lycée', 'Cour', '17 h', 'chinois', 2, ['meilin', 'stacy', 'sergino'], PC(4), { ciel: 'soir', but: 'cinq' }, 'La sono passe un kasékò, Mei-Lin mélange au rythme du tambour. Cette fois elle joue pour de vrai.'),
       N('La boîte en bois', 'Loge du gardien', '17 h', 'domino', 2, ['wesley', 'edmond'], D3, { ciel: 'soir', coef: 3, but: 'cochon' }, 'M. Edmond ferme la grille, tire une chaise, ouvre une boîte patinée. "Divan tanbou, galman pa la. Au pied du mur, plus d\'excuse."')]]
   ] },
