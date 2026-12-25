@@ -13,14 +13,14 @@ const JURONS = {
     reproche: [['Malapri !', 'Mal élevé !', 'K', 1], ['Pandriyò !', 'Bon à rien !', 'K', 1]]
   },
   gp: {
-    rage: [['Tonnè !', 'Tonnerre !', 'P', 1], ['Tonnè di so !', 'Tonnerre du sort !', 'E', 1], ['Tonnè di dyé !', 'Tonnerre de Dieu !', 'E', 1], ['Anfandlapatri !', 'Salaud !', 'C', 2], ['Bonda manman\'w !', 'Va te faire foutre !', 'V', 2], ['Ay chyé !', 'Va chier !', 'A', 2]],
-    boude: [['Tonnè !', 'Tonnerre !', 'P', 1], ['Ladévenn sé yon bonda !', 'La poisse, c\'est un cul !', 'A', 2]],
+    rage: [['Tonnè !', 'Tonnerre !', 'P', 1], ['Tonnè di so !', 'Tonnerre du sort !', 'E', 1], ['Tonnè di dyé !', 'Tonnerre de Dieu !', 'E', 1], ['Anfandlapatri !', 'Salaud !', 'C', 2], ['Bonda manman\'w !', 'Va te faire foutre !', 'V', 2]],
+    boude: [['Tonnè !', 'Tonnerre !', 'P', 1]],
     perd: [['Kouyonnad !', 'Conneries !', 'P', 1], ['Tonnè di so !', 'Tonnerre du sort !', 'E', 1], ['Pa ban mwen gaz !', 'Fais pas chier !', 'C', 2], ['Bonda manman\'w !', 'Va te faire foutre !', 'V', 2]],
-    gagne: [['Ou santi kaka !', 'Tu pues la merde !', 'V', 2], ['On vòl kouyon !', 'Une volée de couillons !', 'A', 1], ['Ay chyé !', 'Va chier !', 'A', 2]],
-    attente: [['Ay ponn !', 'Va pondre !', 'A', 1], ['Ay chyé !', 'Va chier !', 'A', 2]],
-    passe: [['Mwen byen foubin !', 'Je m\'en fous bien !', 'A', 1], ['Fouté mwen lapé !', 'Foutez-moi la paix !', 'A', 2]],
-    boudeToi: [['Pé la !', 'Tais-toi !', 'P', 1], ['Ay ponn !', 'Va pondre !', 'A', 1]],
-    reproche: [['Pé la !', 'Tais-toi !', 'P', 1], ['Ou kouyon, pasé kouyon !', 'T\'es con, plus que con !', 'A', 2]]
+    gagne: [['Ou santi kaka !', 'Tu pues la merde !', 'V', 2], ['Kouyonnad !', 'Conneries !', 'P', 1]],
+    attente: [['Tonnè !', 'Tonnerre !', 'P', 1]],
+    passe: [['Pé la !', 'Tais-toi !', 'P', 1]],
+    boudeToi: [['Pé la !', 'Tais-toi !', 'P', 1]],
+    reproche: [['Pé la !', 'Tais-toi !', 'P', 1]]
   },
   mq: {
     rage: [['Akrétonnè !', 'Sacré tonnerre !', 'C', 1], ['Tonnè di sò !', 'Tonnerre du sort !', 'C', 1], ['Tonnè di dyé !', 'Bon sang !', 'C', 1], ['Kimafoutyésa !', 'C\'est quoi, ce foutoir ?', 'C', 1], ['Med !', 'Merde !', 'C', 2], ['Isalop !', 'Salaud !', 'C', 2], ['Isenbot !', 'Salopard !', 'C', 2], ['Bonda manman\'w !', 'Va te faire foutre !', 'V', 2]],

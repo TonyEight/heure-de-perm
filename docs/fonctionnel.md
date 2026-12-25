@@ -204,15 +204,15 @@ Les récompenses se gravent sur la table du fond.
 | Gravure | Condition |
 |---|---|
 | Dòkò | Entendre trente phrases de créole guyanais |
-| Gangan | Réunir les 32 dolos de Guyane |
+| Gangan | Réunir les 25 dolos de Guyane |
 | Kanm ! | Trouver les neuf masak de Guyane |
 | Woulo-bravo | Entendre trente phrases de créole guadeloupéen |
-| Gwoka | Réunir les 50 pwovèb de Guadeloupe |
-| Bwa sèk | Trouver les douze tim tim de Guadeloupe |
+| Gwoka | Réunir les 36 pwovèb de Guadeloupe |
+| Bwa sèk | Trouver les huit tim tim de Guadeloupe |
 | Majò | Entendre trente phrases de créole martiniquais |
 | Bèlè | Réunir les 21 pwoveb de Martinique |
 | Titim | Trouver les huit titim de Martinique |
-| Les trois tables | Réunir les 103 proverbes, en jouant dans les trois créoles |
+| Les trois tables | Réunir les 82 proverbes, en jouant dans les trois créoles |
 | Ma première | Gagner une partie |
 | Groin | Mettre ton premier cochon |
 | La porcherie | Mettre dix cochons |
